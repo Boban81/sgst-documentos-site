@@ -826,7 +826,8 @@ details.sec>summary{min-height:48px}
 dialog{border-radius:var(--r-lg);box-shadow:var(--shadow-md)}
 .empty{border:1px dashed var(--line);border-radius:var(--r-lg);background:var(--surface)}
 </style>
-<link rel="stylesheet" href="css/sgst-marca-documentos.css?v=2.7.0-sg1">
+<link rel="stylesheet" href="css/sgst-team.css?v=2.7.0-sg2">
+<link rel="stylesheet" href="css/sgst-marca-documentos.css?v=2.7.0-sg2">
 </head>
 <body>
 <div id="app">
@@ -2253,6 +2254,8 @@ const savePrefs = () => DB.set('prefs', P);
 
 const keyOf = (col,id) => col+'~'+id;
 const splitKey = k => { const i = k.indexOf('~'); return [k.slice(0,i), k.slice(i+1)]; };
+/* SG SST equipe: o que pode ser enviado para a nuvem (a camada de equipe restringe por nível de acesso) */
+function canWrite(k){ return true; }
 function markDirty(k){ SY.dirty[k] = (SY.dirty[k]||0) + 1; scheduleSave(); Cloud.scheduleFlush(); }
 let UPSERTS = 0;
 function upsert(col, item){
@@ -5777,6 +5780,7 @@ const Cloud = {
       let batch = this.db.batch(), n = 0, bytes = 0, pending = [];
       const commit = async () => { if(!n) return; await batch.commit(); pending.forEach(([k,v]) => { if(SY.dirty[k]===v) delete SY.dirty[k]; }); batch = this.db.batch(); n=0; bytes=0; pending=[]; };
       for(const k of keys){
+        if(!canWrite(k)){ delete SY.dirty[k]; continue; }
         const d = docFor(k); const sz = (d.json||'').length + 200;
         if(n >= 400 || bytes + sz > 5_000_000) await commit();
         batch.set(this.items().doc(k), d); n++; bytes += sz; pending.push([k, SY.dirty[k]]);
@@ -6964,6 +6968,496 @@ VIEWS.printForm = (r) => {
 
 /* telas que saíram deste app (ficam no SGST - Acidentes); os dados continuam guardados e sincronizados */
 ['occs','occ','occForm','risks','oldRisk','riskForm','risk','costSet','costOcc'].forEach(k => delete VIEWS[k]);
+
+/* =====================================================================
+   SGST · EQUIPE (login, níveis de acesso e usuários) — mesma camada do SGST Acidentes
+   ---------------------------------------------------------------------
+   Os dois apps usam o mesmo projeto Firebase, o mesmo cadastro de usuários
+   (sgstUsers) e o mesmo espaço de dados da empresa (workspaces/{uid do dono}).
+   Quem já tem conta no SGST Acidentes entra aqui com o mesmo e-mail, senha e nível.
+   Níveis: Administrador, Técnico em Segurança e Gerente
+   (códigos gravados na nuvem: admin, tecnico e consulta).
+   Sem Firebase configurado, o app funciona como antes (uso local).
+   ===================================================================== */
+(function(){
+  const TEAM_VERSION = '1.0.0';
+  const ROLES = {
+    admin:    {l:'Administrador', d:'Tudo: registrar, editar e excluir, configurações, importar backup, sincronização e usuários.'},
+    tecnico:  {l:'Técnico em Segurança', d:'Registra e edita extintores, inspeções, placas, brigada, checklists, CIPA e máquinas. Não exclui registros, não muda configurações e não gerencia usuários.'},
+    consulta: {l:'Gerente', d:'Acompanha sem alterar: vê tudo, dashboard e apresentação, e gera os PDFs. Não altera nada.'},
+  };
+  const roleLabel = r => (ROLES[r] || {l:'—'}).l;
+  const q = s => document.querySelector(s);
+  const qa = s => [...document.querySelectorAll(s)];
+  const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg || 'sem resposta da nuvem')), ms))]);
+
+  const Team = window.SGSTTeam = {
+    VERSION: TEAM_VERSION, ROLES, roleLabel,
+    seq: 0, loggingIn: false, unsubMe: null, flash: '',
+    enabled(){ return !!P.firebaseConfig; },
+    session(){ return (P.session && P.session.uid) ? P.session : null; },
+    gated(){ return this.enabled() && !this.session(); },
+    role(){ return this.enabled() ? (this.session()?.role || null) : 'admin'; },
+    ws(){ return this.session()?.ws || (Cloud.user && Cloud.user.uid) || null; },
+    can(what){
+      const r = this.role();
+      if(r === 'admin') return true;
+      if(r === 'tecnico') return ['write','import'].includes(what);
+      return false;
+    },
+    denied(){ if(Date.now() - (this._dn || 0) > 2500){ this._dn = Date.now(); toast(`Seu nível de acesso (${roleLabel(this.role())}) não permite esta ação.`); } },
+  };
+
+  /* ---------- quem é o usuário (cadastro na nuvem) ---------- */
+  function norm(u, d){
+    const owner = d.workspaceId === u.uid;
+    return {ws:d.workspaceId, role: owner ? 'admin' : (ROLES[d.role] ? d.role : 'consulta'), name:d.name || '', active: owner ? true : d.active !== false, owner};
+  }
+  Team.resolve = async function(u){
+    const db = Cloud.db, ref = db.collection('sgstUsers').doc(u.uid);
+    const snap = await withTimeout(ref.get(), 15000);
+    if(snap.exists) return norm(u, snap.data());
+    const email = String(u.email || '').toLowerCase();
+    if(email){
+      let inv = null;
+      try{ inv = await db.collection('sgstInvites').doc(email).get(); }catch(e){ inv = null; }
+      if(inv && inv.exists){
+        const d = inv.data();
+        const doc = {workspaceId:d.workspaceId, role:d.role, name:d.name || '', email, active:true, createdAt:nowISO(), createdBy:d.createdBy || '', via:'convite'};
+        await ref.set(doc);
+        try{ await db.collection('sgstInvites').doc(email).delete(); }catch(e){}
+        return norm(u, doc);
+      }
+    }
+    /* sem cadastro e sem convite: é o dono da própria conta (como sempre foi) e vira administrador */
+    const doc = {workspaceId:u.uid, role:'admin', name:trim(P.name) || '', email, active:true, owner:true, createdAt:nowISO()};
+    await ref.set(doc);
+    return norm(u, doc);
+  };
+
+  /* acompanha o próprio cadastro: desativação ou troca de nível valem na hora */
+  Team.watchMe = function(uid){
+    if(this.unsubMe){ try{ this.unsubMe(); }catch(e){} this.unsubMe = null; }
+    try{
+      this.unsubMe = Cloud.db.collection('sgstUsers').doc(uid).onSnapshot(d => {
+        if(!d.exists || !this.session() || this.session().uid !== uid) return;
+        const m = norm({uid}, d.data());
+        if(!m.active){ this.forceOut('Seu acesso foi desativado pelo administrador.'); return; }
+        const s = this.session();
+        if(s.role !== m.role || (m.name && s.name !== m.name)){
+          const changed = s.role !== m.role;
+          P.session = {...s, role:m.role, name:m.name || s.name}; if(m.name) P.name = m.name; savePrefs();
+          applyRole();
+          if(changed){ toast(`Seu nível de acesso agora é: ${roleLabel(m.role)}`); stack = [{v:'home'}]; render(true); }
+        }
+      }, () => {});
+    }catch(e){}
+  };
+
+  /* apaga a cópia local (os dados continuam na nuvem) */
+  Team.wipeLocal = async function(){
+    if(DRAFT){ DRAFT.live = false; } DRAFT = null; DRAFT_HOOK = null;
+    try{ const st = DB.db.transaction('kv','readwrite').objectStore('kv'), rq = st.openCursor(); rq.onsuccess = () => { const c = rq.result; if(c){ if(String(c.key).startsWith('draft:')) c.delete(); c.continue(); } }; }catch(e){}
+    S = null;
+    SY = {dirty:{}, tomb:{}, metaTs:{}, uid:null};
+    await DB.set('state', undefined);
+    await DB.set('sync', SY);
+  };
+  const pendingCount = () => Object.keys(SY.dirty || {}).filter(k => { try{ return canWrite(k); }catch(e){ return true; } }).length;
+
+  Team.logout = async function(){
+    const pend = pendingCount();
+    if(pend){
+      if(!confirmDo(`Há ${pend} alteração(ões) que ainda não foram enviadas para a nuvem${navigator.onLine ? '' : ' (sem internet)'}. Se sair agora, elas serão perdidas.\n\nSair mesmo assim?`)) return;
+    } else if(!confirmDo('Sair da conta?\n\nOs dados ficam guardados na nuvem e voltam quando você entrar de novo. Este aparelho não guarda uma cópia depois de sair.')) return;
+    if(this.unsubMe){ try{ this.unsubMe(); }catch(e){} }
+    try{ Cloud.stop(); }catch(e){}
+    try{ if(Cloud.auth) await Cloud.auth.signOut(); }catch(e){}
+    await this.wipeLocal();
+    try{ localStorage.removeItem('sgst-last-email'); }catch(e){}
+    P.session = null; P.name = ''; await savePrefs();
+    try{ sessionStorage.setItem('sgst-flash', 'Você saiu da conta.'); }catch(e){}
+    location.reload();
+  };
+  Team.forceOut = async function(msg){
+    if(this.unsubMe){ try{ this.unsubMe(); }catch(e){} }
+    try{ Cloud.stop(); }catch(e){}
+    try{ if(Cloud.auth) await Cloud.auth.signOut(); }catch(e){}
+    await this.wipeLocal();
+    try{ localStorage.removeItem('sgst-last-email'); }catch(e){}
+    P.session = null; await savePrefs();
+    try{ sessionStorage.setItem('sgst-flash', msg); }catch(e){}
+    location.reload();
+  };
+
+  Team.login = async function(email, pw){
+    if(!Cloud.ready || !Cloud.auth){ loginMsg(navigator.onLine ? 'Conectando à nuvem… tente de novo em alguns segundos.' : 'Sem internet. Para entrar neste aparelho é preciso estar conectado.'); return; }
+    this.loggingIn = true; loginBusy(true);
+    try{
+      if(Cloud.user && Cloud.user.email && Cloud.user.email.toLowerCase() !== trim(email).toLowerCase()){ try{ await Cloud.auth.signOut(); }catch(e){} }
+      await Cloud.auth.signInWithEmailAndPassword(trim(email), pw);
+      if(Cloud.user && !this.session()) Cloud.start();   /* já estava conectado com a mesma conta */
+    }catch(e){ this.loggingIn = false; loginBusy(false); loginMsg(authMsg(e)); }
+  };
+
+  /* ---------- ligação com o núcleo ---------- */
+  /* 1) espaço de dados: o da empresa */
+  Cloud.items = function(){ return this.db.collection('workspaces').doc(Team.ws() || this.user.uid).collection('items'); };
+
+  /* 2) início da sincronização: confere o usuário antes */
+  const coreStart = Cloud.start.bind(Cloud);
+  Cloud.start = async function(){
+    const u = this.user;
+    if(!Team.enabled()) return coreStart();
+    if(!u){ return; }
+    const s = Team.session();
+    /* sem sessão aberta neste aparelho e sem login pedido agora: não entra sozinho, exige a senha */
+    if(!(s && s.uid === u.uid) && !Team.loggingIn){ try{ await this.auth.signOut(); }catch(e){} return; }
+    const seq = ++Team.seq;
+    this.status = 'sync'; updateSyncChip();
+    let m;
+    try{ m = await Team.resolve(u); }
+    catch(e){
+      if(s && s.uid === u.uid) m = {ws:s.ws, role:s.role, name:s.name, active:true, owner:s.owner};   /* sem conexão: vale o último acesso */
+      else {
+        Team.loggingIn = false; loginBusy(false);
+        const msg = /permission/i.test(e.message || e.code || '') ? 'A nuvem recusou o acesso ao cadastro de usuários. Confira se as regras do Firestore foram atualizadas (veja o LEIA-ME).' : 'Não foi possível verificar o seu acesso: ' + (e.message || e);
+        loginMsg(msg); try{ await this.auth.signOut(); }catch(_){} return;
+      }
+    }
+    if(seq !== Team.seq || this.user !== u) return;
+    if(!m.active){ Team.loggingIn = false; await Team.forceOut('Seu acesso está desativado. Fale com o administrador.'); return; }
+    /* dados de outra empresa/conta neste aparelho: não mistura */
+    const localWs = SY.ws || SY.uid || null;
+    if(S && localWs && localWs !== m.ws){
+      const pend = Object.keys(SY.dirty || {}).length;
+      if(pend && !confirmDo(`Este aparelho tem ${pend} alteração(ões) de outra conta que não foram enviadas. Para entrar com esta conta, elas serão descartadas. Continuar?`)){
+        Team.loggingIn = false; loginBusy(false); try{ await this.auth.signOut(); }catch(_){} return;
+      }
+      await Team.wipeLocal();
+    }
+    const wasGated = Team.gated();
+    P.session = {uid:u.uid, email:u.email || '', ws:m.ws, role:m.role, name:m.name || '', owner:!!m.owner, at:nowISO()};
+    if(m.name) P.name = m.name;
+    await savePrefs();
+    SY.ws = m.ws;
+    if(!S){ S = emptyState(); await saveNow(); }
+    Team.loggingIn = false;
+    applyRole();
+    Team.watchMe(u.uid);
+    coreStart();
+    if(wasGated){ stack = [{v:'home'}]; render(true); toast(`Bem-vindo${P.name ? ', ' + P.name.split(/\s+/)[0] : ''} · ${roleLabel(m.role)}`); }
+    else softRender();
+  };
+
+  /* 3) o que pode ser enviado para a nuvem conforme o nível */
+  const coreCanWrite = canWrite;
+  canWrite = function(k){
+    if(!coreCanWrite(k)) return false;
+    if(!Team.enabled()) return true;
+    const r = Team.role();
+    if(r === 'admin') return true;
+    if(r !== 'tecnico') return false;
+    const [col, id] = splitKey(k);
+    if(col === '$meta') return false;
+    if(SY.tomb[k] && !(S && (S[col] || []).some(x => x.id === id))) return false;   /* exclusão: só administrador */
+    return true;
+  };
+
+  /* 4) bloqueio local das alterações (além da tela e das regras da nuvem) */
+  const coreUpsert = upsert, coreRemove = removeItem, coreSetMeta = setMeta;
+  upsert = function(col, item){ if(Team.enabled() && !Team.can('write')){ Team.denied(); return item; } return coreUpsert(col, item); };
+  removeItem = function(col, id){ if(Team.enabled() && !Team.can('admin')){ Team.denied(); return; } return coreRemove(col, id); };
+  setMeta = function(key, val){ if(Team.enabled() && !Team.can('admin')){ Team.denied(); return; } return coreSetMeta(key, val); };
+
+  /* 5) sessão encerrada na nuvem (senha trocada, conta removida…): pede login de novo, sem apagar os dados */
+  const coreSyncChip = updateSyncChip;
+  updateSyncChip = function(){
+    coreSyncChip();
+    if(Team.enabled() && Cloud.ready && !Cloud.user && Cloud.status === 'login' && Team.session() && !Team.loggingIn){
+      P.session = null; savePrefs(); render(true);
+    }
+  };
+
+  /* ---------- telas ---------- */
+  TAB_OF.users = 'more'; TAB_OF.account = 'more'; TAB_OF.noperm = 'home';
+  const allowed = v => {
+    if(!Team.enabled()) return !['users','account'].includes(v);
+    if(v === 'users') return Team.can('admin');
+    if(['aiSet','costSet'].includes(v)) return Team.can('admin');
+    if(['extForm','inspForm','scan','mscan','riskForm','occForm','costOcc','brigForm','ckForm','machForm','places'].includes(v)) return Team.can('write');
+    return true;
+  };
+
+  function loginStatus(){
+    if(Cloud.ready) return '';
+    if(!navigator.onLine) return 'Sem internet. Para entrar neste aparelho é preciso estar conectado.';
+    return Cloud.status === 'erro' ? (Cloud.msg || 'Erro ao conectar à nuvem.') : 'Conectando à nuvem…';
+  }
+  function loginMsg(t){ const e = q('#tl-err'); if(e){ e.textContent = t; e.hidden = !t; } else if(t) toast(t); }
+  function loginBusy(b){ const g = q('#tl-go'); if(g){ g.disabled = b; g.textContent = b ? 'Entrando…' : 'Entrar'; } }
+
+  VIEWS.login = () => {
+    let flash = ''; try{ flash = sessionStorage.getItem('sgst-flash') || ''; sessionStorage.removeItem('sgst-flash'); }catch(e){}
+    try{ localStorage.removeItem('sgst-last-email'); }catch(e){}   /* v2.1: o site não lembra mais o e-mail de quem saiu */
+    return { title:'Entrar', html:`
+    <div class="welcome stack team-login">
+      <div class="team-badge" aria-hidden="true">${icon('shield')}</div>
+      <h2>SGST Documentos</h2>
+      <p class="muted" style="margin-top:0">Entre com o e-mail e a senha cadastrados pelo administrador.</p>
+      ${flash ? `<div class="banner" role="status">${esc(flash)}</div>` : ''}
+      <form id="tlogin" class="panel team-form" autocomplete="off">
+        <div class="field"><label class="lbl" for="tl-email">E-mail</label><input type="email" id="tl-email" name="email" value="" required autocomplete="off" inputmode="email" readonly></div>
+        <div class="field"><label class="lbl" for="tl-pass">Senha</label><div class="team-pass"><input type="password" id="tl-pass" name="password" required minlength="6" autocomplete="new-password" readonly><button type="button" class="btn" id="tl-show" aria-pressed="false">Mostrar</button></div></div>
+        <p class="team-err" id="tl-err" role="alert" hidden></p>
+        <button class="btn primary full" type="submit" id="tl-go">Entrar</button>
+        <button class="btn full" type="button" id="tl-forgot" style="margin-top:8px">Esqueci minha senha</button>
+      </form>
+      <p class="small muted" id="tl-status" aria-live="polite">${esc(loginStatus())}</p>
+      <p class="small muted">Não tem acesso? Peça ao administrador do SGST.</p>
+      <p class="small muted">Versão ${VERSION} · equipe ${TEAM_VERSION}</p>
+    </div>`,
+    after(){
+      const f = q('#tlogin');
+      q('#tl-show').onclick = ev => { const p = q('#tl-pass'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; ev.currentTarget.textContent = on ? 'Ocultar' : 'Mostrar'; ev.currentTarget.setAttribute('aria-pressed', String(on)); };
+      f.onsubmit = ev => {
+        ev.preventDefault(); loginMsg('');
+        const email = trim(f.email.value), pw = f.password.value;
+        if(!email || !f.email.checkValidity()) return loginMsg('Digite um e-mail válido.');
+        if(pw.length < 6) return loginMsg('A senha tem pelo menos 6 caracteres.');
+        Team.login(email, pw);
+      };
+      q('#tl-forgot').onclick = async () => {
+        const email = trim(f.email.value);
+        if(!email || !f.email.checkValidity()){ loginMsg('Digite o seu e-mail acima e toque de novo em "Esqueci minha senha".'); f.email.focus(); return; }
+        if(!Cloud.ready){ loginMsg(loginStatus()); return; }
+        try{ await Cloud.auth.sendPasswordResetEmail(email); loginMsg(''); toast('Se o e-mail estiver cadastrado, chega uma mensagem para criar uma nova senha (confira o spam).'); }
+        catch(e){ loginMsg(authMsg(e)); }
+      };
+      /* caixas sempre vazias ao abrir: só liberam a digitação no clique (o navegador não preenche sozinho)
+         e, se o navegador preencher mesmo assim, são limpas logo depois — a não ser que a pessoa já tenha digitado */
+      const typed = new Set();
+      [f.email, f.password].forEach(el => {
+        el.addEventListener('focus', () => el.removeAttribute('readonly'));
+        el.addEventListener('input', ev => { if(ev.isTrusted && ev.inputType) typed.add(el); });
+      });
+      const wipe = () => [f.email, f.password].forEach(el => { if(!typed.has(el) && el.value) el.value = ''; });
+      [0, 150, 600, 1500].forEach(t => setTimeout(wipe, t));
+      f.email.focus();
+      document.documentElement.classList.add('team-gated');
+    }};
+  };
+
+  VIEWS.noperm = () => ({ title:'Sem permissão', html:`<div class="dk-empty team-noperm">${icon('shield')}<b>Seu nível de acesso não permite esta tela</b><span>Você entrou como <b>${esc(roleLabel(Team.role()))}</b>. Se precisar, peça ao administrador para mudar o seu nível.</span><div class="actions"><button class="btn primary" id="np-home">Voltar ao início</button></div></div>`,
+    after(){ q('#np-home').onclick = () => { stack = [{v:'home'}]; render(true); }; }});
+
+  VIEWS.account = () => {
+    const s = Team.session() || {};
+    return { title:'Minha conta', html:`
+    <div class="panel stack">
+      <div class="row"><span class="team-av">${esc(initials(s.name || s.email))}</span><span class="grow"><b>${esc(s.name || 'Sem nome cadastrado')}</b><br><span class="small muted">${esc(s.email || '')}</span></span><span class="chip c-rec">${esc(roleLabel(s.role))}</span></div>
+      <p class="small muted" style="margin:0">${esc((ROLES[s.role] || {}).d || '')}</p>
+      ${s.owner ? '<p class="small muted" style="margin:0">Você é o <b>dono da conta</b> da empresa: os dados ficam no seu espaço na nuvem.</p>' : ''}
+    </div>
+    <h2>Trocar senha</h2>
+    <form id="tpw" class="panel" autocomplete="off">
+      ${fld('Senha atual', '<input type="password" name="cur" required autocomplete="current-password">')}
+      <div class="grid2">${fld('Nova senha (mínimo 6)', '<input type="password" name="nw" required minlength="6" autocomplete="new-password">')}${fld('Repita a nova senha', '<input type="password" name="nw2" required minlength="6" autocomplete="new-password">')}</div>
+      <p class="team-err" id="tpw-err" role="alert" hidden></p>
+      <button class="btn primary" type="submit">Trocar senha</button>
+    </form>
+    ${Team.can('admin') ? `<h2>Contas da equipe</h2>
+    <div class="panel stack"><p class="small muted" style="margin:0">Como administrador, você muda aqui o <b>nível de acesso</b> (cargo), o nome, desativa ou reativa e envia uma <b>nova senha</b> para cada pessoa.</p>
+      <div class="actions"><button class="btn" type="button" id="tnewu">Cadastrar novo usuário</button></div></div>
+    <div id="tulist" class="stack">${Cloud.user && navigator.onLine ? '<div class="panel muted small">Carregando…</div>' : '<div class="panel muted small">Conecte-se à internet para ver e editar as contas.</div>'}</div>` : ''}
+    <h2>Sair</h2>
+    <div class="panel stack"><p class="small muted" style="margin:0">Ao sair, este aparelho apaga a cópia local. Os dados continuam na nuvem.</p><button class="btn danger" id="tout">Sair da conta</button></div>`,
+    after(){
+      q('#tout').onclick = () => Team.logout();
+      if(Team.can('admin')){ const nb = q('#tnewu'); if(nb) nb.onclick = () => go('users'); teamList('account'); }
+      const f = q('#tpw'), err = t => { const e = q('#tpw-err'); e.textContent = t; e.hidden = !t; };
+      f.onsubmit = async ev => {
+        ev.preventDefault(); err('');
+        if(f.nw.value.length < 6) return err('A nova senha precisa ter pelo menos 6 caracteres.');
+        if(f.nw.value !== f.nw2.value) return err('As duas senhas novas não são iguais.');
+        if(!Cloud.user) return err('Sem conexão com a nuvem agora. Tente quando estiver online.');
+        try{
+          const cred = firebase.auth.EmailAuthProvider.credential(Cloud.user.email, f.cur.value);
+          await Cloud.user.reauthenticateWithCredential(cred);
+          await Cloud.user.updatePassword(f.nw.value);
+          f.reset(); toast('Senha trocada');
+        }catch(e){ err(authMsg(e)); }
+      };
+    }};
+  };
+
+  /* ---------- usuários (administrador) ---------- */
+  const initials = t => String(t || 'U').split(/[\s@._-]+/).filter(Boolean).slice(0,2).map(x => x[0].toUpperCase()).join('') || 'U';
+  const genPass = () => { const a = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; const r = new Uint32Array(10); crypto.getRandomValues(r); r.forEach(n => s += a[n % a.length]); return s; };
+  Team.listUsers = async function(){
+    const ws = this.ws(), db = Cloud.db;
+    const [us, inv] = await Promise.all([
+      db.collection('sgstUsers').where('workspaceId', '==', ws).get(),
+      db.collection('sgstInvites').where('workspaceId', '==', ws).get().catch(() => ({docs:[]})),
+    ]);
+    return {users: us.docs.map(d => ({uid:d.id, ...d.data()})), invites: inv.docs.map(d => ({email:d.id, ...d.data()}))};
+  };
+  Team.createUser = async function({name, email, password, role}){
+    const ws = this.ws(); email = trim(email).toLowerCase();
+    const app2 = firebase.initializeApp(P.firebaseConfig, 'sgst-cadastro-' + Date.now());
+    try{
+      const cred = await app2.auth().createUserWithEmailAndPassword(email, password);
+      await Cloud.db.collection('sgstUsers').doc(cred.user.uid).set({workspaceId:ws, role, name, email, active:true, createdAt:nowISO(), createdBy:this.session().email});
+      logHist('Usuário', `Cadastrado: ${name} (${email}) · ${roleLabel(role)}`);
+      return {created:true};
+    }catch(e){
+      if(e && e.code === 'auth/email-already-in-use'){
+        await Cloud.db.collection('sgstInvites').doc(email).set({workspaceId:ws, role, name, email, createdAt:nowISO(), createdBy:this.session().email});
+        logHist('Usuário', `Convite: ${name} (${email}) · ${roleLabel(role)}`);
+        return {invite:true};
+      }
+      throw e;
+    }finally{
+      /* fecha a conexão auxiliar em segundo plano (não segura a tela) */
+      Promise.resolve().then(() => app2.auth().signOut()).catch(() => {}).then(() => app2.delete()).catch(() => {});
+    }
+  };
+  Team.updateUser = async function(uid, patch){
+    await Cloud.db.collection('sgstUsers').doc(uid).update({...patch, updatedAt:nowISO(), updatedBy:this.session().email});
+  };
+
+  /* lista da equipe com edição (nível/cargo, nome, ativo, nova senha) — usada em Usuários e em Minha conta */
+  async function teamList(view){
+        const online = !!Cloud.user && navigator.onLine;
+        if(!online) return;
+        const loadList = () => teamList(view);
+        let data;
+        try{ data = await Team.listUsers(); }catch(e){ const box = q('#tulist'); if(box) box.innerHTML = `<div class="panel" style="color:var(--red)">Não foi possível carregar os usuários: ${esc(/permission/i.test(e.message || e.code || '') ? 'a nuvem recusou o acesso (confira as regras do Firestore no LEIA-ME).' : (e.message || e))}</div>`; return; }
+        const box = q('#tulist'); if(!box || cur().v !== view) return;   /* a tela pode ter sido redesenhada pela sincronização */
+        const me = Team.session().uid;
+        const users = data.users.sort((a,b) => (b.workspaceId === b.uid) - (a.workspaceId === a.uid) || String(a.name || a.email).localeCompare(String(b.name || b.email), 'pt-BR'));
+        box.innerHTML = users.map(u => {
+          const owner = u.uid === u.workspaceId, self = u.uid === me, act = u.active !== false;
+          return `<div class="panel team-user${act ? '' : ' off'}" data-uid="${esc(u.uid)}">
+            <span class="team-av">${esc(initials(u.name || u.email))}</span>
+            <span class="grow team-ui"><b>${esc(u.name || '(sem nome)')}</b>${self ? ' <span class="small muted">(você)</span>' : ''}<br><span class="small muted">${esc(u.email || '')}</span></span>
+            ${owner ? '<span class="chip c-rec">Dono da conta · Administrador</span><span class="team-uact"><button class="btn" data-uname>Nome</button></span>' :
+              `<select data-urole aria-label="Nível de ${esc(u.name || u.email)}" ${self ? 'disabled title="Você não pode mudar o seu próprio nível"' : ''}>${Object.entries(ROLES).map(([k,x]) => `<option value="${k}" ${k === u.role ? 'selected' : ''}>${esc(x.l)}</option>`).join('')}</select>
+               <span class="chip ${act ? 'c-ok' : 'c-venc'}">${act ? 'Ativo' : 'Desativado'}</span>
+               <span class="team-uact"><button class="btn" data-ureset>Redefinir senha</button><button class="btn" data-uname>Nome</button>${self ? '' : `<button class="btn ${act ? 'danger' : ''}" data-uactive>${act ? 'Desativar' : 'Reativar'}</button>`}</span>`}
+          </div>`;
+        }).join('') + data.invites.map(i => `<div class="panel team-user inv"><span class="team-av">${esc(initials(i.name || i.email))}</span><span class="grow team-ui"><b>${esc(i.name || i.email)}</b><br><span class="small muted">${esc(i.email)} · convite pendente (${esc(roleLabel(i.role))})</span></span><span class="chip c-warn">Aguardando primeiro acesso</span></div>`).join('')
+          || '<div class="panel muted small">Nenhum usuário cadastrado ainda.</div>';
+        box.querySelectorAll('[data-uid]').forEach(row => {
+          const uid = row.dataset.uid, u = users.find(x => x.uid === uid);
+          const rs = row.querySelector('[data-urole]');
+          if(rs) rs.onchange = async () => { try{ await Team.updateUser(uid, {role:rs.value}); logHist('Usuário', `${u.name || u.email}: nível ${roleLabel(rs.value)}`); toast('Nível alterado'); }catch(e){ toast('Não foi possível alterar: ' + (e.message || e)); loadList(); } };
+          const ra = row.querySelector('[data-uactive]');
+          if(ra) ra.onclick = async () => {
+            const on = u.active === false;
+            if(!on && !confirmDo(`Desativar ${u.name || u.email}? A pessoa perde o acesso na hora (os registros dela continuam).`)) return;
+            try{ await Team.updateUser(uid, {active:on}); logHist('Usuário', `${u.name || u.email}: ${on ? 'reativado' : 'desativado'}`); toast(on ? 'Usuário reativado' : 'Usuário desativado'); loadList(); }catch(e){ toast('Não foi possível alterar: ' + (e.message || e)); }
+          };
+          const rn = row.querySelector('[data-uname]');
+          if(rn) rn.onclick = async () => { const n = prompt('Nome do usuário:', u.name || ''); if(n === null || !trim(n)) return; try{ await Team.updateUser(uid, {name:trim(n)}); toast('Nome alterado'); loadList(); }catch(e){ toast('Não foi possível alterar: ' + (e.message || e)); } };
+          const rr = row.querySelector('[data-ureset]');
+          if(rr) rr.onclick = async () => { if(!confirmDo(`Enviar para ${u.email} um e-mail para criar uma nova senha?`)) return; try{ await Cloud.auth.sendPasswordResetEmail(u.email); toast('E-mail de nova senha enviado (peça para conferir o spam)'); }catch(e){ toast(authMsg(e)); } };
+        });
+      }
+
+  VIEWS.users = (r) => {
+    const online = !!Cloud.user && navigator.onLine;
+    return { title:'Usuários', html:`
+    ${online ? '' : '<div class="banner">Para cadastrar e alterar usuários é preciso estar conectado à internet.</div>'}
+    <form id="tuform" class="panel team-form" autocomplete="off">
+      <h3 class="team-h">Novo usuário</h3>
+      <div class="grid2">${fld('Nome', '<input type="text" name="name" required placeholder="Ex.: Maria Souza">')}${fld('E-mail', '<input type="email" name="email" required placeholder="nome@empresa.com.br" autocomplete="off">')}</div>
+      <div class="grid2">${fld('Senha inicial (mínimo 6)', '<div class="team-pass"><input type="text" name="password" required minlength="6" autocomplete="off" spellcheck="false"><button type="button" class="btn" id="tugen">Gerar</button></div>')}${fld('Nível de acesso', `<select name="role">${Object.entries(ROLES).map(([k,x]) => `<option value="${k}" ${k === 'tecnico' ? 'selected' : ''}>${esc(x.l)}</option>`).join('')}</select>`)}</div>
+      <p class="team-err" id="tu-err" role="alert" hidden></p>
+      <p class="small muted" style="margin:0 0 10px">Entregue o e-mail e a senha para a pessoa. Ela pode trocar a senha em <b>Minha conta</b>.</p>
+      <button class="btn primary" type="submit" ${online ? '' : 'disabled'}>Criar usuário</button>
+    </form>
+    <h2>Equipe</h2>
+    <div id="tulist" class="stack"><div class="panel muted small">${online ? 'Carregando…' : 'Conecte-se para ver a lista.'}</div></div>
+    <h2>Níveis de acesso</h2>
+    <div class="panel"><dl class="dl">${Object.values(ROLES).map(x => `<dt><b>${esc(x.l)}</b></dt><dd>${esc(x.d)}</dd>`).join('')}</dl></div>`,
+    after(){
+      const f = q('#tuform'), err = t => { const e = q('#tu-err'); e.textContent = t; e.hidden = !t; };
+      q('#tugen').onclick = () => { f.password.value = genPass(); f.password.select(); };
+      f.onsubmit = async ev => {
+        ev.preventDefault(); err('');
+        const d = {name:trim(f.name.value), email:trim(f.email.value), password:f.password.value, role:f.role.value};
+        if(!d.name) return err('Digite o nome.');
+        if(!d.email || !f.email.checkValidity()) return err('Digite um e-mail válido.');
+        if(d.password.length < 6) return err('A senha inicial precisa ter pelo menos 6 caracteres.');
+        const b = f.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Criando…';
+        try{
+          const res = await Team.createUser(d);
+          toast(res.invite ? 'Esse e-mail já tinha conta: o acesso foi liberado como convite.' : `Usuário criado: ${d.email}`);
+          if(res.invite) alert(`O e-mail ${d.email} já tem uma conta no Firebase (por exemplo, já usa o SGST Documentos).\n\nO acesso foi liberado como convite: a pessoa entra com a senha que ela já usa e passa a ver os dados da empresa como ${roleLabel(d.role)}.`);
+          f.reset(); f.role.value = 'tecnico'; loadList();
+        }catch(e){ err(authMsg(e)); }
+        finally{ b.disabled = false; b.textContent = 'Criar usuário'; }
+      };
+      const loadList = () => teamList('users');
+      loadList();
+    }};
+  };
+
+  /* ---------- nível de acesso na tela ---------- */
+  function applyRole(){
+    const h = document.documentElement, on = Team.enabled() && !!Team.session();
+    h.classList.toggle('team-on', on);
+    ['admin','tecnico','consulta'].forEach(r => h.classList.toggle('role-' + r, on && Team.role() === r));
+    h.classList.toggle('team-gated', Team.gated());
+  }
+  Team.applyRole = applyRole;
+
+  /* painel "Conta e equipe" no topo da tela Mais */
+  function moreExtras(){
+    if(!Team.session()) return;
+    const w = q('#view .wrap'); if(!w || q('.team-acc', w)) return;
+    const s = Team.session();
+    w.insertAdjacentHTML('afterbegin', `<h2>Conta e equipe</h2><div class="panel stack team-acc">
+      <div class="row"><span class="team-av">${esc(initials(s.name || s.email))}</span><span class="grow"><b>${esc(s.name || s.email)}</b><br><span class="small muted">${esc(s.email)} · ${esc(roleLabel(s.role))}</span></span></div>
+      <div class="actions"><button class="btn" data-team="account">Minha conta</button>${Team.can('admin') ? '<button class="btn" data-team="users">Usuários</button>' : ''}<button class="btn danger" data-team="logout">Sair</button></div></div>`);
+    w.querySelectorAll('[data-team]').forEach(b => b.onclick = () => { const a = b.dataset.team; if(a === 'logout') Team.logout(); else go(a); });
+    /* "Você": o nome vem do cadastro da equipe */
+    const me = q('#me'); if(me){ const pn = me.closest('.panel'), h = pn && pn.previousElementSibling; if(pn) pn.style.display = 'none'; if(h && h.tagName === 'H2') h.style.display = 'none'; }
+  }
+
+  const coreRender = render;
+  render = function(scrollTop){
+    applyRole();
+    if(Team.gated()){
+      if(q('#tlogin')){ const st = q('#tl-status'); if(st) st.textContent = loginStatus(); return; }
+      if(DRAFT){ try{ draftDetach(); }catch(e){} }
+      const w = VIEWS.login();
+      q('#title').textContent = w.title;
+      const st = q('#subtitle'); if(st){ st.textContent = ''; st.classList.add('hidden'); }
+      q('#backbtn').classList.add('hidden');
+      q('#view').innerHTML = `<div class="wrap">${w.html}</div>`;
+      q('#view').dataset.view = 'login';
+      qa('#tabs button').forEach(b => b.setAttribute('aria-current', 'false'));
+      w.after();
+      return;
+    }
+    if(S && !allowed(cur().v)) stack[stack.length - 1] = {v:'noperm', from:cur().v};
+    coreRender(scrollTop);
+    if(S){
+      q('#view').dataset.view = cur().v;
+      const v = cur().v;
+      if(v === 'more') moreExtras();
+      if(v === 'cloud' && Team.enabled()){
+        const out = q('#out'); if(out) out.onclick = () => Team.logout();
+        const su = q('#signup'); if(su) su.remove();
+      }
+    }
+  };
+  const coreWelcome = VIEWS.welcome;
+  VIEWS.welcome = () => Team.gated() ? VIEWS.login() : coreWelcome();
+  applyRole();
+})();
 
 /* ---------- início ---------- */
 (async function boot(){
