@@ -1,0 +1,14 @@
+{
+  "name": "SGST Documentos",
+  "short_name": "SGST Documentos",
+  "description": "Extintores e NR-23, checklists, CIPA e NRs · SG SST",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071533",
+  "theme_color": "#071533",
+  "icons": [
+    { "src": "assets/logo-sgst-documentos.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

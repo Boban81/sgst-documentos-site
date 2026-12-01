@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SGST Documentos">
+  <!-- Ícone oficial SGST Documentos · marca SG SST (documento com checklist + arco prateado e ciano) -->
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".42" r=".75">
+      <stop offset="0" stop-color="#103a6e"/><stop offset=".6" stop-color="#081a3a"/><stop offset="1" stop-color="#040c22"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fe6ff"/><stop offset=".5" stop-color="#19c3f0"/><stop offset="1" stop-color="#0a6fb0"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd5de"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9ecf1"/><stop offset=".55" stop-color="#9aa2ae"/><stop offset="1" stop-color="#19c3f0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#19c3f0" stop-opacity=".45"/><stop offset="1" stop-color="#19c3f0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="15" fill="url(#bg)" stroke="url(#rim)" stroke-width="3"/>
+  <circle cx="32" cy="28" r="19" fill="url(#glow)"/>
+  <path d="M9.5 39.5c3.5 7 13 10.4 24 9.2 9.6-1 17.6-5.4 21-11.6" fill="none" stroke="url(#arc)" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- documento -->
+  <path d="M21 10.5h16.5l7 7V41a2 2 0 0 1-2 2H21a2 2 0 0 1-2-2V12.5a2 2 0 0 1 2-2z" fill="url(#paper)" stroke="#0b1f45" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M37.5 10.5v5a2 2 0 0 0 2 2h5" fill="#b9c1cc" stroke="#0b1f45" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M23.5 23l2 2 3.4-3.6M23.5 31l2 2 3.4-3.6" fill="none" stroke="#0a6fb0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31.5 23.5h8M31.5 31.5h8M23.5 37.8h16" stroke="#0b1f45" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
