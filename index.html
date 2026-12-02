@@ -590,6 +590,10 @@ h2:first-child{margin-top:4px}
 .mod.nr .mico{background:var(--brand-soft);color:var(--brand-text)}
 .mod.insp{border-left:8px solid var(--yellow)}.mod.insp .mico{background:var(--amber-soft);color:var(--amber)}
 .epiico.t-amber{background:var(--amber-soft);color:var(--amber)}
+.mod.ereq{border-left:8px solid var(--blue)}.mod.ereq .mico{background:var(--blue-soft);color:var(--blue)}
+.rxgrid{display:grid;grid-template-columns:44px repeat(3,1fr);gap:6px 8px;align-items:center;margin-bottom:12px}.rxgrid>b{font-size:13px;color:var(--muted);text-align:center}.rxgrid>b:nth-child(4n+1){text-align:left;color:var(--ink)}
+.rxgrid.ro>span{text-align:center;font-weight:700;font-size:16px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}.tl li{position:relative;padding:4px 0 10px}.tl li::before{content:"";position:absolute;left:-20px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--brand-text)}
 .chip.ti-g{font-weight:800;color:#fff}.chip.ti-i1{background:#3f8c59}.chip.ti-i2{background:#c98a06}.chip.ti-i3{background:#d9480f}.chip.ti-i4{background:#b80c1f}
 .dashlink{border-left:0;border-radius:var(--r-lg);padding:14px;margin-top:0}
 .dashlink .ic{width:24px;height:24px}
@@ -829,9 +833,9 @@ details.sec>summary{min-height:48px}
 dialog{border-radius:var(--r-lg);box-shadow:var(--shadow-md)}
 .empty{border:1px dashed var(--line);border-radius:var(--r-lg);background:var(--surface)}
 </style>
-<link rel="stylesheet" href="css/sgst-team.css?v=2.10.0-sg2">
-<link rel="stylesheet" href="css/sgst-marca-documentos.css?v=2.10.0-sg2">
-<link rel="stylesheet" href="css/sgst-icones.css?v=2.10.0-sg2">
+<link rel="stylesheet" href="css/sgst-team.css?v=2.11.0-sg2">
+<link rel="stylesheet" href="css/sgst-marca-documentos.css?v=2.11.0-sg2">
+<link rel="stylesheet" href="css/sgst-icones.css?v=2.11.0-sg2">
 </head>
 <body>
 <div id="app">
@@ -845,7 +849,7 @@ dialog{border-radius:var(--r-lg);box-shadow:var(--shadow-md)}
   </header>
   <main id="view"><div class="wrap"><p class="muted">Carregando…</p></div></main>
   <nav class="tabs" id="tabs">
-    <button data-tab="home" data-alt="dash cipa tinsps"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Início</button>
+    <button data-tab="home" data-alt="dash cipa tinsps ereqs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Início</button>
     <button data-tab="dash" class="side-only"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg>Dashboard</button>
     <button data-tab="nr23"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6.5V3a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.5" /><path d="M9 18h8" /><path d="M18 3h-3" /><path d="M11 3a6 6 0 0 0-6 6v11" /><path d="M5 13h4" /><path d="M17 10a4 4 0 0 0-8 0v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2Z" /></svg>NR-23</button>
     <button data-tab="checks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg>Checklists</button>
@@ -2136,7 +2140,7 @@ var QRCode=req('index'),EC=req('QRErrorCorrectLevel');return function(text,level
 <script src="config.js"></script>
 <script>
 "use strict";
-const VERSION = '2.10.0';
+const VERSION = '2.11.0';
 const APP_NAME = 'SGST - Documentos';
 const FIREBASE_VER = '10.12.2';
 
@@ -2201,7 +2205,7 @@ const occIcon = t => t==='INCIDENTE'
 
 /* ---------- ícones (SVG de contorno, um só estilo; funcionam offline) ---------- */
 /* ícones: biblioteca única SG SST (Lucide, licença ISC); funcionam offline. IC_ALIAS mantém os nomes antigos funcionando. */
-const IC = {"clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"M12 11h4\" /><path d=\"M12 16h4\" /><path d=\"M8 11h.01\" /><path d=\"M8 16h.01\" />","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" />","fire-extinguisher":"<path d=\"M15 6.5V3a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.5\" /><path d=\"M9 18h8\" /><path d=\"M18 3h-3\" /><path d=\"M11 3a6 6 0 0 0-6 6v11\" /><path d=\"M5 13h4\" /><path d=\"M17 10a4 4 0 0 0-8 0v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2Z\" />","clipboard-check":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"m9 14 2 2 4-4\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" />","book-open-text":"<path d=\"M12 5v16\" /><path d=\"M16 13h2\" /><path d=\"M16 9h2\" /><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\" /><path d=\"M6 13h2\" /><path d=\"M6 9h2\" />","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"19\" cy=\"12\" r=\"1\" /><circle cx=\"5\" cy=\"12\" r=\"1\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","flame":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />","calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /><path d=\"M16 10h.01\" /><path d=\"M12 10h.01\" /><path d=\"M8 10h.01\" /><path d=\"M12 14h.01\" /><path d=\"M8 14h.01\" /><path d=\"M12 18h.01\" /><path d=\"M8 18h.01\" />","id-card":"<path d=\"M13 19a4 4 0 00-8 0\" /><path d=\"M16 10h2\" /><path d=\"M16 14h2\" /><circle cx=\"9\" cy=\"12\" r=\"3\" /><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" />","shield-plus":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"M9 12h6\" /><path d=\"M12 9v6\" />","hard-hat":"<path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\" /><path d=\"M14 6a6 6 0 0 1 6 6v3\" /><path d=\"M4 15v-3a6 6 0 0 1 6-6\" /><rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\" />","calendar-days":"<path d=\"M8 2v3\" /><path d=\"M16 2v3\" /><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /><path d=\"M3 9h18\" /><path d=\"M8 13h.01\" /><path d=\"M12 13h.01\" /><path d=\"M16 13h.01\" /><path d=\"M8 17h.01\" /><path d=\"M12 17h.01\" /><path d=\"M16 17h.01\" />","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /><path d=\"m14.5 12.5 2-2\" /><path d=\"m11.5 9.5 2-2\" /><path d=\"m8.5 6.5 2-2\" /><path d=\"m17.5 15.5 2-2\" />","vote":"<path d=\"m9 12 2 2 4-4\" /><path d=\"M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z\" /><path d=\"M22 19H2\" />","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /><circle cx=\"12\" cy=\"13\" r=\"3\" />","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />","image-plus":"<path d=\"M16 5h6\" /><path d=\"M19 2v6\" /><path d=\"M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /><circle cx=\"9\" cy=\"9\" r=\"2\" />","scan-qr-code":"<path d=\"M17 12v4a1 1 0 0 1-1 1h-4\" /><path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /><path d=\"M17 8V7\" /><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /><path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /><path d=\"M7 17h.01\" /><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /><rect x=\"7\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16 9-5.5 5.5L8 12\" />","x":"<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />","circle-x":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m15 9-6 6\" /><path d=\"m9 9 6 6\" />","minus":"<path d=\"M5 12h14\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 6v6l4 2\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />","external-link":"<path d=\"M15 3h6v6\" /><path d=\"M10 14 21 3\" /><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />","cog":"<path d=\"M11 10.27 7 3.34\" /><path d=\"m11 13.73-4 6.93\" /><path d=\"M12 22v-2\" /><path d=\"M12 2v2\" /><path d=\"M14 12h8\" /><path d=\"m17 20.66-1-1.73\" /><path d=\"m17 3.34-1 1.73\" /><path d=\"M2 12h2\" /><path d=\"m20.66 17-1.73-1\" /><path d=\"m20.66 7-1.73 1\" /><path d=\"m3.34 17 1.73-1\" /><path d=\"m3.34 7 1.73 1\" /><circle cx=\"12\" cy=\"12\" r=\"2\" /><circle cx=\"12\" cy=\"12\" r=\"8\" />","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","mic":"<path d=\"M12 19v3\" /><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" /><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\" />","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\" />","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" />","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /><circle cx=\"12\" cy=\"10\" r=\"3\" />","plus":"<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />","share-2":"<circle cx=\"18\" cy=\"5\" r=\"3\" /><circle cx=\"6\" cy=\"12\" r=\"3\" /><circle cx=\"18\" cy=\"19\" r=\"3\" /><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />","trash-2":"<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" />","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />","printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />","file-down":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M12 18v-6\" /><path d=\"m9 15 3 3 3-3\" />","file-exclamation-point":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" />","search-x":"<path d=\"m13.5 8.5-5 5\" /><path d=\"m8.5 8.5 5 5\" /><circle cx=\"11\" cy=\"11\" r=\"8\" /><path d=\"m21 21-4.3-4.3\" />"};
+const IC = {"glasses":"<circle cx=\"6\" cy=\"15\" r=\"4\" /><circle cx=\"18\" cy=\"15\" r=\"4\" /><path d=\"M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2\" /><path d=\"M2.5 13 5 7c.7-1.3 1.4-2 3-2\" /><path d=\"M21.5 13 19 7c-.7-1.3-1.5-2-3-2\" />","footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\" /><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\" /><path d=\"M16 17h4\" /><path d=\"M4 13h4\" />","ear":"<path d=\"M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0\" /><path d=\"M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4\" />","hand":"<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\" /><path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\" /><path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\" /><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />","shirt":"<path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z\" />","package-check":"<path d=\"M12 22V12\" /><path d=\"m16 17 2 2 4-4\" /><path d=\"M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753\" /><path d=\"M3.29 7 12 12l8.71-5\" /><path d=\"m7.5 4.27 8.997 5.148\" />","clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"M12 11h4\" /><path d=\"M12 16h4\" /><path d=\"M8 11h.01\" /><path d=\"M8 16h.01\" />","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" />","fire-extinguisher":"<path d=\"M15 6.5V3a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.5\" /><path d=\"M9 18h8\" /><path d=\"M18 3h-3\" /><path d=\"M11 3a6 6 0 0 0-6 6v11\" /><path d=\"M5 13h4\" /><path d=\"M17 10a4 4 0 0 0-8 0v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2Z\" />","clipboard-check":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"m9 14 2 2 4-4\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" />","book-open-text":"<path d=\"M12 5v16\" /><path d=\"M16 13h2\" /><path d=\"M16 9h2\" /><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\" /><path d=\"M6 13h2\" /><path d=\"M6 9h2\" />","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"19\" cy=\"12\" r=\"1\" /><circle cx=\"5\" cy=\"12\" r=\"1\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","flame":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />","calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /><path d=\"M16 10h.01\" /><path d=\"M12 10h.01\" /><path d=\"M8 10h.01\" /><path d=\"M12 14h.01\" /><path d=\"M8 14h.01\" /><path d=\"M12 18h.01\" /><path d=\"M8 18h.01\" />","id-card":"<path d=\"M13 19a4 4 0 00-8 0\" /><path d=\"M16 10h2\" /><path d=\"M16 14h2\" /><circle cx=\"9\" cy=\"12\" r=\"3\" /><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" />","shield-plus":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"M9 12h6\" /><path d=\"M12 9v6\" />","hard-hat":"<path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\" /><path d=\"M14 6a6 6 0 0 1 6 6v3\" /><path d=\"M4 15v-3a6 6 0 0 1 6-6\" /><rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\" />","calendar-days":"<path d=\"M8 2v3\" /><path d=\"M16 2v3\" /><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /><path d=\"M3 9h18\" /><path d=\"M8 13h.01\" /><path d=\"M12 13h.01\" /><path d=\"M16 13h.01\" /><path d=\"M8 17h.01\" /><path d=\"M12 17h.01\" /><path d=\"M16 17h.01\" />","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /><path d=\"m14.5 12.5 2-2\" /><path d=\"m11.5 9.5 2-2\" /><path d=\"m8.5 6.5 2-2\" /><path d=\"m17.5 15.5 2-2\" />","vote":"<path d=\"m9 12 2 2 4-4\" /><path d=\"M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z\" /><path d=\"M22 19H2\" />","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /><circle cx=\"12\" cy=\"13\" r=\"3\" />","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />","image-plus":"<path d=\"M16 5h6\" /><path d=\"M19 2v6\" /><path d=\"M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /><circle cx=\"9\" cy=\"9\" r=\"2\" />","scan-qr-code":"<path d=\"M17 12v4a1 1 0 0 1-1 1h-4\" /><path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /><path d=\"M17 8V7\" /><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /><path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /><path d=\"M7 17h.01\" /><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /><rect x=\"7\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16 9-5.5 5.5L8 12\" />","x":"<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />","circle-x":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m15 9-6 6\" /><path d=\"m9 9 6 6\" />","minus":"<path d=\"M5 12h14\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 6v6l4 2\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />","external-link":"<path d=\"M15 3h6v6\" /><path d=\"M10 14 21 3\" /><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />","cog":"<path d=\"M11 10.27 7 3.34\" /><path d=\"m11 13.73-4 6.93\" /><path d=\"M12 22v-2\" /><path d=\"M12 2v2\" /><path d=\"M14 12h8\" /><path d=\"m17 20.66-1-1.73\" /><path d=\"m17 3.34-1 1.73\" /><path d=\"M2 12h2\" /><path d=\"m20.66 17-1.73-1\" /><path d=\"m20.66 7-1.73 1\" /><path d=\"m3.34 17 1.73-1\" /><path d=\"m3.34 7 1.73 1\" /><circle cx=\"12\" cy=\"12\" r=\"2\" /><circle cx=\"12\" cy=\"12\" r=\"8\" />","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","mic":"<path d=\"M12 19v3\" /><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" /><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\" />","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\" />","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" />","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /><circle cx=\"12\" cy=\"10\" r=\"3\" />","plus":"<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />","share-2":"<circle cx=\"18\" cy=\"5\" r=\"3\" /><circle cx=\"6\" cy=\"12\" r=\"3\" /><circle cx=\"18\" cy=\"19\" r=\"3\" /><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />","trash-2":"<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" />","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />","printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />","file-down":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M12 18v-6\" /><path d=\"m9 15 3 3 3-3\" />","file-exclamation-point":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" />","search-x":"<path d=\"m13.5 8.5-5 5\" /><path d=\"m8.5 8.5 5 5\" /><circle cx=\"11\" cy=\"11\" r=\"8\" /><path d=\"m21 21-4.3-4.3\" />"};
 const IC_ALIAS = {"home":"house","clipboard":"clipboard-check","file":"file-text","calc":"calculator","badge":"id-card","helmet":"hard-hat","calendar":"calendar-days","qr":"scan-qr-code","alert":"triangle-alert","check-circle":"circle-check","x-circle":"circle-x","refresh":"refresh-cw","extlink":"external-link","machine":"cog","chevron":"chevron-right","chart":"chart-column","edit":"pencil","pin":"map-pin","extinguisher":"fire-extinguisher"};
 function icon(n, cls=''){ n = IC_ALIAS[n] || n; return `<svg class="ic${cls ? ' '+cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${IC[n]||''}</svg>`; }
 
@@ -2233,7 +2237,7 @@ const DB = {
 };
 
 /* ---------- estado ---------- */
-const ARRAY_DEFAULTS = ['cipaMeetings','clients','units','sectors','workSectors','locations','extinguishers','inspections','collaborators','safetyInspections','riskReports','nonConformities','pgrRisks','pgrPrograms','pgrActions','sesmtProfiles','sesmtProfessionals','sesmtTasks','sesmtCritical','sesmtAsos','trainings','epiItems','epiDeliveries','occurrences','machines','checklists','fleetVehicles','fleetDrivers','fleetInspections','industrialAssets','industrialEvents','cipaCalculations','cipaCalendars','cipaMembers','brigadistas','sstDocuments','pppRecords','history','riskRecords','techInspections','techInspItems'];
+const ARRAY_DEFAULTS = ['cipaMeetings','clients','units','sectors','workSectors','locations','extinguishers','inspections','collaborators','safetyInspections','riskReports','nonConformities','pgrRisks','pgrPrograms','pgrActions','sesmtProfiles','sesmtProfessionals','sesmtTasks','sesmtCritical','sesmtAsos','trainings','epiItems','epiDeliveries','occurrences','machines','checklists','fleetVehicles','fleetDrivers','fleetInspections','industrialAssets','industrialEvents','cipaCalculations','cipaCalendars','cipaMembers','brigadistas','sstDocuments','pppRecords','history','riskRecords','techInspections','techInspItems','epiRequests'];
 let S = null;                                  // dados (mesmo formato do backup, schemaVersion 14)
 let SY = { dirty:{}, tomb:{}, metaTs:{}, uid:null };  // controle de sincronização
 let P = { name:'', firebaseConfig:null };       // preferências deste aparelho
@@ -2437,7 +2441,7 @@ function render(scrollTop){
   draftAttach(r);
   if(scrollTop) $('#view').scrollTop = 0;
 }
-function softRender(){ if(PRES) drawPres(); if(['costSet','riskForm','aiSet','extForm','inspForm','occForm','places','cloud','scan','ckForm','machForm','mscan','cipaCfgView','cipaMember','cipaMeet','cipaAta','brigCalc','brigForm','printForm','tinspForm','tinspItem'].includes(cur().v)) return; const y = $('#view').scrollTop; render(); $('#view').scrollTop = y; }
+function softRender(){ if(PRES) drawPres(); if(['costSet','riskForm','aiSet','extForm','inspForm','occForm','places','cloud','scan','ckForm','machForm','mscan','cipaCfgView','cipaMember','cipaMeet','cipaAta','brigCalc','brigForm','printForm','tinspForm','tinspItem','ereqForm','ereq'].includes(cur().v)) return; const y = $('#view').scrollTop; render(); $('#view').scrollTop = y; }
 const confirmDo = msg => window.confirm(msg);
 
 /* ---------- modo claro / escuro ---------- */
@@ -2627,6 +2631,7 @@ VIEWS.home = () => {
       ${moduleCard({cls:'ck', attr:'data-mod="checks"', ic:icon('clipboard-check'), title:'Checklists' + lv(ckV, mdue - (S.machines||[]).filter(m => machStatus(m).k==='venc').length), desc:'NR-11, NR-12, Permissão de Trabalho e auditoria', meta:esc(ckSub)})}
       ${moduleCard({cls:'cipa', attr:'data-go="cipa"', ic:icon('users'), title:'CIPA · NR-05' + lv(cipaV, cipaW), desc:'Membros, reuniões, atas por áudio e eleição', meta:esc(cipaHomeSub())})}
       ${moduleCard({cls:'insp', attr:'data-go="tinsps"', ic:icon('clipboard-list'), title:'Inspeção técnica' + (tiOpenAll() ? '<span class="modst s-warn">Atenção</span>' : ''), desc:'Relatório de não conformidades com foto, NR, multa estimada e IA', meta:esc(tiHomeSub())})}
+      ${moduleCard({cls:'ereq', attr:'data-go="ereqs"', ic:icon('glasses'), title:'EPI especial' + ((S.epiRequests||[]).some(x => x.status === 'SOLICITADA') ? '<span class="modst s-warn">Aprovar</span>' : ''), desc:'Requisição de óculos com grau, calçado especial, protetor moldado e tamanhos especiais', meta:esc(erHomeSub())})}
       ${moduleCard({cls:'nr', attr:'data-mod="nrs"', ic:icon('book-open-text'), title:'NRs', desc:'Normas Regulamentadoras', meta:'Consulta direta no site do Ministério do Trabalho'})}
     </div>
     <p class="small muted" style="text-align:center;margin-top:22px">SGST Documentos ${VERSION}</p>
@@ -4683,6 +4688,276 @@ async function sendTinspPDF(t, btn){
       else{ const u = document.createElement('a'); u.href = URL.createObjectURL(blob); u.download = name; document.body.appendChild(u); u.click(); setTimeout(() => { URL.revokeObjectURL(u.href); u.remove(); }, 1500); toast('PDF baixado'); }
     }
     t.lastSentAt = nowISO(); upsert('techInspections', t);
+  }catch(e){ if(!/cancel|abort/i.test(e.message||e.name||'')) toast('Não foi possível gerar o PDF: '+(e.message||e)); }
+  finally{ if(btn){ btn.disabled = false; btn.innerHTML = old; } }
+}
+
+/* ======================================================================
+   REQUISIÇÃO DE EPI ESPECIAL (óculos com grau, calçado especial, protetor moldado…)
+   Fluxo: SOLICITADA → APROVADA (ou RECUSADA) → PEDIDO FEITO → ENTREGUE.
+   Cada passo fica no histórico da requisição (quem, quando e observação).
+   ====================================================================== */
+const ER_TYPES = ['Óculos de segurança com grau','Calçado de segurança especial','Protetor auricular moldado','Luva de tamanho especial','Vestimenta de tamanho especial','Outro EPI especial'];
+const ER_REASONS = {'Óculos de segurança com grau':'Trabalhador usa óculos de grau e precisa de proteção ocular com correção visual.','Calçado de segurança especial':'Numeração fora do padrão ou necessidade ortopédica com indicação médica.','Protetor auricular moldado':'Desconforto ou vedação inadequada com o protetor padrão.'};
+const ER_LENS = ['Incolor','Incolor com antiembaçante','Fumê (área externa)','Fotossensível','Outro'];
+const ER_FINAL = ['ENTREGUE','RECUSADA','CANCELADA'];
+const ER_ST_CHIP = {SOLICITADA:'warn', APROVADA:'rec', 'PEDIDO FEITO':'rec', ENTREGUE:'ok', RECUSADA:'venc', CANCELADA:'n'};
+const erIsGlass = x => /culos/i.test(x.type||''), erIsShoe = x => /cal[çc]ado/i.test(x.type||'');
+const erOpen = x => !ER_FINAL.includes(x.status);
+const erChip = st => `<span class="chip c-${ER_ST_CHIP[st]||'n'}">${esc(st||'SOLICITADA')}</span>`;
+const erTotal = x => (parseFloat(String(x.unitCost||'').replace(/\./g,'').replace(',', '.')) || 0) * (parseInt(x.qty, 10) || 1);
+const erWho = x => [x.empName, x.empReg ? 'mat. '+x.empReg : ''].filter(Boolean).join(' · ');
+function erNextNumber(year){
+  let max = 0; (S.epiRequests||[]).forEach(x => { const m = /^REQ (\d+)\/(\d{4})$/.exec(x.number||''); if(m && m[2] === String(year)) max = Math.max(max, +m[1]); });
+  return `REQ ${String(max+1).padStart(3,'0')}/${year}`;
+}
+const erIcon = x => erIsGlass(x) ? 'glasses' : erIsShoe(x) ? 'footprints' : /auricular/i.test(x.type||'') ? 'ear' : /luva/i.test(x.type||'') ? 'hand' : /vestim/i.test(x.type||'') ? 'shirt' : 'hard-hat';
+const erOpenAll = () => (S.epiRequests||[]).filter(erOpen).length;
+const erHomeSub = () => { const n = (S.epiRequests||[]).length, w = (S.epiRequests||[]).filter(x => x.status === 'SOLICITADA').length; return n ? `${plural2(erOpenAll(), 'requisição em aberto', 'requisições em aberto')}${w ? ` · ${w} aguardando aprovação` : ''}` : 'Nenhuma requisição ainda'; };
+function erLog(x, st, note){ x.log = x.log || []; x.log.push({at:nowISO(), by:P.name || (window.SGSTTeam && SGSTTeam.session() ? SGSTTeam.session().name || SGSTTeam.session().email : '') || '', st, note:trim(note||'')}); }
+
+/* ---------- lista ---------- */
+VIEWS.ereqs = (r) => {
+  const all = [...(S.epiRequests||[])].sort((a,b) => String(b.date+b.createdAt).localeCompare(String(a.date+a.createdAt)));
+  const f = r.f || 'abertas', y = String(today()).slice(0,4);
+  const F = [['abertas','Em aberto'],['aprovar','Aguardando aprovação'],['pedido','Pedido feito'],['entregues','Entregues'],['todas','Todas']];
+  let list = all;
+  if(f==='abertas') list = all.filter(erOpen);
+  if(f==='aprovar') list = all.filter(x => x.status === 'SOLICITADA');
+  if(f==='pedido') list = all.filter(x => x.status === 'PEDIDO FEITO');
+  if(f==='entregues') list = all.filter(x => x.status === 'ENTREGUE');
+  const spent = all.filter(x => ['PEDIDO FEITO','ENTREGUE'].includes(x.status) && String(x.orderedAt || x.date).startsWith(y)).reduce((s,x) => s + erTotal(x), 0);
+  return { title:'EPI especial', html:`
+    <button class="btn primary full" id="new">${icon('plus')} Nova requisição de EPI especial</button>
+    <div class="tiles" style="margin-top:12px">
+      <button class="tile amber" data-f="aprovar"><b>${all.filter(x => x.status === 'SOLICITADA').length}</b><span>Aguardando aprovação</span></button>
+      <button class="tile gray" data-f="pedido"><b>${all.filter(x => x.status === 'PEDIDO FEITO').length}</b><span>Pedido feito, aguardando entrega</span></button>
+      <button class="tile ok" data-f="entregues"><b>${all.filter(x => x.status === 'ENTREGUE').length}</b><span>Entregues</span></button>
+      <div class="tile ${spent ? 'red' : 'gray'}"><b>${spent ? fmtRk(spent) : '—'}</b><span>Gasto em ${y}</span></div>
+    </div>
+    <p class="small muted" style="margin:8px 2px 0">Para EPIs fora do padrão: óculos de segurança com grau, calçado com numeração especial ou ortopédico, protetor auricular moldado e tamanhos especiais. A requisição passa por aprovação, compra e entrega, e gera o PDF para assinar.</p>
+    <div class="filters" style="margin-top:12px">${F.map(([k,l]) => `<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('')}</div>
+    <div class="list">${list.map(x => `<button class="card" data-er="${x.id}"><span class="epiico t-blue">${icon(erIcon(x))}</span><div class="grow">
+      <div class="row"><span class="title grow">${esc(x.empName || 'Trabalhador não informado')}</span>${erChip(x.status)}</div>
+      <div class="sub">${esc(x.number||'')} · ${fmtDate(x.date)} · ${esc(x.type)}${x.urgency === 'Urgente' ? ' · <b style="color:var(--red)">urgente</b>' : ''}</div>
+      <div class="sub">${esc([nameOf('workSectors', x.workSectorId), x.empRole].filter(Boolean).join(' · ') || '—')}${erTotal(x) ? ' · ' + fmtR(erTotal(x)) : ''}</div></div>${icon('chevron-right','chev')}</button>`).join('')
+      || `<div class="empty${all.length ? ' e-nf' : ''}">${all.length ? 'Nenhuma requisição neste filtro.' : 'Nenhuma requisição ainda. Toque em <b>Nova requisição de EPI especial</b>.'}</div>`}</div>
+  `, after(){
+    $('#new').onclick = () => go('ereqForm', {});
+    document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { r.f = b.dataset.f; render(); });
+    document.querySelectorAll('[data-er]').forEach(b => b.onclick = () => go('ereq', {id:b.dataset.er}));
+  }};
+};
+
+/* ---------- nova / editar ---------- */
+VIEWS.ereqForm = (r) => {
+  const isNew = !r.id;
+  if(!r.draft){
+    const base = isNew ? {id:genId('REQ'), number:'', date:today(), status:'SOLICITADA', urgency:'Normal', unitId:S.units[0]?.id||'', workSectorId:'', empName:'', empReg:'', empRole:'', type:ER_TYPES[0], item:'', qty:'1', size:'', justification:ER_REASONS[ER_TYPES[0]], notes:'',
+      rx:{odEsf:'', odCil:'', odEixo:'', oeEsf:'', oeCil:'', oeEixo:'', adicao:'', dnp:'', data:'', medico:'', lente:ER_LENS[1], armacao:''}, media:[], requester:P.name||'', approver:'', supplier:'', ca:'', unitCost:'', orderNo:'', expectedAt:'', orderedAt:'', deliveredAt:'', log:[], createdAt:nowISO()} : byId('epiRequests', r.id);
+    if(!base) return {title:'Requisição', html:'<div class="empty e-nf">Requisição não encontrada.</div>'};
+    r.draft = JSON.parse(JSON.stringify(base)); r.draft.rx = r.draft.rx || {};
+  }
+  const x = r.draft, rx = x.rx;
+  const ws = (S.workSectors||[]).filter(w => !x.unitId || w.unitId === x.unitId).map(w => ({v:w.id, l:w.name}));
+  const people = (S.collaborators||[]).filter(c => c.active !== false && c.name).map(c => `<option value="${esc(c.name)}">${esc([c.registration, c.role].filter(Boolean).join(' · '))}</option>`).join('');
+  const rxIn = (k, ph='') => `<input name="rx_${k}" value="${esc(rx[k]||'')}" inputmode="decimal" placeholder="${ph}" style="text-align:center">`;
+  return { title: isNew ? 'Nova requisição' : 'Editar requisição', html:`
+  <p class="small muted" style="margin:0 0 10px">${isNew ? `Esta requisição vai receber o <b>Nº ${esc(erNextNumber(String(x.date||today()).slice(0,4)))}</b> ao salvar.` : `Requisição <b>${esc(x.number||'')}</b>`}</p>
+  <form id="f" autocomplete="off">
+    <fieldset><legend>1. Trabalhador</legend>
+      ${fld('Nome do trabalhador', inp('empName', x.empName, 'text', 'list="people" required'))}<datalist id="people">${people}</datalist>
+      <div class="grid2">${fld('Matrícula', inp('empReg', x.empReg))}${fld('Cargo / função', inp('empRole', x.empRole))}</div>
+      ${fld('Unidade', sel('unitId', x.unitId, (S.units||[]).map(u => ({v:u.id, l:u.name}))))}
+      ${fld('Setor', sel('workSectorId', x.workSectorId, ws))}
+    </fieldset>
+    <fieldset><legend>2. EPI solicitado</legend>
+      ${fld('Tipo de EPI especial', sel('type', x.type, ER_TYPES, false))}
+      ${fld('Descrição do EPI', inp('item', x.item, 'text', 'placeholder="Ex.: óculos de segurança modelo X com lente corretiva"'))}
+      <div class="grid2">${fld('Quantidade', inp('qty', x.qty, 'number', 'min="1"'))}${fld('Urgência', sel('urgency', x.urgency, ['Normal','Urgente'], false))}</div>
+      <div id="shoe" ${erIsShoe(x) ? '' : 'hidden'}>${fld('Numeração / tamanho', inp('size', x.size, 'text', 'placeholder="Ex.: 47, ou 39 com palmilha ortopédica"'))}</div>
+      <div id="other" ${erIsGlass(x) || erIsShoe(x) ? 'hidden' : ''}>${fld('Tamanho ou especificação', inp('size_o', x.size, 'text', 'placeholder="Ex.: luva tamanho 11, jaleco 4G"'))}</div>
+    </fieldset>
+    <fieldset id="glass" ${erIsGlass(x) ? '' : 'hidden'}><legend>3. Receita dos óculos</legend>
+      <div class="rxgrid">
+        <span></span><b>Esférico</b><b>Cilíndrico</b><b>Eixo</b>
+        <b>OD</b>${rxIn('odEsf','+0,00')}${rxIn('odCil','-0,00')}${rxIn('odEixo','0°')}
+        <b>OE</b>${rxIn('oeEsf','+0,00')}${rxIn('oeCil','-0,00')}${rxIn('oeEixo','0°')}
+      </div>
+      <div class="grid2">${fld('Adição (perto)', `<input name="rx_adicao" value="${esc(rx.adicao||'')}" inputmode="decimal">`)}${fld('DNP (distância pupilar)', `<input name="rx_dnp" value="${esc(rx.dnp||'')}" inputmode="decimal" placeholder="mm">`)}</div>
+      <div class="grid2">${fld('Data da receita', `<input type="date" name="rx_data" value="${esc(rx.data||'')}">`)}${fld('Médico / CRM', `<input name="rx_medico" value="${esc(rx.medico||'')}">`)}</div>
+      <div class="grid2">${fld('Lente', sel('rx_lente', rx.lente || '', ER_LENS))}${fld('Armação / modelo', `<input name="rx_armacao" value="${esc(rx.armacao||'')}">`)}</div>
+      <p class="small muted" style="margin:0" id="rxold">${rx.data && rx.data < erYearAgo() ? '<b style="color:var(--red)">Receita com mais de 1 ano:</b> confirme com o trabalhador se o grau mudou antes de comprar.' : 'OD = olho direito, OE = olho esquerdo. Copie da receita ou anexe a foto dela abaixo.'}</p>
+    </fieldset>
+    <fieldset><legend>${erIsGlass(x) ? '4' : '3'}. Justificativa e anexos</legend>
+      ${fld('Justificativa', ta('justification', x.justification))}
+      <div id="media">${mediaHTML(x.media, true)}</div>
+      <div class="grid2" style="margin-top:8px">
+        <label class="btn">${icon('camera')} Foto da receita / laudo<input type="file" accept="image/*" capture="environment" id="cam" class="hidden"></label>
+        <label class="btn">${icon('image')} Da galeria<input type="file" accept="image/*" multiple id="gal" class="hidden"></label>
+      </div>
+      <p class="small muted" style="margin:6px 0 12px">Até 3 imagens (receita, laudo médico, orçamento).</p>
+      ${fld('Observações', ta('notes', x.notes))}
+      <div class="grid2">${fld('Data da requisição', inp('date', x.date, 'date', 'required'))}${fld('Solicitado por', inp('requester', x.requester))}</div>
+    </fieldset>
+    <div class="sticky-save"><button class="btn primary full" type="submit">${isNew ? 'Enviar requisição' : 'Salvar alterações'}</button></div>
+  </form>`, after(){
+    const f = $('#f');
+    const FIELDS = ['empName','empReg','empRole','unitId','workSectorId','type','item','qty','urgency','justification','notes','date','requester'];
+    const RX = ['odEsf','odCil','odEixo','oeEsf','oeCil','oeEixo','adicao','dnp','data','medico','lente','armacao'];
+    const collect = () => { const fd = new FormData(f); FIELDS.forEach(k => x[k] = trim(fd.get(k) ?? '')); RX.forEach(k => rx[k] = trim(fd.get('rx_'+k) ?? '')); x.size = trim(erIsShoe(x) ? fd.get('size') : erIsGlass(x) ? '' : fd.get('size_o')); };
+    f.empName.onchange = () => { const c = (S.collaborators||[]).find(c => c.name === f.empName.value); if(!c) return; if(c.registration && !f.empReg.value) f.empReg.value = c.registration; if(c.role && !f.empRole.value) f.empRole.value = c.role; if(c.workSectorId){ const w = byId('workSectors', c.workSectorId); if(w){ f.unitId.value = w.unitId || f.unitId.value; f.unitId.onchange(); f.workSectorId.value = c.workSectorId; } } };
+    f.unitId.onchange = () => { const v = f.workSectorId.value; f.workSectorId.innerHTML = '<option value="">—</option>'+(S.workSectors||[]).filter(w => w.unitId === f.unitId.value).map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join(''); f.workSectorId.value = v; };
+    f.type.onchange = () => { const old = x.type; collect(); $('#glass').hidden = !erIsGlass(x); $('#shoe').hidden = !erIsShoe(x); $('#other').hidden = erIsGlass(x) || erIsShoe(x);
+      if(!trim(f.justification.value) || f.justification.value === (ER_REASONS[old]||'')) f.justification.value = ER_REASONS[x.type] || ''; };
+    const wireMedia = () => document.querySelectorAll('[data-rmmedia]').forEach(b => b.onclick = () => { x.media.splice(+b.dataset.rmmedia, 1); $('#media').innerHTML = mediaHTML(x.media, true); wireMedia(); });
+    wireMedia();
+    const addPhotos = async ev => { x.media = x.media || [];
+      for(const file of [...ev.target.files]){ if(x.media.length >= 3){ toast('Limite de 3 imagens por requisição.'); break; } try{ x.media.push(await compressImage(file, 1400, 0.65)); }catch(e){ toast('Não foi possível ler uma das imagens.'); } }
+      $('#media').innerHTML = mediaHTML(x.media, true); wireMedia(); ev.target.value = ''; };
+    $('#cam').onchange = addPhotos; $('#gal').onchange = addPhotos;
+    f.onsubmit = ev => {
+      ev.preventDefault(); collect();
+      if(!x.empName) return toast('Informe o trabalhador.');
+      if(erIsGlass(x) && !(x.media||[]).length && ![rx.odEsf, rx.oeEsf, rx.odCil, rx.oeCil].some(Boolean)) return toast('Para óculos com grau, preencha a receita ou anexe a foto dela.');
+      if(!x.item) x.item = x.type;
+      if(!x.number){ x.number = erNextNumber(String(x.date||today()).slice(0,4)); erLog(x, 'SOLICITADA', x.justification); }
+      if(JSON.stringify(x).length > 900000) return toast('A requisição ficou grande demais para sincronizar. Remova uma imagem.');
+      x.updatedAt = nowISO(); upsert('epiRequests', x);
+      logHist(isNew ? 'Requisição de EPI especial' : 'Requisição editada', `${x.number} · ${x.empName} · ${x.type}`);
+      toast(isNew ? `Requisição ${x.number} registrada` : 'Alterações salvas');
+      if(isNew){ stack.pop(); stack.push({v:'ereq', id:x.id}); render(true); } else goBack();
+    };
+  }};
+};
+const erYearAgo = () => { const d = new Date(); d.setFullYear(d.getFullYear() - 1); return d.toISOString().slice(0,10); };
+
+/* ---------- requisição (acompanhamento e próximos passos) ---------- */
+VIEWS.ereq = (r) => {
+  const x = byId('epiRequests', r.id);
+  if(!x) return {title:'Requisição', html:'<div class="empty e-nf">Requisição não encontrada.</div>'};
+  const rx = x.rx || {}, glass = erIsGlass(x);
+  const step = {
+    SOLICITADA: `<h2>Aprovação</h2><div class="panel stack">${fld('Quem aprova', inp('approver', x.approver || P.name || '', 'text', 'id="ap"'))}${fld('Observação (opcional)', '<textarea id="apn"></textarea>')}
+      <div class="grid2"><button class="btn primary" id="okap">${icon('check')} Aprovar</button><button class="btn danger" id="noap">${icon('x')} Recusar</button></div></div>`,
+    APROVADA: `<h2>Compra</h2><div class="panel stack"><div class="grid2">${fld('Fornecedor', '<input id="sup">')}${fld('CA do EPI', `<input id="ca" value="${esc(x.ca||'')}">`)}</div>
+      <div class="grid2">${fld('Valor unitário (R$)', `<input id="uc" inputmode="decimal" value="${esc(x.unitCost||'')}">`)}${fld('Nº do pedido / orçamento', '<input id="ord">')}</div>
+      ${fld('Previsão de entrega', `<input type="date" id="exp" value="${esc(x.expectedAt||'')}">`)}
+      <button class="btn primary" id="okord">${icon('package-check')} Marcar como pedido feito</button></div>`,
+    'PEDIDO FEITO': `<h2>Entrega ao trabalhador</h2><div class="panel stack">${fld('Data da entrega', `<input type="date" id="dlv" value="${today()}">`)}${fld('Observação (opcional)', '<textarea id="dln"></textarea>')}
+      <button class="btn primary" id="okdlv">${icon('check')} Registrar entrega</button><p class="small muted" style="margin:0">Depois da entrega, gere o PDF e colete a assinatura do trabalhador. Lance a entrega também no SGST EPI.</p></div>`
+  }[x.status] || '';
+  const late = x.status === 'PEDIDO FEITO' && x.expectedAt && x.expectedAt < today();
+  return { title:x.number || 'Requisição', html:`
+    <div class="panel stack">
+      <div class="row"><span class="epiico t-blue">${icon(erIcon(x))}</span><span class="title grow" style="font-size:17px">${esc(x.empName)}</span>${erChip(x.status)}</div>
+      <div class="small muted">${esc(x.type)} · ${fmtDate(x.date)}${x.urgency === 'Urgente' ? ' · <b style="color:var(--red)">urgente</b>' : ''}${late ? ' · <b style="color:var(--red)">entrega atrasada</b>' : ''}</div>
+    </div>
+    <div class="actions" style="margin-top:12px">
+      <button class="btn" id="pdf">${icon('printer')} PDF da requisição</button>
+      ${erOpen(x) ? `<button class="btn" id="edit">${icon('pencil')} Editar</button>` : ''}
+    </div>
+    ${step}
+    <h2>Trabalhador</h2>
+    <div class="panel"><dl class="dl"><dt>Nome</dt><dd>${esc(x.empName)}</dd><dt>Matrícula</dt><dd>${esc(x.empReg||'—')}</dd><dt>Cargo / função</dt><dd>${esc(x.empRole||'—')}</dd>
+      <dt>Setor</dt><dd>${esc([nameOf('units', x.unitId), nameOf('workSectors', x.workSectorId)].filter(Boolean).join(' › ') || '—')}</dd></dl></div>
+    <h2>EPI solicitado</h2>
+    <div class="panel"><dl class="dl"><dt>Tipo</dt><dd>${esc(x.type)}</dd><dt>Descrição</dt><dd>${esc(x.item||'—')}</dd><dt>Quantidade</dt><dd>${esc(x.qty||'1')}</dd>${x.size ? `<dt>Tamanho / numeração</dt><dd>${esc(x.size)}</dd>` : ''}
+      ${x.supplier ? `<dt>Fornecedor</dt><dd>${esc(x.supplier)}</dd>` : ''}${x.ca ? `<dt>CA</dt><dd>${esc(x.ca)}</dd>` : ''}${erTotal(x) ? `<dt>Valor</dt><dd>${fmtR(erTotal(x))}${(parseInt(x.qty,10)||1) > 1 ? ` (${esc(x.qty)} × ${esc(x.unitCost)})` : ''}</dd>` : ''}
+      ${x.orderNo ? `<dt>Nº do pedido</dt><dd>${esc(x.orderNo)}</dd>` : ''}${x.expectedAt ? `<dt>Previsão de entrega</dt><dd>${fmtDate(x.expectedAt)}</dd>` : ''}${x.deliveredAt ? `<dt>Entregue em</dt><dd>${fmtDate(x.deliveredAt)}</dd>` : ''}</dl></div>
+    ${glass ? `<h2>Receita</h2><div class="panel"><div class="rxgrid ro"><span></span><b>Esférico</b><b>Cilíndrico</b><b>Eixo</b><b>OD</b><span>${esc(rx.odEsf||'—')}</span><span>${esc(rx.odCil||'—')}</span><span>${esc(rx.odEixo||'—')}</span><b>OE</b><span>${esc(rx.oeEsf||'—')}</span><span>${esc(rx.oeCil||'—')}</span><span>${esc(rx.oeEixo||'—')}</span></div>
+      <dl class="dl" style="margin-top:8px"><dt>Adição</dt><dd>${esc(rx.adicao||'—')}</dd><dt>DNP</dt><dd>${esc(rx.dnp||'—')}</dd><dt>Data da receita</dt><dd>${fmtDate(rx.data)}${rx.data && rx.data < erYearAgo() ? ' <b style="color:var(--red)">(mais de 1 ano)</b>' : ''}</dd><dt>Médico / CRM</dt><dd>${esc(rx.medico||'—')}</dd><dt>Lente</dt><dd>${esc(rx.lente||'—')}</dd><dt>Armação</dt><dd>${esc(rx.armacao||'—')}</dd></dl></div>` : ''}
+    <h2>Justificativa</h2><div class="panel"><p style="margin:0;white-space:pre-wrap">${esc(x.justification||'—')}</p>${x.notes ? `<p class="small muted" style="margin:8px 0 0;white-space:pre-wrap">${esc(x.notes)}</p>` : ''}${mediaHTML(x.media)}</div>
+    <h2>Histórico</h2><div class="panel"><ul class="tl">${(x.log||[]).map(l => `<li><b>${esc(l.st)}</b> · ${fmtDateTime(l.at)}${l.by ? ' · '+esc(l.by) : ''}${l.note ? `<br><span class="small muted">${esc(l.note)}</span>` : ''}</li>`).join('') || '<li class="muted">Sem registros.</li>'}</ul></div>
+    ${erOpen(x) ? `<div style="margin-top:18px"><button class="btn full" id="cancel">${icon('circle-x')} Cancelar requisição</button></div>` : ''}
+    <div style="margin-top:10px"><button class="btn danger full" id="del">${icon('trash-2')} Excluir requisição</button></div>
+  `, after(){
+    const save = (st, note, msg) => { if(st){ x.status = st; erLog(x, st, note); } x.updatedAt = nowISO(); upsert('epiRequests', x); logHist('Requisição de EPI especial', `${x.number} · ${x.status}`); toast(msg); render(); };
+    $('#pdf').onclick = ev => sendErPDF(x, ev.currentTarget);
+    $('#edit') && ($('#edit').onclick = () => go('ereqForm', {id:x.id}));
+    $('#okap') && ($('#okap').onclick = () => { x.approver = trim($('#ap').value); x.approvedAt = today(); save('APROVADA', $('#apn').value, 'Requisição aprovada'); });
+    $('#noap') && ($('#noap').onclick = () => { const n = trim($('#apn').value); if(!n) return toast('Escreva o motivo da recusa na observação.'); x.approver = trim($('#ap').value); x.decisionNote = n; save('RECUSADA', n, 'Requisição recusada'); });
+    $('#okord') && ($('#okord').onclick = () => { x.supplier = trim($('#sup').value); x.ca = trim($('#ca').value); x.unitCost = trim($('#uc').value); x.orderNo = trim($('#ord').value); x.expectedAt = $('#exp').value; x.orderedAt = today();
+      save('PEDIDO FEITO', [x.supplier, x.orderNo ? 'pedido '+x.orderNo : '', erTotal(x) ? fmtR(erTotal(x)) : '', x.expectedAt ? 'previsão '+fmtDate(x.expectedAt) : ''].filter(Boolean).join(' · '), 'Pedido registrado'); });
+    $('#okdlv') && ($('#okdlv').onclick = () => { x.deliveredAt = $('#dlv').value || today(); save('ENTREGUE', $('#dln').value, 'Entrega registrada'); });
+    $('#cancel') && ($('#cancel').onclick = () => { if(confirmDo('Cancelar esta requisição?')) save('CANCELADA', '', 'Requisição cancelada'); });
+    $('#del').onclick = () => { if(confirmDo(`Excluir a requisição ${x.number}? Isso não pode ser desfeito.`)){ removeItem('epiRequests', x.id); logHist('Exclusão', 'Requisição '+x.number); toast('Requisição excluída'); goBack(); } };
+  }};
+};
+
+/* ---------- PDF (padrão Tempermax, com a coruja) ---------- */
+async function erPDF(x){
+  const rx = x.rx || {};
+  const {PDFDocument, StandardFonts, rgb} = await getPDFLib();
+  const doc = await PDFDocument.create();
+  doc.setTitle(pdfSafe(`Requisição de EPI especial ${x.number}`)); doc.setCreator('SGST - Documentos '+VERSION); doc.setProducer('SGST - Documentos');
+  const F = await doc.embedFont(StandardFonts.Helvetica), FB = await doc.embedFont(StandardFonts.HelveticaBold);
+  const W = 595.28, H = 841.89, M = 40, CW = W - 2*M;
+  const INK = rgb(.1,.11,.12), MUT = rgb(.38,.4,.43), LINE = rgb(.82,.83,.85), YEL = rgb(1,.165,.047), DARK = rgb(.008,.031,.36), PALE = rgb(1,.84,.82), SOFT = rgb(.95,.95,.97);
+  const company = S.company?.tradeName || S.company?.name || '';
+  let pg, y;
+  const wrap = (txt, font, size, maxW) => { const out = []; pdfSafe(txt).split('\n').forEach(par => { const words = par.split(/ +/); let line = ''; words.forEach(w => { const s2 = line ? line+' '+w : w; if(font.widthOfTextAtSize(s2, size) <= maxW){ line = s2; return; } if(line) out.push(line); line = w; }); out.push(line); }); return out; };
+  const newPage = () => { pg = doc.addPage([W,H]); y = H - M; pg.drawRectangle({x:0, y:H-6, width:W, height:6, color:YEL}); if(doc.getPageCount() > 1){ pg.drawText(pdfSafe(`Requisição ${x.number}${company?' · '+company:''}`), {x:M, y:H-28, size:8.5, font:F, color:MUT}); y = H - 46; } };
+  const need = h => { if(y - h < M + 24) newPage(); };
+  const section = t => { need(46); y -= 10; pg.drawRectangle({x:M, y:y-17, width:CW, height:20, color:DARK}); pg.drawRectangle({x:M, y:y-17, width:5, height:20, color:YEL}); pg.drawText(pdfSafe(t.toUpperCase()), {x:M+12, y:y-11.5, size:10, font:FB, color:rgb(1,1,1)}); y -= 26; };
+  const LW = 150;
+  const row = (label, val) => { const v = trim(val); if(!v) return; const lines = wrap(v, F, 10, CW-LW-8); const h = lines.length*13 + 7; need(h); pg.drawText(pdfSafe(label), {x:M+4, y:y-10, size:8.5, font:FB, color:MUT}); lines.forEach((l,i) => pg.drawText(l, {x:M+LW, y:y-10-i*13, size:10, font:F, color:INK})); y -= h; pg.drawLine({start:{x:M, y:y+3}, end:{x:M+CW, y:y+3}, thickness:.5, color:LINE}); };
+  const para = txt => { wrap(txt||'—', F, 10.5, CW-8).forEach(l => { need(15); pg.drawText(l, {x:M+4, y:y-11, size:10.5, font:F, color:INK}); y -= 14.5; }); y -= 4; };
+  newPage();
+  pg.drawRectangle({x:0, y:H-96, width:W, height:90, color:DARK});
+  const OX = pdfOwlHeader(pg, await pdfOwl(doc), H, M, rgb);
+  pg.drawText(pdfSafe(company || 'SGST - Documentos'), {x:M+OX, y:H-34, size:10, font:F, color:PALE});
+  pg.drawText('REQUISIÇÃO DE EPI ESPECIAL', {x:M+OX, y:H-58, size:18, font:FB, color:rgb(1,1,1)});
+  pg.drawText(pdfSafe(`${x.type}  ·  ${x.status}${x.urgency === 'Urgente' ? '  ·  URGENTE' : ''}`), {x:M+OX, y:H-80, size:10, font:F, color:rgb(.85,.86,.92)});
+  const nTxt = pdfSafe(x.number||''), nw = FB.widthOfTextAtSize(nTxt, 16);
+  pg.drawRectangle({x:W-M-nw-20, y:H-72, width:nw+20, height:30, color:YEL}); pg.drawText(nTxt, {x:W-M-nw-10, y:H-63, size:16, font:FB, color:rgb(1,1,1)});
+  y = H - 112;
+  section('Trabalhador');
+  row('Nome', x.empName); row('Matrícula', x.empReg); row('Cargo / função', x.empRole); row('Unidade', nameOf('units', x.unitId)); row('Setor', nameOf('workSectors', x.workSectorId));
+  section('EPI solicitado');
+  row('Tipo', x.type); row('Descrição', x.item); row('Quantidade', String(x.qty||'1')); row('Tamanho / numeração', x.size); row('Data da requisição', fmtDate(x.date)); row('Solicitado por', x.requester);
+  if(erIsGlass(x)){
+    section('Receita (lente corretiva)');
+    const cols = [100, (CW-100)/3, (CW-100)/3, (CW-100)/3], heads = ['', 'Esférico', 'Cilíndrico', 'Eixo'], rows = [['OD (direito)', rx.odEsf, rx.odCil, rx.odEixo], ['OE (esquerdo)', rx.oeEsf, rx.oeCil, rx.oeEixo]];
+    need(70); pg.drawRectangle({x:M, y:y-16, width:CW, height:16, color:SOFT}); let xx = M; heads.forEach((h,i) => { pg.drawText(pdfSafe(h), {x:xx+6, y:y-11.5, size:8.5, font:FB, color:MUT}); xx += cols[i]; }); y -= 18;
+    rows.forEach(rw => { xx = M; rw.forEach((v,i) => { pg.drawText(pdfSafe(v || '—'), {x:xx+6, y:y-12, size:i ? 11 : 9, font:i ? F : FB, color:INK}); xx += cols[i]; }); y -= 20; pg.drawLine({start:{x:M, y:y+4}, end:{x:M+CW, y:y+4}, thickness:.5, color:LINE}); });
+    y -= 4; row('Adição', rx.adicao); row('DNP', rx.dnp ? rx.dnp + ' mm' : ''); row('Data da receita', fmtDate(rx.data)); row('Médico / CRM', rx.medico); row('Lente', rx.lente); row('Armação / modelo', rx.armacao);
+  }
+  section('Justificativa'); para(x.justification); if(trim(x.notes)){ row('Observações', x.notes); }
+  if(x.approver || x.supplier || x.deliveredAt){
+    section('Aprovação, compra e entrega');
+    row('Aprovado por', x.approver ? `${x.approver}${x.approvedAt ? ' em ' + fmtDate(x.approvedAt) : ''}` : ''); row('Motivo da recusa', x.status === 'RECUSADA' ? x.decisionNote : '');
+    row('Fornecedor', x.supplier); row('CA', x.ca); row('Valor', erTotal(x) ? fmtR(erTotal(x)) : ''); row('Nº do pedido', x.orderNo); row('Previsão de entrega', fmtDate(x.expectedAt)); row('Entregue em', fmtDate(x.deliveredAt));
+  }
+  if((x.log||[]).length){ section('Histórico'); x.log.forEach(l => row(fmtDateTime(l.at), `${l.st}${l.by ? ' · ' + l.by : ''}${l.note ? ' · ' + l.note : ''}`)); }
+  const fotos = (x.media||[]).filter(m => /^data:image\/(jpe?g|png)/i.test(m.url||''));
+  if(fotos.length){
+    section(`Anexos (${fotos.length})`);
+    for(const m of fotos){ try{ const bytes = Uint8Array.from(atob(m.url.split(',')[1]), c => c.charCodeAt(0)); const im = /png/i.test(m.url.slice(0,20)) ? await doc.embedPng(bytes) : await doc.embedJpg(bytes); const d = im.scaleToFit(CW, 300); need(d.height + 10); pg.drawImage(im, {x:M + (CW-d.width)/2, y:y-d.height, width:d.width, height:d.height}); y -= d.height + 12; }catch(e){} }
+  }
+  need(120); y -= 24;
+  pg.drawText('ASSINATURAS', {x:M, y:y, size:9, font:FB, color:MUT}); y -= 50;
+  const sw = (CW - 20)/2;
+  [['Solicitante','Técnico de segurança'],['Aprovação (gestor)','Trabalhador: recebi o EPI e fui orientado sobre o uso']].forEach((pair, k) => { pair.forEach((s2, i) => { const xx = M + i*(sw+20); pg.drawLine({start:{x:xx, y}, end:{x:xx+sw, y}, thickness:.8, color:INK}); pg.drawText(pdfSafe(s2), {x:xx, y:y-12, size:8.5, font:F, color:MUT}); }); y -= k ? 0 : 56; });
+  const pages = doc.getPages(), gen = pdfSafe(`Gerado pelo SGST - Documentos ${VERSION} em ${new Date().toLocaleString('pt-BR')}`);
+  pages.forEach((p,i) => { p.drawLine({start:{x:M, y:30}, end:{x:W-M, y:30}, thickness:.5, color:LINE}); p.drawText(gen, {x:M, y:18, size:7.5, font:F, color:MUT}); const pt = pdfSafe(`Página ${i+1} de ${pages.length}`); p.drawText(pt, {x:W-M-F.widthOfTextAtSize(pt,7.5), y:18, size:7.5, font:F, color:MUT}); });
+  return await doc.saveAsBase64();
+}
+async function sendErPDF(x, btn){
+  const old = btn ? btn.innerHTML : '';
+  if(btn){ btn.disabled = true; btn.textContent = 'Gerando PDF…'; }
+  try{
+    const b64 = await erPDF(x), title = 'Requisição de EPI especial ' + x.number;
+    const text = `*REQUISIÇÃO DE EPI ESPECIAL ${x.number}*\n${x.empName} · ${x.type}\nStatus: ${x.status}\n\n_PDF anexo._`;
+    const name = `Requisicao_EPI_${String(x.number).replace(/\W+/g,'-')}_${trim(x.empName).split(/\s+/).slice(0,2).join('_')}.pdf`.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.\-]/g,'_');
+    const C = window.Capacitor;
+    if(C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Filesystem && C.Plugins.Share){
+      const w = await C.Plugins.Filesystem.writeFile({path:name, directory:'CACHE', data:b64});
+      await C.Plugins.Share.share({title, text, files:[w.uri], dialogTitle:'Enviar requisição'});
+    }else if(!nativeApp()){ await printPdfB64(b64, name); }else{
+      const blob = new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], {type:'application/pdf'});
+      const u = document.createElement('a'); u.href = URL.createObjectURL(blob); u.download = name; document.body.appendChild(u); u.click(); setTimeout(() => { URL.revokeObjectURL(u.href); u.remove(); }, 1500); toast('PDF baixado');
+    }
   }catch(e){ if(!/cancel|abort/i.test(e.message||e.name||'')) toast('Não foi possível gerar o PDF: '+(e.message||e)); }
   finally{ if(btn){ btn.disabled = false; btn.innerHTML = old; } }
 }
