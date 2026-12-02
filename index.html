@@ -2132,7 +2132,7 @@ var QRCode=req('index'),EC=req('QRErrorCorrectLevel');return function(text,level
 <script src="config.js"></script>
 <script>
 "use strict";
-const VERSION = '2.7.0';
+const VERSION = '2.8.0';
 const APP_NAME = 'SGST - Documentos';
 const FIREBASE_VER = '10.12.2';
 
@@ -3034,6 +3034,32 @@ function labelsSheetHTML(list){
 <div class="tip">Para imprimir: abra este arquivo no Chrome do computador e use Imprimir (Ctrl+P). Recorte nas linhas tracejadas e cole cada etiqueta no extintor correspondente. Para durar mais, imprima em papel adesivo ou cubra com fita transparente.</div>
 <div class="g">${cards}</div></body></html>`;
 }
+/* ---------- no PC: abre a janela da impressora (no APK continua o compartilhar/WhatsApp) ---------- */
+const nativeApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+function printBlob(blob, name){
+  return new Promise(resolve => {
+    const url = URL.createObjectURL(blob);
+    const old = document.getElementById('sgprintframe'); if(old) old.remove();
+    const fr = document.createElement('iframe');
+    fr.id = 'sgprintframe'; fr.title = 'Impressão';
+    fr.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
+    const fallback = () => {
+      const w = window.open(url, '_blank');
+      if(w) toast('Arquivo aberto em outra aba: use Imprimir (Ctrl+P)');
+      else { const a = document.createElement('a'); a.href = url; a.download = name || 'documento'; document.body.appendChild(a); a.click(); a.remove(); toast('Arquivo baixado: abra e use Imprimir (Ctrl+P)'); }
+    };
+    let fired = false;
+    fr.onload = () => { if(fired) return; fired = true; setTimeout(() => {
+      try{ fr.contentWindow.focus(); fr.contentWindow.print(); }catch(e){ fallback(); }
+      resolve(); setTimeout(() => URL.revokeObjectURL(url), 120000);
+    }, 600); };
+    fr.src = url; document.body.appendChild(fr);
+    setTimeout(() => { if(!fired){ fired = true; fallback(); resolve(); } }, 15000);
+  });
+}
+const b64Blob = (b64, mime) => new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], {type:mime || 'application/pdf'});
+async function printPdfB64(b64, name){ await printBlob(b64Blob(b64), name); }
+
 async function shareFile(name, content, mime, isDataUrl){
   const C = window.Capacitor;
   try{
@@ -3046,6 +3072,7 @@ async function shareFile(name, content, mime, isDataUrl){
       return;
     }
     const blob = isDataUrl ? await (await fetch(content)).blob() : new Blob([content], {type:mime});
+    if(/^(text\/html|image\/)/.test(mime||'')){ await printBlob(blob, name); return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
     setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }catch(e){ if(!/cancel/i.test(e.message||'')) toast('Não foi possível gerar o arquivo: '+(e.message||e)); }
@@ -3478,6 +3505,7 @@ async function sharePdfB64(b64, name, title, text){
     await C.Plugins.Share.share({title, text, files:[w.uri], dialogTitle:'Enviar PDF'});
     return;
   }
+  if(!nativeApp()) return printPdfB64(b64, name);
   const blob = new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], {type:'application/pdf'});
   const file = typeof File==='function' ? new File([blob], name, {type:'application/pdf'}) : null;
   if(file && navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({title, text, files:[file]}); }
@@ -3624,7 +3652,7 @@ async function sendOccPDF(o, btn){
     if(C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Filesystem && C.Plugins.Share){
       const w = await C.Plugins.Filesystem.writeFile({path:name, directory:'CACHE', data:b64});
       await C.Plugins.Share.share({title, text, files:[w.uri], dialogTitle:'Enviar ocorrência'});
-    }else{
+    }else if(!nativeApp()){ await printPdfB64(b64, name); }else{
       const blob = new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], {type:'application/pdf'});
       const file = typeof File==='function' ? new File([blob], name, {type:'application/pdf'}) : null;
       if(file && navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({title, text, files:[file]}); }
@@ -4176,7 +4204,7 @@ async function sendRiskPDF(x, btn){
     if(C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Filesystem && C.Plugins.Share){
       const w = await C.Plugins.Filesystem.writeFile({path:name, directory:'CACHE', data:b64});
       await C.Plugins.Share.share({title, text, files:[w.uri], dialogTitle:'Enviar registro de risco'});
-    }else{
+    }else if(!nativeApp()){ await printPdfB64(b64, name); }else{
       const blob = new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], {type:'application/pdf'});
       const file = typeof File==='function' ? new File([blob], name, {type:'application/pdf'}) : null;
       if(file && navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({title, text, files:[file]}); }
@@ -6459,7 +6487,7 @@ async function sendCkPDF(c, btn){
     if(C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Filesystem && C.Plugins.Share){
       const w = await C.Plugins.Filesystem.writeFile({path:name, directory:'CACHE', data:b64});
       await C.Plugins.Share.share({title, text, files:[w.uri], dialogTitle:'Enviar checklist'});
-    }else{
+    }else if(!nativeApp()){ await printPdfB64(b64, name); }else{
       const blob = new Blob([Uint8Array.from(atob(b64), ch => ch.charCodeAt(0))], {type:'application/pdf'});
       const file = typeof File==='function' ? new File([blob], name, {type:'application/pdf'}) : null;
       if(file && navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({title, text, files:[file]}); }
@@ -6480,9 +6508,12 @@ const PF_FORMS = [
   {id:'ext:ficha', grp:'Extintores (NR-23)', nr:'NR-23', titulo:'Ficha anual do extintor (12 meses)', sub:'Duas fichas por folha, para pendurar no extintor ou no abrigo'},
   {id:'cipa:ata', grp:'CIPA (NR-05)', nr:'NR-05', titulo:'Ata de reunião da CIPA + lista de presença', sub:'Pauta, assuntos, deliberações, plano de ação e assinaturas'},
   {id:'cipa:presenca', grp:'CIPA (NR-05)', nr:'NR-05', titulo:'Lista de presença (reunião ou treinamento)', sub:'Membros da CIPA já listados, com espaço para convidados'},
+  {id:'seg:adv', grp:'Advertências', nr:'ADV', titulo:'Advertência de segurança do trabalho', sub:'Não uso de EPI, ato inseguro ou descumprimento de norma · CLT art. 158 e NR-01'},
 ];
-const PF_GROUPS = ['Auditoria de NRs','Movimentação e armazenagem (NR-11)','Máquinas (NR-12)','Permissão de Trabalho','Extintores (NR-23)','CIPA (NR-05)'];
-const pfIcon = nr => nr==='NR-23' ? `<span class="epiico t-red">${icon('extinguisher')}</span>` : nr==='NR-05' ? `<span class="epiico t-ok">${icon('users')}</span>` : ckIcon(nr);
+const PF_GROUPS = ['Advertências','Auditoria de NRs','Movimentação e armazenagem (NR-11)','Máquinas (NR-12)','Permissão de Trabalho','Extintores (NR-23)','CIPA (NR-05)'];
+const ADV_MOTIVOS = ['Não uso de EPI','Uso incorreto do EPI','Descumprimento de procedimento ou ordem de serviço','Ato inseguro','Retirar ou burlar proteção de máquina','Trabalho sem PT ou sem autorização','Desrespeito à sinalização ou área isolada','Outro'];
+const ADV_MEDIDAS = ['Orientação registrada','Advertência verbal registrada','Advertência escrita','Suspensão'];
+const pfIcon = nr => nr==='ADV' ? `<span class="epiico t-red">${icon('clipboard')}</span>` : nr==='NR-23' ? `<span class="epiico t-red">${icon('extinguisher')}</span>` : nr==='NR-05' ? `<span class="epiico t-ok">${icon('users')}</span>` : ckIcon(nr);
 
 async function pfPDF(form, o){
   const {PDFDocument, StandardFonts, rgb} = await getPDFLib();
@@ -6541,7 +6572,7 @@ async function pfPDF(form, o){
   const writeLines = (label, n) => { need(16 + n*20); if(label) txt(label, M, P.y-10, 7.5, FB, MUT); P.y -= label ? 14 : 2; for(let i=0;i<n;i++){ P.y -= 20; hline(M, M+CW, P.y, LINE, .6); } P.y -= 8; };
   const block = (t, n) => { need(46 + n*20); bar(t); writeLines('', n); };
   const signatures = sigs => { need(80); P.y -= 18; txt('ASSINATURAS', M, P.y, 8.5, FB, MUT); P.y -= 44; const g = 18, sw = (CW - g*(sigs.length-1))/sigs.length; sigs.forEach((t,i) => { const x = M + i*(sw+g); hline(x, x+sw, P.y, INK, .8); txt(fit(t, F, 8, sw), x, P.y-11, 8, F, MUT); txt('Nome legível: _______________________', x, P.y-24, 7.5, F, MUT); }); P.y -= 32; };
-  const footer = () => { const pages = doc.getPages(); const gen = pdfSafe(o.report ? `Relatório gerado pelo SGST Documentos ${VERSION} em ${new Date().toLocaleString('pt-BR')}` : `Formulário para preencher à mão · SGST Documentos ${VERSION} · impresso em ${new Date().toLocaleDateString('pt-BR')} · depois lance no app`); pages.forEach((p,i) => { p.drawLine({start:{x:M, y:26}, end:{x:W-M, y:26}, thickness:.5, color:LINE}); p.drawText(gen, {x:M, y:15, size:7, font:F, color:MUT}); const pt = pdfSafe(`Página ${i+1} de ${pages.length}`); p.drawText(pt, {x:W-M-F.widthOfTextAtSize(pt,7), y:15, size:7, font:F, color:MUT}); }); };
+  const footer = () => { const pages = doc.getPages(); const gen = pdfSafe(o.footText ? `${o.footText} · SGST Documentos ${VERSION} · ${new Date().toLocaleDateString('pt-BR')}` : o.report ? `Relatório gerado pelo SGST Documentos ${VERSION} em ${new Date().toLocaleString('pt-BR')}` : `Formulário para preencher à mão · SGST Documentos ${VERSION} · impresso em ${new Date().toLocaleDateString('pt-BR')} · depois lance no app`); pages.forEach((p,i) => { p.drawLine({start:{x:M, y:26}, end:{x:W-M, y:26}, thickness:.5, color:LINE}); p.drawText(gen, {x:M, y:15, size:7, font:F, color:MUT}); const pt = pdfSafe(`Página ${i+1} de ${pages.length}`); p.drawText(pt, {x:W-M-F.widthOfTextAtSize(pt,7), y:15, size:7, font:F, color:MUT}); }); };
   const ansHead = cols => yy => { cols.forEach((l,i) => { const cx = M + CW - (cols.length - i)*o.AW + o.AW/2; txt(l, cx - FB.widthOfTextAtSize(l, 8)/2, yy, 8, FB, WHITE); }); };
 
   /* ---------- checklist (uma inspeção por folha) ---------- */
@@ -6841,7 +6872,45 @@ async function pfPDF(form, o){
     signatures(['Responsável pelo evento', 'Técnico de segurança']);
   };
 
-  if(form.id.startsWith('ck:')) (o.week ? ckWeek : ckSheet)();
+  /* ---------- advertência de segurança do trabalho ---------- */
+  const advSheet = () => {
+    const a = o.adv || {};
+    const X = (x, y) => { P.pg.drawLine({start:{x:x+1.6, y:y+1.6}, end:{x:x+7.4, y:y+7.4}, thickness:1.3, color:INK}); P.pg.drawLine({start:{x:x+1.6, y:y+7.4}, end:{x:x+7.4, y:y+1.6}, thickness:1.3, color:INK}); };
+    const checks = (label, opts, on) => {
+      const rows = []; let row = [], ww = 0; opts.forEach(op => { const tw = F.widthOfTextAtSize(pdfSafe(op), 9) + 24; if(ww + tw > CW && row.length){ rows.push(row); row = []; ww = 0; } row.push(op); ww += tw; }); if(row.length) rows.push(row);
+      const top = label ? 16 : 4; need(top + rows.length*15 + 4); if(label) txt(label, M, P.y-10, 7.5, FB, MUT); let yy = P.y - top - 9;
+      rows.forEach(r => { let xx = M; r.forEach(op => { box(xx, yy-1); if(on(op)) X(xx, yy-1); txt(op, xx+13, yy, 9); xx += F.widthOfTextAtSize(pdfSafe(op), 9) + 24; }); yy -= 15; });
+      P.y -= top + rows.length*15 + 4;
+    };
+    const lined = (label, val, n) => {
+      const L = val ? wrap(val, F, 10, CW-4) : []; const tot = Math.max(n, L.length + 1);
+      need(16 + tot*19); txt(label, M, P.y-10, 7.5, FB, MUT); P.y -= 12;
+      for(let i = 0; i < tot; i++){ P.y -= 19; hline(M, M+CW, P.y, LINE, .6); if(L[i]) txt(L[i], M+2, P.y+4, 10, F, INK); }
+      P.y -= 8;
+    };
+    const sigRow = sigs => { need(58); P.y -= 34; const g = 18, sw = (CW - g*(sigs.length-1))/sigs.length; sigs.forEach((t,i) => { const x = M + i*(sw+g); hline(x, x+sw, P.y, INK, .8); txt(fit(t, FB, 8, sw), x, P.y-11, 8, FB, INK); txt('Data: ____/____/______', x, P.y-23, 7.5, F, MUT); }); P.y -= 28; };
+    newPage(true);
+    bar('Identificação do empregado');
+    fieldRow([{label:'Nome completo', f:3, v:a.nome}, {label:'Matrícula', v:a.mat}]);
+    fieldRow([{label:'Função', f:1.5, v:a.func}, {label:'Setor', f:1.5, v:a.setor}, a.turno ? {label:'Turno', v:a.turno} : {label:'Turno', opts:['Dia','Noite']}]);
+    bar('Ocorrência');
+    fieldRow([{label:'Data', v: a.data ? fmtDate(a.data) : '       /         /'}, {label:'Hora', v: a.hora || '        :'}, {label:'Local / área / máquina', f:2.6, v:a.local}]);
+    checks('MOTIVO (MARQUE UM OU MAIS)', ADV_MOTIVOS.map(m => m==='Outro' ? (a.outro ? 'Outro: ' + a.outro : 'Outro: ____________________') : m), op => (a.mot||[]).some(m => op===m || (m==='Outro' && op.startsWith('Outro'))));
+    lined('DESCRIÇÃO DO FATO (o que foi observado e qual regra de segurança foi descumprida)', a.desc, 3);
+    bar('Medida aplicada');
+    const susp = a.dias ? `Suspensão de ${a.dias} dia${a.dias>1?'s':''}` : 'Suspensão de ____ dia(s)';
+    checks('', ADV_MEDIDAS.map(m => m==='Suspensão' ? susp : m), op => a.medida && (op===a.medida || (a.medida==='Suspensão' && op.startsWith('Suspensão'))));
+    checks('HISTÓRICO', ['Primeira ocorrência','Reincidente (já orientado ou advertido antes pelo mesmo motivo)'], op => a.reinc && op.startsWith(a.reinc));
+    bar('Fundamentação legal e ciência');
+    legend('Cabe ao empregado cumprir as normas de segurança e saúde no trabalho, inclusive as ordens de serviço e instruções da empresa, e usar o EPI fornecido (CLT art. 158, inciso I; NR-01, item 1.4.2; NR-06). A recusa injustificada em seguir essas instruções ou em usar o EPI constitui ato faltoso (CLT art. 158, parágrafo único; NR-01, item 1.4.2.1). A reincidência poderá levar a medidas disciplinares mais severas, previstas na legislação trabalhista.');
+    legend('CIÊNCIA DO EMPREGADO: declaro que recebi uma via desta advertência e que fui orientado sobre a forma segura e correta de executar a atividade. Comprometo-me a cumprir as normas de segurança da empresa. A assinatura confirma o recebimento.');
+    sigRow(['Empregado advertido', 'Gestor / supervisor imediato', 'Técnico de Segurança do Trabalho']);
+    checks('', ['O empregado recusou-se a assinar. As testemunhas abaixo presenciaram a leitura e a entrega desta advertência.'], () => false);
+    sigRow(['Testemunha 1 (nome e assinatura)', 'Testemunha 2 (nome e assinatura)']);
+  };
+
+  if(form.id==='seg:adv') advSheet();
+  else if(form.id.startsWith('ck:')) (o.week ? ckWeek : ckSheet)();
   else if(form.id==='ext:ronda') extRonda();
   else if(form.id==='ext:ficha') extFicha();
   else if(form.id==='ext:placas') extPlacas();
@@ -6908,6 +6977,12 @@ function pfOpts(form, fd){
   else if(form.id==='ext:ficha'){ o.extId = fd.get('extId') || ''; o.blank = parseInt(fd.get('blank'),10) || 2; }
   else if(form.id==='cipa:ata'){ o.kicker = 'ATA DE REUNIÃO DA CIPA'; o.sub = 'NR-05 · CIPA · Prevenção de acidentes e de assédio'; o.meetId = fd.get('meetId') || ''; o.ctrl = ['Ata Nº ______________', 'Folha ____ de ____']; }
   else if(form.id==='cipa:presenca'){ o.kicker = 'LISTA DE PRESENÇA · CIPA'; o.sub = 'NR-05 · reunião, treinamento ou evento'; o.ctrl = ['Nº ______________', 'Folha ____ de ____']; }
+  else if(form.id==='seg:adv'){
+    o.footText = 'Advertência de segurança do trabalho · 1 via do empregado e 1 via da empresa (prontuário)'; o.kicker = 'ADVERTÊNCIA DE SEGURANÇA'; o.sub = 'Segurança e saúde no trabalho · CLT art. 158 · NR-01'; o.ctrl = ['Nº ______________', 'Entregue em ___/___/_____'];
+    const g = k => trim(fd.get(k) || '');
+    o.adv = {nome:g('nome'), mat:g('mat'), func:g('func'), setor:g('setor'), turno:g('turno'), data:g('data'), hora:g('hora'), local:g('local'), mot:fd.getAll('mot'), outro:g('outro'), desc:g('desc'), medida:g('medida'), dias:parseInt(fd.get('dias'),10) || 0, reinc:g('reinc')};
+    if(o.adv.nome) o.what = o.adv.nome.split(/\s+/)[0];
+  }
   return o;
 }
 function pfFileName(form, o){ return `Imprimir_${form.titulo}${o.what?'_'+o.what:''}${o.week?'_semanal':''}.pdf`.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.\-]+/g,'_'); }
@@ -6935,8 +7010,22 @@ VIEWS.printForm = (r) => {
   if(form.id==='ext:ronda') opt.push(fld('Linhas em branco no fim (extintores novos)', inp('blank', (S.extinguishers||[]).length ? '5' : '22', 'number', 'min="0" max="60"')));
   if(form.id==='ext:ficha'){ const ex = [...(S.extinguishers||[])].sort((a,b) => String(a.asset||'').localeCompare(String(b.asset||''),'pt-BR',{numeric:true})); opt.push(fld('Extintor', sel('extId', '', [{v:'', l: ex.length ? `Todos os ${ex.length} extintores cadastrados` : 'Fichas em branco'}, ...ex.map(e => ({v:e.id, l:`${e.asset||'?'} · ${e.type||''} ${e.capacity||''} · ${placePath(e)}`}))], false))); if(!ex.length) opt.push(fld('Quantas fichas em branco', inp('blank','2','number','min="1" max="40"'))); }
   if(form.id==='cipa:ata'){ const ms = cipaMeetings().filter(m => m.status!=='CANCELADA' && m.status!=='REALIZADA'); opt.push(fld('Reunião (opcional, preenche data, hora e local)', sel('meetId', '', [{v:'', l:'Em branco'}, ...ms.map(m => ({v:m.id, l:`${fmtDate(m.date)} · ${meetLabel(m)}`}))], false))); }
-  opt.push(fld('Quantidade de cópias no mesmo PDF', inp('copies', '1', 'number', 'min="1" max="30"')));
-  const fill = tpl ? ['Preencher no app', () => { if(tpl.id==='nr12-maquina' && !(S.machines||[]).length){ toast('Cadastre as máquinas primeiro.'); return go('machs'); } go('ckForm', {tpl:tpl.id}); }]
+  if(form.id==='seg:adv'){
+    const people = (S.collaborators||[]).filter(c => c.active!==false && c.name).map(c => `<option value="${esc(c.name)}">`).join('');
+    opt.push(`<p class="small muted" style="margin:0">Tudo é opcional: o que você preencher aqui já sai digitado no papel; o que ficar vazio sai em branco para escrever à mão.</p>`);
+    opt.push(fld('Nome do empregado', inp('nome', '', 'text', 'list="advpeople" placeholder="Nome completo"') + `<datalist id="advpeople">${people}</datalist>`));
+    opt.push(`<div class="grid2">${fld('Matrícula', inp('mat'))}${fld('Função', inp('func'))}</div>`);
+    opt.push(`<div class="grid2">${fld('Setor', inp('setor'))}${fld('Turno', sel('turno', '', [{v:'',l:'Marcar à mão'},{v:'Dia',l:'Dia'},{v:'Noite',l:'Noite'}], false))}</div>`);
+    opt.push(`<div class="grid2">${fld('Data da ocorrência', inp('data', '', 'date'))}${fld('Hora', inp('hora', '', 'time'))}</div>`);
+    opt.push(fld('Local / área / máquina', inp('local')));
+    opt.push(fld('Motivo', `<div class="tags">${ADV_MOTIVOS.map(m => `<label><input type="checkbox" name="mot" value="${esc(m)}"><span>${esc(m)}</span></label>`).join('')}</div>`));
+    opt.push(fld('Se marcou "Outro", qual', inp('outro')));
+    opt.push(fld('Descrição do fato', `<textarea name="desc" rows="4" placeholder="O que foi observado e qual regra foi descumprida"></textarea>`));
+    opt.push(`<div class="grid2">${fld('Medida aplicada', sel('medida', '', [{v:'',l:'Marcar à mão'}, ...ADV_MEDIDAS.map(m => ({v:m, l:m}))], false))}${fld('Dias de suspensão', inp('dias', '', 'number', 'min="1" max="30"'))}</div>`);
+    opt.push(fld('Histórico', sel('reinc', '', [{v:'',l:'Marcar à mão'},{v:'Primeira ocorrência',l:'Primeira ocorrência'},{v:'Reincidente',l:'Reincidente'}], false)));
+  }
+  opt.push(fld(form.id==='seg:adv' ? 'Quantidade de vias (1 do empregado + 1 da empresa)' : 'Quantidade de cópias no mesmo PDF', inp('copies', form.id==='seg:adv' ? '2' : '1', 'number', 'min="1" max="30"')));
+  const fill = form.id==='seg:adv' ? null : tpl ? ['Preencher no app', () => { if(tpl.id==='nr12-maquina' && !(S.machines||[]).length){ toast('Cadastre as máquinas primeiro.'); return go('machs'); } go('ckForm', {tpl:tpl.id}); }]
     : form.id==='ext:placas' ? ['Ver placas no app', () => go('signs', {tab:'nr23'})]
     : form.id.startsWith('ext:') ? ['Lançar inspeções no app', () => go('exts', {})]
     : ['Abrir reuniões no app', () => go('cipaMeetings', {})];
@@ -6948,14 +7037,23 @@ VIEWS.printForm = (r) => {
     </div>
     <form id="pf" class="panel stack" style="margin-top:12px" autocomplete="off" onsubmit="return false">
       ${opt.join('')}
-      <div class="actions"><button class="btn primary" type="button" id="pfgo">${icon('file')} Gerar PDF para imprimir</button><button class="btn" type="button" id="pffill">${icon('edit')} ${fill[0]}</button></div>
-      <p class="small muted" style="margin:0">Sai em A4${tpl && PF_TURNO(tpl) ? ' (a grade da semana sai deitada)' : ['ext:ronda','ext:placas'].includes(form.id) ? ' deitado' : ''}, com a coruja e as cores da Tempermax. No celular, abra o PDF e use Imprimir; no PC, mande direto para a impressora.</p>
+      <div class="actions"><button class="btn primary" type="button" id="pfgo">${icon('file')} Gerar PDF para imprimir</button>${fill ? `<button class="btn" type="button" id="pffill">${icon('edit')} ${fill[0]}</button>` : ''}</div>
+      <p class="small muted" style="margin:0">Sai em A4${tpl && PF_TURNO(tpl) ? ' (a grade da semana sai deitada)' : ['ext:ronda','ext:placas'].includes(form.id) ? ' deitado' : ''}, com a coruja e as cores da Tempermax. No PC abre direto a janela da impressora; no celular sai para compartilhar (WhatsApp, salvar ou imprimir).</p>
     </form>`,
   after(){
     const f = $('#pf');
     const sync = () => { const t = f.querySelector('[name="turnos"]'); const w = f.querySelector('[name="layout"]:checked'); if(t && w) t.closest('.field').style.display = w.value==='week' ? '' : 'none'; };
     f.querySelectorAll('[name="layout"]').forEach(x => x.onchange = sync); sync();
-    $('#pffill').onclick = fill[1];
+    if(fill) $('#pffill').onclick = fill[1];
+    if(form.id==='seg:adv'){
+      const dz = f.querySelector('[name="dias"]').closest('.field'), md = f.querySelector('[name="medida"]');
+      const syncD = () => { dz.style.display = md.value==='Suspensão' ? '' : 'none'; }; md.onchange = syncD; syncD();
+      f.querySelector('[name="nome"]').onchange = ev => {
+        const c = (S.collaborators||[]).find(x => trim(x.name).toLowerCase()===trim(ev.target.value).toLowerCase()); if(!c) return;
+        if(!f.mat.value) f.mat.value = c.registration || ''; if(!f.func.value) f.func.value = c.role || '';
+        if(!f.setor.value && c.workSectorId){ const w = byId('workSectors', c.workSectorId); if(w) f.setor.value = w.name || ''; }
+      };
+    }
     $('#pfgo').onclick = async () => {
       const btn = $('#pfgo'), old = btn.innerHTML; btn.disabled = true; btn.textContent = 'Gerando PDF…';
       try{ const o = pfOpts(form, new FormData(f)); const b64 = await pfPDF(form, o); await sharePdfB64(b64, pfFileName(form, o), form.titulo, `${form.titulo} · formulário para imprimir`); }
