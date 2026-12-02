@@ -2140,7 +2140,7 @@ var QRCode=req('index'),EC=req('QRErrorCorrectLevel');return function(text,level
 <script src="config.js"></script>
 <script>
 "use strict";
-const VERSION = '2.11.0';
+const VERSION = '2.11.1';
 const APP_NAME = 'SGST - Documentos';
 const FIREBASE_VER = '10.12.2';
 
@@ -3926,7 +3926,8 @@ VIEWS.oldRisk = (r) => {
 };
 
 /* ---------- inteligência artificial (Google Gemini) ---------- */
-const AI_MODELS = ['gemini-flash-latest','gemini-2.5-flash'];
+const AI_MODELS = ['gemini-flash-latest','gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash'];
+let AI_SAY = null; /* quem chama pode mostrar o andamento (ex.: "O Google está ocupado…") */
 function aiContext(){
   const setores = [...new Set([...(S.workSectors||[]).map(w => w.name), ...(CK.maquinas||[]).map(m => m.setor)].filter(Boolean))];
   const maqs = (CK.maquinas||[]).map(m => `${m.tag} ${m.nome}`).slice(0, 40);
@@ -3941,25 +3942,37 @@ async function aiCall(parts, json, schema){
   if(!P.aiKey) throw new Error('Cadastre a chave da IA em Mais › Inteligência artificial.');
   if(!navigator.onLine) throw new Error('Sem internet. A análise por IA precisa de conexão.');
   const models = [...new Set([P.aiModel, ...AI_MODELS].filter(Boolean))];
-  let lastErr = null;
+  const say = t => { try{ AI_SAY && AI_SAY(t); }catch(e){} };
+  let lastErr = null, busy = false, quota = false;
   for(const m of models){
     const body = {contents:[{role:'user', parts}], generationConfig:{temperature:0.3, ...(json ? {responseMimeType:'application/json', responseSchema:schema||AI_SCHEMA} : {})}};
-    let res;
-    try{ res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {method:'POST', headers:{'Content-Type':'application/json','x-goog-api-key':P.aiKey}, body:JSON.stringify(body)}); }
-    catch(e){ throw new Error('Não foi possível falar com o Google. Verifique a internet.'); }
-    const j = await res.json().catch(() => ({}));
-    if(res.ok){
-      const txt = (j.candidates?.[0]?.content?.parts||[]).map(p => p.text||'').join('');
-      if(!txt) throw new Error('A IA não devolveu resposta (o conteúdo pode ter sido bloqueado). Tente de novo.');
-      return txt;
+    for(let tent = 0; tent < 2; tent++){
+      let res;
+      try{ res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {method:'POST', headers:{'Content-Type':'application/json','x-goog-api-key':P.aiKey}, body:JSON.stringify(body)}); }
+      catch(e){ throw new Error('Não foi possível falar com o Google. Verifique a internet.'); }
+      const j = await res.json().catch(() => ({}));
+      if(res.ok){
+        const txt = (j.candidates?.[0]?.content?.parts||[]).map(p => p.text||'').join('');
+        if(!txt){ lastErr = new Error('A IA não devolveu resposta (o conteúdo pode ter sido bloqueado). Tente de novo.'); break; }
+        return txt;
+      }
+      const msg = j.error?.message || ('erro '+res.status);
+      if(res.status === 404 || /not found|not supported/i.test(msg)){ lastErr = new Error('Modelo indisponível: '+m); break; }
+      if(res.status === 400 && /API key/i.test(msg)) throw new Error('Chave da IA inválida. Confira em Mais › Inteligência artificial.');
+      if(res.status === 403) throw new Error('A chave não tem permissão para usar a IA. Crie a chave de novo no AI Studio.');
+      /* Google sobrecarregado (503/500/502/504, "high demand", "overloaded"): espera e tenta de novo; depois passa para outro modelo */
+      if([500,502,503,504].includes(res.status) || /high demand|overloaded|unavailable|try again later/i.test(msg)){
+        busy = true;
+        if(tent === 0){ say('O Google está ocupado. Tentando de novo…'); await sleep(2500); continue; }
+        say('O Google está ocupado. Tentando outro modelo de IA…'); break;
+      }
+      /* limite gratuito: cada modelo tem a sua cota, então tenta o próximo */
+      if(res.status === 429){ quota = true; say('Limite deste modelo atingido. Tentando outro modelo de IA…'); break; }
+      throw new Error(msg);
     }
-    const msg = j.error?.message || ('erro '+res.status);
-    if(res.status === 404 || /not found|not supported/i.test(msg)){ lastErr = new Error('Modelo indisponível: '+m); continue; }
-    if(res.status === 400 && /API key/i.test(msg)) throw new Error('Chave da IA inválida. Confira em Mais › Inteligência artificial.');
-    if(res.status === 403) throw new Error('A chave não tem permissão para usar a IA. Crie a chave de novo no AI Studio.');
-    if(res.status === 429) throw new Error('Limite gratuito da IA atingido por agora. Tente de novo em alguns minutos.');
-    throw new Error(msg);
   }
+  if(busy) throw new Error('Os servidores de IA do Google estão sobrecarregados agora. Isso é temporário: tente de novo em 1 ou 2 minutos.');
+  if(quota) throw new Error('Limite gratuito da IA atingido por agora. Tente de novo em alguns minutos.');
   throw lastErr || new Error('Nenhum modelo de IA disponível.');
 }
 async function aiAnalyzeRisk(x){
@@ -4408,7 +4421,8 @@ VIEWS.tinsp = (r) => {
       if(trim(cf.elements.summary.value + cf.elements.conclusion.value) && !confirmDo('A IA vai substituir o resumo, as prioridades e a conclusão que estão escritos. Continuar?')) return;
       btn.disabled = true; btn.textContent = 'Escrevendo a conclusão…'; $('#aimsg').textContent = 'Isso leva de 5 a 20 segundos.';
       try{
-        const a = await aiSummarizeTinsp(t, its);
+        AI_SAY = msg => { const el = $('#aimsg'); if(el) el.textContent = msg; };
+        const a = await aiSummarizeTinsp(t, its).finally(() => { AI_SAY = null; });
         Object.assign(t, a, {aiSummaryAt:nowISO(), updatedAt:nowISO()}); upsert('techInspections', t);
         logHist('IA', `Conclusão da inspeção ${t.number} por IA`);
         toast('Conclusão pronta. Revise antes de enviar.'); render();
@@ -4492,7 +4506,8 @@ VIEWS.tinspItem = (r) => {
       if(byHand && !x.aiUsed && !confirmDo('A análise já tem texto. A IA vai substituir o que está preenchido. Continuar?')) return;
       btn.disabled = true; btn.textContent = 'Analisando as fotos…'; $('#aimsg').textContent = 'Isso leva de 5 a 20 segundos.';
       try{
-        const a = await aiAnalyzeTinspItem(x, t);
+        AI_SAY = msg => { const el = $('#aimsg'); if(el) el.textContent = msg; };
+        const a = await aiAnalyzeTinspItem(x, t).finally(() => { AI_SAY = null; });
         Object.assign(x, a, {aiUsed:true, aiAt:nowISO()});
         logHist('IA', `Inspeção ${t.number} · não conformidade analisada por IA · ${a.title}`);
         render(); setTimeout(() => { const el = $('#analysis'); el && el.scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
@@ -4517,8 +4532,10 @@ VIEWS.tinspItem = (r) => {
 /* ---------- IA ---------- */
 const TI_AI_SCHEMA = {type:'OBJECT', properties:{
   title:{type:'STRING'}, nr:{type:'STRING'}, nrItem:{type:'STRING'}, requirement:{type:'STRING'}, observed:{type:'STRING'}, risk:{type:'STRING'},
-  measures:{type:'STRING'}, grade:{type:'STRING', enum:['I1','I2','I3','I4']}, ftype:{type:'STRING', enum:['S','M']}, priority:{type:'STRING', enum:TI_PRIO}, observations:{type:'STRING'}},
-  required:['title','nr','nrItem','requirement','risk','measures','grade','ftype','priority']};
+  measures:{type:'STRING'}, grade:{type:'STRING', enum:['I1','I2','I3','I4']}, ftype:{type:'STRING', enum:['S','M']}, priority:{type:'STRING', enum:TI_PRIO},
+  location:{type:'STRING'}, responsible:{type:'STRING'}, deadlineDays:{type:'INTEGER'}, observations:{type:'STRING'}},
+  required:['title','nr','nrItem','requirement','observed','risk','measures','grade','ftype','priority','location','responsible','deadlineDays']};
+const TI_PRAZO = {'Imediata':1, 'Alta':7, 'Média':30, 'Baixa':60};
 async function aiAnalyzeTinspItem(x, t){
   const photos = (x.media||[]).filter(m => /^data:image\/(jpe?g|png|webp)/i.test(m.url||''));
   if(!photos.length && !trim(x.observed)) throw new Error('Tire pelo menos uma foto ou escreva o que você viu.');
@@ -4537,14 +4554,23 @@ Responda em português do Brasil, de forma objetiva e prática:
 - grade: grau da infração pela NR-28 (Anexo II) para esse item: I1, I2, I3 ou I4. Se não souber o grau exato do item, estime pela gravidade e avise em observations
 - ftype: S para segurança do trabalho ou M para medicina do trabalho (NR-7 e afins)
 - priority: Imediata, Alta, Média ou Baixa
+- location: o local exato do problema, como se vê na foto (ex.: "parede ao lado da porta do box, extintor de pó químico"). Se o inspetor já informou o local, repita o que ele escreveu
+- responsible: a área ou o cargo que deve corrigir (ex.: Manutenção elétrica, Manutenção predial, Brigada de emergência, Produção, Compras, SESMT). Não invente nomes de pessoas
+- deadlineDays: prazo para corrigir, em dias, de acordo com a prioridade (Imediata: 1, Alta: até 7, Média: até 30, Baixa: até 60)
 - observations: o que não dá para afirmar só pela foto e o que deve ser conferido no texto oficial
 Se a foto não mostrar não conformidade clara, diga isso no title e use grade I1 e priority Baixa.`;
   const parts = [{text:prompt}, ...photos.slice(0,4).map(m => ({inline_data:{mime_type:m.url.slice(5, m.url.indexOf(';')), data:m.url.split(',')[1]}}))];
   const txt = await aiCall(parts, true, TI_AI_SCHEMA);
   let j; try{ j = JSON.parse(txt.replace(/```json|```/g,'').trim()); }catch(e){ throw new Error('A resposta da IA veio em formato inesperado. Tente de novo.'); }
   const nr = trim(j.nr).toUpperCase().replace(/^NR\s*-?\s*0?(\d+)/, (m, n) => 'NR-' + String(n).padStart(2,'0'));
+  const priority = TI_PRIO.includes(j.priority) ? j.priority : '';
+  const dias = Math.max(0, Math.min(365, parseInt(j.deadlineDays, 10) || TI_PRAZO[priority] || 30));
+  const base = String(t.date || '').slice(0,10) > today() ? String(t.date).slice(0,10) : today();
+  /* local, responsável e prazo: a IA só preenche o que estiver vazio (não apaga o que você digitou) */
   return {title:trim(j.title), nr, nrItem:trim(j.nrItem), requirement:trim(j.requirement), observed:trim(x.observed) || trim(j.observed), risk:trim(j.risk), measures:trim(j.measures),
-    grade:['I1','I2','I3','I4'].includes(j.grade) ? j.grade : '', ftype:j.ftype === 'M' ? 'M' : 'S', priority:TI_PRIO.includes(j.priority) ? j.priority : '', aiNotes:trim(j.observations)};
+    grade:['I1','I2','I3','I4'].includes(j.grade) ? j.grade : '', ftype:j.ftype === 'M' ? 'M' : 'S', priority, aiNotes:trim(j.observations),
+    location:trim(x.location) || trim(j.location), responsible:trim(x.responsible) || trim(j.responsible),
+    deadline:x.deadline || addDays(base, dias), status:x.status || 'ABERTA'};
 }
 const TI_SUM_SCHEMA = {type:'OBJECT', properties:{summary:{type:'STRING'}, priorities:{type:'STRING'}, conclusion:{type:'STRING'}}, required:['summary','priorities','conclusion']};
 async function aiSummarizeTinsp(t, its){
