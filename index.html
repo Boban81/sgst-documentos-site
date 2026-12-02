@@ -588,6 +588,9 @@ h2:first-child{margin-top:4px}
 .mod.ck .mico{background:var(--blue-soft);color:var(--blue)}
 .mod.cipa .mico{background:var(--ok-soft);color:var(--ok)}
 .mod.nr .mico{background:var(--brand-soft);color:var(--brand-text)}
+.mod.insp{border-left:8px solid var(--yellow)}.mod.insp .mico{background:var(--amber-soft);color:var(--amber)}
+.epiico.t-amber{background:var(--amber-soft);color:var(--amber)}
+.chip.ti-g{font-weight:800;color:#fff}.chip.ti-i1{background:#3f8c59}.chip.ti-i2{background:#c98a06}.chip.ti-i3{background:#d9480f}.chip.ti-i4{background:#b80c1f}
 .dashlink{border-left:0;border-radius:var(--r-lg);padding:14px;margin-top:0}
 .dashlink .ic{width:24px;height:24px}
 .dashlink>.ic:first-child{color:#ff8a72;background:rgba(255,255,255,.1);border-radius:11px;padding:8px;width:40px;height:40px}
@@ -826,9 +829,9 @@ details.sec>summary{min-height:48px}
 dialog{border-radius:var(--r-lg);box-shadow:var(--shadow-md)}
 .empty{border:1px dashed var(--line);border-radius:var(--r-lg);background:var(--surface)}
 </style>
-<link rel="stylesheet" href="css/sgst-team.css?v=2.9.0-sg2">
-<link rel="stylesheet" href="css/sgst-marca-documentos.css?v=2.9.0-sg2">
-<link rel="stylesheet" href="css/sgst-icones.css?v=2.9.0-sg2">
+<link rel="stylesheet" href="css/sgst-team.css?v=2.10.0-sg2">
+<link rel="stylesheet" href="css/sgst-marca-documentos.css?v=2.10.0-sg2">
+<link rel="stylesheet" href="css/sgst-icones.css?v=2.10.0-sg2">
 </head>
 <body>
 <div id="app">
@@ -842,7 +845,7 @@ dialog{border-radius:var(--r-lg);box-shadow:var(--shadow-md)}
   </header>
   <main id="view"><div class="wrap"><p class="muted">Carregando…</p></div></main>
   <nav class="tabs" id="tabs">
-    <button data-tab="home" data-alt="dash cipa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Início</button>
+    <button data-tab="home" data-alt="dash cipa tinsps"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Início</button>
     <button data-tab="dash" class="side-only"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg>Dashboard</button>
     <button data-tab="nr23"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6.5V3a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.5" /><path d="M9 18h8" /><path d="M18 3h-3" /><path d="M11 3a6 6 0 0 0-6 6v11" /><path d="M5 13h4" /><path d="M17 10a4 4 0 0 0-8 0v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2Z" /></svg>NR-23</button>
     <button data-tab="checks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg>Checklists</button>
@@ -2133,7 +2136,7 @@ var QRCode=req('index'),EC=req('QRErrorCorrectLevel');return function(text,level
 <script src="config.js"></script>
 <script>
 "use strict";
-const VERSION = '2.9.0';
+const VERSION = '2.10.0';
 const APP_NAME = 'SGST - Documentos';
 const FIREBASE_VER = '10.12.2';
 
@@ -2198,7 +2201,7 @@ const occIcon = t => t==='INCIDENTE'
 
 /* ---------- ícones (SVG de contorno, um só estilo; funcionam offline) ---------- */
 /* ícones: biblioteca única SG SST (Lucide, licença ISC); funcionam offline. IC_ALIAS mantém os nomes antigos funcionando. */
-const IC = {"house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" />","fire-extinguisher":"<path d=\"M15 6.5V3a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.5\" /><path d=\"M9 18h8\" /><path d=\"M18 3h-3\" /><path d=\"M11 3a6 6 0 0 0-6 6v11\" /><path d=\"M5 13h4\" /><path d=\"M17 10a4 4 0 0 0-8 0v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2Z\" />","clipboard-check":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"m9 14 2 2 4-4\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" />","book-open-text":"<path d=\"M12 5v16\" /><path d=\"M16 13h2\" /><path d=\"M16 9h2\" /><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\" /><path d=\"M6 13h2\" /><path d=\"M6 9h2\" />","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"19\" cy=\"12\" r=\"1\" /><circle cx=\"5\" cy=\"12\" r=\"1\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","flame":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />","calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /><path d=\"M16 10h.01\" /><path d=\"M12 10h.01\" /><path d=\"M8 10h.01\" /><path d=\"M12 14h.01\" /><path d=\"M8 14h.01\" /><path d=\"M12 18h.01\" /><path d=\"M8 18h.01\" />","id-card":"<path d=\"M13 19a4 4 0 00-8 0\" /><path d=\"M16 10h2\" /><path d=\"M16 14h2\" /><circle cx=\"9\" cy=\"12\" r=\"3\" /><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" />","shield-plus":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"M9 12h6\" /><path d=\"M12 9v6\" />","hard-hat":"<path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\" /><path d=\"M14 6a6 6 0 0 1 6 6v3\" /><path d=\"M4 15v-3a6 6 0 0 1 6-6\" /><rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\" />","calendar-days":"<path d=\"M8 2v3\" /><path d=\"M16 2v3\" /><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /><path d=\"M3 9h18\" /><path d=\"M8 13h.01\" /><path d=\"M12 13h.01\" /><path d=\"M16 13h.01\" /><path d=\"M8 17h.01\" /><path d=\"M12 17h.01\" /><path d=\"M16 17h.01\" />","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /><path d=\"m14.5 12.5 2-2\" /><path d=\"m11.5 9.5 2-2\" /><path d=\"m8.5 6.5 2-2\" /><path d=\"m17.5 15.5 2-2\" />","vote":"<path d=\"m9 12 2 2 4-4\" /><path d=\"M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z\" /><path d=\"M22 19H2\" />","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /><circle cx=\"12\" cy=\"13\" r=\"3\" />","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />","image-plus":"<path d=\"M16 5h6\" /><path d=\"M19 2v6\" /><path d=\"M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /><circle cx=\"9\" cy=\"9\" r=\"2\" />","scan-qr-code":"<path d=\"M17 12v4a1 1 0 0 1-1 1h-4\" /><path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /><path d=\"M17 8V7\" /><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /><path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /><path d=\"M7 17h.01\" /><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /><rect x=\"7\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16 9-5.5 5.5L8 12\" />","x":"<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />","circle-x":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m15 9-6 6\" /><path d=\"m9 9 6 6\" />","minus":"<path d=\"M5 12h14\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 6v6l4 2\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />","external-link":"<path d=\"M15 3h6v6\" /><path d=\"M10 14 21 3\" /><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />","cog":"<path d=\"M11 10.27 7 3.34\" /><path d=\"m11 13.73-4 6.93\" /><path d=\"M12 22v-2\" /><path d=\"M12 2v2\" /><path d=\"M14 12h8\" /><path d=\"m17 20.66-1-1.73\" /><path d=\"m17 3.34-1 1.73\" /><path d=\"M2 12h2\" /><path d=\"m20.66 17-1.73-1\" /><path d=\"m20.66 7-1.73 1\" /><path d=\"m3.34 17 1.73-1\" /><path d=\"m3.34 7 1.73 1\" /><circle cx=\"12\" cy=\"12\" r=\"2\" /><circle cx=\"12\" cy=\"12\" r=\"8\" />","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","mic":"<path d=\"M12 19v3\" /><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" /><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\" />","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\" />","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" />","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /><circle cx=\"12\" cy=\"10\" r=\"3\" />","plus":"<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />","share-2":"<circle cx=\"18\" cy=\"5\" r=\"3\" /><circle cx=\"6\" cy=\"12\" r=\"3\" /><circle cx=\"18\" cy=\"19\" r=\"3\" /><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />","trash-2":"<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" />","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />","printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />","file-down":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M12 18v-6\" /><path d=\"m9 15 3 3 3-3\" />","file-exclamation-point":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" />","search-x":"<path d=\"m13.5 8.5-5 5\" /><path d=\"m8.5 8.5 5 5\" /><circle cx=\"11\" cy=\"11\" r=\"8\" /><path d=\"m21 21-4.3-4.3\" />"};
+const IC = {"clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"M12 11h4\" /><path d=\"M12 16h4\" /><path d=\"M8 11h.01\" /><path d=\"M8 16h.01\" />","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" />","fire-extinguisher":"<path d=\"M15 6.5V3a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.5\" /><path d=\"M9 18h8\" /><path d=\"M18 3h-3\" /><path d=\"M11 3a6 6 0 0 0-6 6v11\" /><path d=\"M5 13h4\" /><path d=\"M17 10a4 4 0 0 0-8 0v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2Z\" />","clipboard-check":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"m9 14 2 2 4-4\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" />","book-open-text":"<path d=\"M12 5v16\" /><path d=\"M16 13h2\" /><path d=\"M16 9h2\" /><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\" /><path d=\"M6 13h2\" /><path d=\"M6 9h2\" />","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"19\" cy=\"12\" r=\"1\" /><circle cx=\"5\" cy=\"12\" r=\"1\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","flame":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />","calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /><path d=\"M16 10h.01\" /><path d=\"M12 10h.01\" /><path d=\"M8 10h.01\" /><path d=\"M12 14h.01\" /><path d=\"M8 14h.01\" /><path d=\"M12 18h.01\" /><path d=\"M8 18h.01\" />","id-card":"<path d=\"M13 19a4 4 0 00-8 0\" /><path d=\"M16 10h2\" /><path d=\"M16 14h2\" /><circle cx=\"9\" cy=\"12\" r=\"3\" /><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" />","shield-plus":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"M9 12h6\" /><path d=\"M12 9v6\" />","hard-hat":"<path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\" /><path d=\"M14 6a6 6 0 0 1 6 6v3\" /><path d=\"M4 15v-3a6 6 0 0 1 6-6\" /><rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\" />","calendar-days":"<path d=\"M8 2v3\" /><path d=\"M16 2v3\" /><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /><path d=\"M3 9h18\" /><path d=\"M8 13h.01\" /><path d=\"M12 13h.01\" /><path d=\"M16 13h.01\" /><path d=\"M8 17h.01\" /><path d=\"M12 17h.01\" /><path d=\"M16 17h.01\" />","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /><path d=\"m14.5 12.5 2-2\" /><path d=\"m11.5 9.5 2-2\" /><path d=\"m8.5 6.5 2-2\" /><path d=\"m17.5 15.5 2-2\" />","vote":"<path d=\"m9 12 2 2 4-4\" /><path d=\"M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z\" /><path d=\"M22 19H2\" />","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /><circle cx=\"12\" cy=\"13\" r=\"3\" />","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />","image-plus":"<path d=\"M16 5h6\" /><path d=\"M19 2v6\" /><path d=\"M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /><circle cx=\"9\" cy=\"9\" r=\"2\" />","scan-qr-code":"<path d=\"M17 12v4a1 1 0 0 1-1 1h-4\" /><path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /><path d=\"M17 8V7\" /><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /><path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /><path d=\"M7 17h.01\" /><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /><rect x=\"7\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16 9-5.5 5.5L8 12\" />","x":"<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />","circle-x":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m15 9-6 6\" /><path d=\"m9 9 6 6\" />","minus":"<path d=\"M5 12h14\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 6v6l4 2\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />","external-link":"<path d=\"M15 3h6v6\" /><path d=\"M10 14 21 3\" /><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />","cog":"<path d=\"M11 10.27 7 3.34\" /><path d=\"m11 13.73-4 6.93\" /><path d=\"M12 22v-2\" /><path d=\"M12 2v2\" /><path d=\"M14 12h8\" /><path d=\"m17 20.66-1-1.73\" /><path d=\"m17 3.34-1 1.73\" /><path d=\"M2 12h2\" /><path d=\"m20.66 17-1.73-1\" /><path d=\"m20.66 7-1.73 1\" /><path d=\"m3.34 17 1.73-1\" /><path d=\"m3.34 7 1.73 1\" /><circle cx=\"12\" cy=\"12\" r=\"2\" /><circle cx=\"12\" cy=\"12\" r=\"8\" />","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","mic":"<path d=\"M12 19v3\" /><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" /><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\" />","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\" />","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" />","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /><circle cx=\"12\" cy=\"10\" r=\"3\" />","plus":"<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />","share-2":"<circle cx=\"18\" cy=\"5\" r=\"3\" /><circle cx=\"6\" cy=\"12\" r=\"3\" /><circle cx=\"18\" cy=\"19\" r=\"3\" /><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />","trash-2":"<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" />","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />","printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />","file-down":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M12 18v-6\" /><path d=\"m9 15 3 3 3-3\" />","file-exclamation-point":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" />","search-x":"<path d=\"m13.5 8.5-5 5\" /><path d=\"m8.5 8.5 5 5\" /><circle cx=\"11\" cy=\"11\" r=\"8\" /><path d=\"m21 21-4.3-4.3\" />"};
 const IC_ALIAS = {"home":"house","clipboard":"clipboard-check","file":"file-text","calc":"calculator","badge":"id-card","helmet":"hard-hat","calendar":"calendar-days","qr":"scan-qr-code","alert":"triangle-alert","check-circle":"circle-check","x-circle":"circle-x","refresh":"refresh-cw","extlink":"external-link","machine":"cog","chevron":"chevron-right","chart":"chart-column","edit":"pencil","pin":"map-pin","extinguisher":"fire-extinguisher"};
 function icon(n, cls=''){ n = IC_ALIAS[n] || n; return `<svg class="ic${cls ? ' '+cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${IC[n]||''}</svg>`; }
 
@@ -2230,7 +2233,7 @@ const DB = {
 };
 
 /* ---------- estado ---------- */
-const ARRAY_DEFAULTS = ['cipaMeetings','clients','units','sectors','workSectors','locations','extinguishers','inspections','collaborators','safetyInspections','riskReports','nonConformities','pgrRisks','pgrPrograms','pgrActions','sesmtProfiles','sesmtProfessionals','sesmtTasks','sesmtCritical','sesmtAsos','trainings','epiItems','epiDeliveries','occurrences','machines','checklists','fleetVehicles','fleetDrivers','fleetInspections','industrialAssets','industrialEvents','cipaCalculations','cipaCalendars','cipaMembers','brigadistas','sstDocuments','pppRecords','history','riskRecords'];
+const ARRAY_DEFAULTS = ['cipaMeetings','clients','units','sectors','workSectors','locations','extinguishers','inspections','collaborators','safetyInspections','riskReports','nonConformities','pgrRisks','pgrPrograms','pgrActions','sesmtProfiles','sesmtProfessionals','sesmtTasks','sesmtCritical','sesmtAsos','trainings','epiItems','epiDeliveries','occurrences','machines','checklists','fleetVehicles','fleetDrivers','fleetInspections','industrialAssets','industrialEvents','cipaCalculations','cipaCalendars','cipaMembers','brigadistas','sstDocuments','pppRecords','history','riskRecords','techInspections','techInspItems'];
 let S = null;                                  // dados (mesmo formato do backup, schemaVersion 14)
 let SY = { dirty:{}, tomb:{}, metaTs:{}, uid:null };  // controle de sincronização
 let P = { name:'', firebaseConfig:null };       // preferências deste aparelho
@@ -2434,7 +2437,7 @@ function render(scrollTop){
   draftAttach(r);
   if(scrollTop) $('#view').scrollTop = 0;
 }
-function softRender(){ if(PRES) drawPres(); if(['costSet','riskForm','aiSet','extForm','inspForm','occForm','places','cloud','scan','ckForm','machForm','mscan','cipaCfgView','cipaMember','cipaMeet','cipaAta','brigCalc','brigForm','printForm'].includes(cur().v)) return; const y = $('#view').scrollTop; render(); $('#view').scrollTop = y; }
+function softRender(){ if(PRES) drawPres(); if(['costSet','riskForm','aiSet','extForm','inspForm','occForm','places','cloud','scan','ckForm','machForm','mscan','cipaCfgView','cipaMember','cipaMeet','cipaAta','brigCalc','brigForm','printForm','tinspForm','tinspItem'].includes(cur().v)) return; const y = $('#view').scrollTop; render(); $('#view').scrollTop = y; }
 const confirmDo = msg => window.confirm(msg);
 
 /* ---------- modo claro / escuro ---------- */
@@ -2623,6 +2626,7 @@ VIEWS.home = () => {
       ${moduleCard({cls:'ext', attr:'data-mod="nr23"', ic:icon('flame'), title:'NR-23 · Incêndio' + lv(venc + bv, warn), desc:'Extintores, calculadora da brigada e brigadistas com crachá', meta:esc(extSub) + (brigActive().length ? ` · ${brigActive().length} brigadista${brigActive().length>1?'s':''}` : '')})}
       ${moduleCard({cls:'ck', attr:'data-mod="checks"', ic:icon('clipboard-check'), title:'Checklists' + lv(ckV, mdue - (S.machines||[]).filter(m => machStatus(m).k==='venc').length), desc:'NR-11, NR-12, Permissão de Trabalho e auditoria', meta:esc(ckSub)})}
       ${moduleCard({cls:'cipa', attr:'data-go="cipa"', ic:icon('users'), title:'CIPA · NR-05' + lv(cipaV, cipaW), desc:'Membros, reuniões, atas por áudio e eleição', meta:esc(cipaHomeSub())})}
+      ${moduleCard({cls:'insp', attr:'data-go="tinsps"', ic:icon('clipboard-list'), title:'Inspeção técnica' + (tiOpenAll() ? '<span class="modst s-warn">Atenção</span>' : ''), desc:'Relatório de não conformidades com foto, NR, multa estimada e IA', meta:esc(tiHomeSub())})}
       ${moduleCard({cls:'nr', attr:'data-mod="nrs"', ic:icon('book-open-text'), title:'NRs', desc:'Normas Regulamentadoras', meta:'Consulta direta no site do Ministério do Trabalho'})}
     </div>
     <p class="small muted" style="text-align:center;margin-top:22px">SGST Documentos ${VERSION}</p>
@@ -4211,6 +4215,474 @@ async function sendRiskPDF(x, btn){
       else{ const u = document.createElement('a'); u.href = URL.createObjectURL(blob); u.download = name; document.body.appendChild(u); u.click(); setTimeout(() => { URL.revokeObjectURL(u.href); u.remove(); }, 1500); toast('PDF baixado'); }
     }
     x.lastSentAt = nowISO(); upsert('riskRecords', x);
+  }catch(e){ if(!/cancel|abort/i.test(e.message||e.name||'')) toast('Não foi possível gerar o PDF: '+(e.message||e)); }
+  finally{ if(btn){ btn.disabled = false; btn.innerHTML = old; } }
+}
+
+/* ======================================================================
+   INSPEÇÃO TÉCNICA DE SEGURANÇA (relatório de não conformidades)
+   Cada relatório (techInspections) tem várias não conformidades (techInspItems),
+   cada uma com fotos, NR e item, o que a norma exige, risco, medidas e o grau
+   da infração (NR-28) para estimar a multa mínima e máxima.
+   A IA (Gemini, mesma chave do app) sugere a análise de cada item e a conclusão.
+   ====================================================================== */
+const TI_UFIR = 1.0641;
+/* NR-28, Anexo I: gradação das multas em UFIR (até N empregados: [I1], [I2], [I3], [I4] com mínimo e máximo) */
+const NR28 = {
+  S:[[10,[630,729],[1129,1393],[1691,2091],[2252,2792]],[25,[730,830],[1394,1664],[2092,2495],[2793,3334]],[50,[831,963],[1665,1935],[2496,2898],[3335,3876]],
+     [100,[964,1104],[1936,2200],[2899,3302],[3877,4418]],[250,[1105,1241],[2201,2471],[3303,3718],[4419,4948]],[500,[1242,1374],[2472,2748],[3719,4121],[4949,5490]],
+     [1000,[1375,1507],[2749,3020],[4122,4525],[5491,6033]],[Infinity,[1508,1646],[3021,3284],[4526,4929],[6034,6304]]],
+  M:[[10,[378,428],[676,839],[1015,1254],[1350,1680]],[25,[429,498],[840,1002],[1255,1500],[1681,1998]],[50,[499,580],[1003,1166],[1501,1746],[1999,2320]],
+     [100,[581,662],[1167,1324],[1747,1986],[2321,2648]],[250,[663,744],[1325,1482],[1987,2225],[2649,2976]],[500,[745,826],[1483,1646],[2226,2471],[2977,3297]],
+     [1000,[827,906],[1647,1810],[2472,2717],[3298,3618]],[Infinity,[907,990],[1811,1973],[2718,2957],[3619,3782]]]
+};
+const TI_GRADES = [{v:'I1', l:'I1 · leve'},{v:'I2', l:'I2 · média'},{v:'I3', l:'I3 · grave'},{v:'I4', l:'I4 · gravíssima'}];
+const TI_TYPES = [{v:'S', l:'Segurança do trabalho'},{v:'M', l:'Medicina do trabalho (NR-7 e afins)'}];
+const TI_PRIO = ['Imediata','Alta','Média','Baixa'];
+const TI_ITEM_ST = ['ABERTA','EM ANDAMENTO','CORRIGIDA'];
+const TI_ST = ['EM ELABORAÇÃO','CONCLUÍDO'];
+const TI_OBJ = 'Levantar as não conformidades de segurança e saúde no trabalho encontradas nesta inspeção para eliminar ou controlar os riscos identificados nos setores. Cabe ao empregador eliminar as condições inseguras do ambiente de trabalho, adotando medidas preventivas para evitar acidentes. O relatório se baseia nas Normas Regulamentadoras e no PGR da empresa, e cada não conformidade foi registrada com foto para facilitar a identificação e a correção.';
+
+const tiOpenAll = () => (S.techInspItems||[]).filter(i => i.status !== 'CORRIGIDA' && (S.techInspections||[]).some(t => t.id === i.inspId)).length;
+const tiHomeSub = () => { const n = (S.techInspections||[]).length, o = tiOpenAll(); return n ? `${plural2(n, 'relatório', 'relatórios')} · ${o} não conformidade${o===1?'':'s'} em aberto` : 'Nenhuma inspeção ainda'; };
+const tiItems = id => (S.techInspItems||[]).filter(x => x.inspId === id).sort((a,b) => (a.n||0) - (b.n||0) || String(a.createdAt).localeCompare(String(b.createdAt)));
+const tiEmp = t => parseInt(t.employees || S.company?.employees, 10) || 0;
+const tiUfir = t => { const v = parseFloat(String(t.ufir ?? '').replace(',', '.')); return v > 0 ? v : TI_UFIR; };
+function tiFine(it, t){
+  const g = ['I1','I2','I3','I4'].indexOf(it.grade), n = tiEmp(t);
+  if(g < 0 || !n) return null;
+  const row = NR28[it.ftype === 'M' ? 'M' : 'S'].find(r => n <= r[0]), [a, b] = row[g+1], u = tiUfir(t);
+  return {ufirMin:a, ufirMax:b, min:a*u, max:b*u};
+}
+function tiTotals(t, items){
+  let min = 0, max = 0, n = 0;
+  items.forEach(it => { const f = tiFine(it, t); if(f){ min += f.min; max += f.max; n++; } });
+  return {min, max, n, open: items.filter(i => i.status !== 'CORRIGIDA').length};
+}
+function tiNextNumber(year){
+  let max = 0; (S.techInspections||[]).forEach(x => { const m = /^RIT (\d+)\/(\d{4})$/.exec(x.number||''); if(m && m[2] === String(year)) max = Math.max(max, +m[1]); });
+  return `RIT ${String(max+1).padStart(3,'0')}/${year}`;
+}
+const tiStChip = st => `<span class="chip c-${st==='CORRIGIDA'||st==='CONCLUÍDO'?'ok':st==='EM ANDAMENTO'||st==='EM ELABORAÇÃO'?'rec':'warn'}">${esc(st||'ABERTA')}</span>`;
+const tiGradeChip = g => g ? `<span class="chip ti-g ti-${esc(g.toLowerCase())}">${esc(g)}</span>` : '';
+const tiNr = it => [it.nr, it.nrItem].filter(Boolean).join(' · ');
+const tiPlace = t => [nameOf('units', t.unitId), nameOf('workSectors', t.workSectorId), t.area].filter(Boolean).join(' › ');
+
+/* ---------- lista de relatórios ---------- */
+VIEWS.tinsps = (r) => {
+  const all = [...(S.techInspections||[])].sort((a,b) => String(b.date+b.createdAt).localeCompare(String(a.date+a.createdAt)));
+  const allItems = S.techInspItems||[];
+  const openItems = allItems.filter(i => i.status !== 'CORRIGIDA' && all.some(t => t.id === i.inspId)).length;
+  const fixed = allItems.filter(i => i.status === 'CORRIGIDA').length;
+  let totMax = 0; all.forEach(t => { totMax += tiTotals(t, tiItems(t.id).filter(i => i.status !== 'CORRIGIDA')).max; });
+  return { title:'Inspeção técnica', html:`
+    <button class="btn primary full" id="new">${icon('plus')} Nova inspeção técnica</button>
+    <div class="tiles" style="margin-top:12px">
+      <div class="tile gray"><b>${all.length}</b><span>Relatórios</span></div>
+      <div class="tile ${openItems?'amber':'ok'}"><b>${openItems}</b><span>Não conformidades em aberto</span></div>
+      <div class="tile ok"><b>${fixed}</b><span>Corrigidas</span></div>
+      <div class="tile ${totMax?'red':'gray'}"><b>${totMax ? fmtRk(totMax) : '—'}</b><span>Multa máxima estimada (em aberto)</span></div>
+    </div>
+    <p class="small muted" style="margin:8px 2px 0">Relatório com foto de cada não conformidade, a NR e o item descumprido, as medidas de correção e a multa estimada pela NR-28. A IA ajuda a analisar as fotos.</p>
+    <div class="list" style="margin-top:12px">${all.map(t => {
+      const its = tiItems(t.id), tt = tiTotals(t, its), ph = its.flatMap(i => i.media||[]).find(m => /^data:image\//.test(m.url||''));
+      return `<button class="card risk" data-ti="${t.id}">${ph ? `<img class="thumb" src="${ph.url}" alt="">` : `<span class="epiico t-amber">${icon('clipboard-list')}</span>`}<div class="grow">
+        <div class="row"><span class="title grow">${esc(t.title || 'Inspeção técnica')}</span>${tiStChip(t.status)}</div>
+        <div class="sub">${esc(t.number||'')} · ${fmtDate(t.date)} · ${esc(tiPlace(t) || 'Local não informado')}</div>
+        <div class="sub">${plural2(its.length, 'não conformidade', 'não conformidades')}${tt.open ? ` · ${tt.open} em aberto` : ''}${tt.n ? ` · multa ${fmtRk(tt.min)} a ${fmtRk(tt.max)}` : ''}</div></div>${icon('chevron-right','chev')}</button>`;
+    }).join('') || '<div class="empty">Nenhuma inspeção técnica ainda. Toque em <b>Nova inspeção técnica</b>.</div>'}</div>
+  `, after(){
+    $('#new').onclick = () => go('tinspForm', {});
+    document.querySelectorAll('[data-ti]').forEach(b => b.onclick = () => go('tinsp', {id:b.dataset.ti}));
+  }};
+};
+
+/* ---------- cabeçalho do relatório (novo / editar) ---------- */
+VIEWS.tinspForm = (r) => {
+  const isNew = !r.id;
+  if(!r.draft){
+    const base = isNew ? {id:genId('RIT'), number:'', title:'', date:today(), unitId:S.units[0]?.id||'', workSectorId:'', area:'', inspector:P.name||'', accompanied:'', objective:TI_OBJ, basis:'NRs aplicáveis e PGR da empresa', employees:S.company?.employees||'', ufir:String(TI_UFIR).replace('.', ','), status:'EM ELABORAÇÃO', summary:'', priorities:'', conclusion:'', createdAt:nowISO()} : byId('techInspections', r.id);
+    if(!base) return {title:'Inspeção', html:'<div class="empty e-nf">Inspeção não encontrada.</div>'};
+    r.draft = JSON.parse(JSON.stringify(base));
+  }
+  const t = r.draft;
+  const ws = (S.workSectors||[]).filter(w => !t.unitId || w.unitId === t.unitId).map(w => ({v:w.id, l:w.name}));
+  return { title: isNew ? 'Nova inspeção técnica' : 'Editar inspeção', html:`
+  <p class="small muted" style="margin:0 0 10px">${isNew ? `Esta inspeção vai receber o <b>Nº ${esc(tiNextNumber(String(t.date||today()).slice(0,4)))}</b> ao salvar.` : `Inspeção <b>${esc(t.number||'')}</b>`}</p>
+  <form id="f" autocomplete="off">
+    <fieldset><legend>1. Identificação</legend>
+      ${fld('Título do relatório', inp('title', t.title, 'text', 'placeholder="Ex.: Inspeção geral da Têmpera" required'))}
+      <div class="grid2">${fld('Data da inspeção', inp('date', t.date, 'date', 'required'))}${fld('Status', sel('status', t.status, TI_ST, false))}</div>
+      ${fld('Unidade', sel('unitId', t.unitId, (S.units||[]).map(u => ({v:u.id, l:u.name}))))}
+      ${fld('Setor', sel('workSectorId', t.workSectorId, ws))}
+      ${fld('Área ou local inspecionado', inp('area', t.area, 'text', 'placeholder="Ex.: fábrica toda, pátio, expedição"'))}
+      ${fld('Inspeção feita por', inp('inspector', t.inspector))}
+      ${fld('Acompanhada por (opcional)', inp('accompanied', t.accompanied, 'text', 'placeholder="Ex.: supervisor da área, cipeiro"'))}
+    </fieldset>
+    <fieldset><legend>2. Objetivo e base</legend>
+      ${fld('Objetivo', ta('objective', t.objective))}
+      ${fld('Base normativa', inp('basis', t.basis))}
+    </fieldset>
+    <fieldset><legend>3. Cálculo das multas (NR-28)</legend>
+      <div class="grid2">${fld('Nº de empregados do estabelecimento', inp('employees', t.employees, 'number', 'min="1" inputmode="numeric"'))}${fld('Valor da UFIR (R$)', inp('ufir', t.ufir, 'text', 'inputmode="decimal"'))}</div>
+      <p class="small muted" style="margin:0">A faixa de empregados define o valor da multa no Anexo I da NR-28. A UFIR usada pela fiscalização é R$ ${String(TI_UFIR).replace('.', ',')}.</p>
+    </fieldset>
+    <div class="sticky-save"><button class="btn primary full" type="submit">${isNew ? 'Criar inspeção' : 'Salvar alterações'}</button></div>
+  </form>`, after(){
+    const f = $('#f');
+    const FIELDS = ['title','date','status','unitId','workSectorId','area','inspector','accompanied','objective','basis','employees','ufir'];
+    f.unitId.onchange = () => { f.workSectorId.innerHTML = '<option value="">—</option>'+(S.workSectors||[]).filter(w => w.unitId === f.unitId.value).map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join(''); };
+    f.onsubmit = ev => {
+      ev.preventDefault(); const fd = new FormData(f); FIELDS.forEach(k => t[k] = trim(fd.get(k) ?? ''));
+      if(!t.title) return toast('Dê um título ao relatório.');
+      if(!t.number) t.number = tiNextNumber(String(t.date||today()).slice(0,4));
+      t.updatedAt = nowISO(); upsert('techInspections', t);
+      logHist(isNew ? 'Inspeção técnica criada' : 'Inspeção técnica editada', `${t.number} · ${t.title}`);
+      toast(isNew ? `Inspeção ${t.number} criada` : 'Alterações salvas');
+      if(isNew){ stack.pop(); stack.push({v:'tinsp', id:t.id}); render(true); } else goBack();
+    };
+  }};
+};
+
+/* ---------- relatório ---------- */
+VIEWS.tinsp = (r) => {
+  const t = byId('techInspections', r.id);
+  if(!t) return {title:'Inspeção', html:'<div class="empty e-nf">Inspeção não encontrada.</div>'};
+  const its = tiItems(t.id), tt = tiTotals(t, its), emp = tiEmp(t);
+  const byG = g => its.filter(i => i.grade === g).length;
+  const block = (title, v) => trim(v) ? `<h2>${esc(title)}</h2><div class="panel"><p style="margin:0;white-space:pre-wrap">${esc(v)}</p></div>` : '';
+  return { title:t.number || 'Inspeção', html:`
+    <div class="panel stack">
+      <div class="row"><span class="epiico t-amber">${icon('clipboard-list')}</span><span class="title grow" style="font-size:17px">${esc(t.title)}</span>${tiStChip(t.status)}</div>
+      <div class="small muted">${fmtDate(t.date)} · ${esc(tiPlace(t) || 'Local não informado')}${t.inspector ? ' · por '+esc(t.inspector) : ''}</div>
+    </div>
+    <div class="tiles" style="margin-top:12px">
+      <div class="tile gray"><b>${its.length}</b><span>Não conformidades</span></div>
+      <div class="tile ${tt.open?'amber':'ok'}"><b>${tt.open}</b><span>Em aberto</span></div>
+      <div class="tile red"><b>${tt.n ? fmtRk(tt.min) : '—'}</b><span>Multa mínima estimada</span></div>
+      <div class="tile red"><b>${tt.n ? fmtRk(tt.max) : '—'}</b><span>Multa máxima estimada</span></div>
+    </div>
+    ${!emp ? `<div class="banner" style="margin-top:10px">${icon('info')} Informe o nº de empregados em <b>Editar</b> para calcular as multas.</div>` : its.some(i => !i.grade) ? `<p class="small muted" style="margin:8px 2px 0">${its.filter(i => !i.grade).length} item(ns) sem grau de infração: não entram na soma das multas.</p>` : ''}
+    ${its.length ? `<p class="small muted" style="margin:8px 2px 0">Por grau: I4 ${byG('I4')} · I3 ${byG('I3')} · I2 ${byG('I2')} · I1 ${byG('I1')} · faixa de ${emp || '—'} empregados · UFIR R$ ${tiUfir(t).toLocaleString('pt-BR', {minimumFractionDigits:4})}</p>` : ''}
+    <div class="actions" style="margin-top:12px">
+      <button class="btn primary" id="add">${icon('plus')} Não conformidade</button>
+      <button class="btn" id="pdf">${icon('file-down')} PDF do relatório</button>
+      <button class="btn" id="edit">${icon('pencil')} Editar</button>
+    </div>
+    <h2>Não conformidades</h2>
+    <div class="list">${its.map((i, k) => {
+      const ph = (i.media||[]).find(m => /^data:image\//.test(m.url||'')), f = tiFine(i, t);
+      return `<button class="card risk" data-it="${i.id}">${ph ? `<img class="thumb" src="${ph.url}" alt="">` : `<span class="epiico t-amber">${icon('camera')}</span>`}<div class="grow">
+        <div class="row"><span class="title grow">${k+1}. ${esc(i.title || 'Não conformidade')}</span>${tiGradeChip(i.grade)}</div>
+        <div class="sub">${esc(tiNr(i) || 'NR não informada')}${i.location ? ' · '+esc(i.location) : ''}</div>
+        <div class="row" style="margin-top:4px;gap:6px;flex-wrap:wrap">${tiStChip(i.status)}${f ? `<span class="small muted">multa ${fmtR(f.min)} a ${fmtR(f.max)}</span>` : ''}${i.aiUsed ? `<span class="small muted">${icon('sparkles')} IA</span>` : ''}</div></div>${icon('chevron-right','chev')}</button>`;
+    }).join('') || '<div class="empty">Nenhuma não conformidade ainda. Toque em <b>Não conformidade</b> e tire a foto.</div>'}</div>
+    <h2>Conclusão</h2>
+    <div class="panel stack">
+      <button type="button" class="btn aibtn full" id="ai" ${its.length ? '' : 'disabled'}>${icon('sparkles')} ${trim(t.summary) ? 'Refazer resumo e conclusão com IA' : 'Gerar resumo e conclusão com IA'}</button>
+      <p class="small muted" id="aimsg" style="margin:0;text-align:center">${P.aiKey ? 'A IA lê todas as não conformidades e escreve o resumo, as prioridades e a conclusão. Revise antes de enviar.' : 'Para usar a IA, cadastre a chave em Mais › Inteligência artificial. Também dá para escrever à mão.'}</p>
+      <form id="cf" class="stack">
+        ${fld('Resumo da inspeção', ta('summary', t.summary))}
+        ${fld('Prioridades de correção', ta('priorities', t.priorities))}
+        ${fld('Conclusão', ta('conclusion', t.conclusion))}
+        <button class="btn" type="submit">${icon('check')} Salvar conclusão</button>
+      </form>
+    </div>
+    ${block('Objetivo', t.objective)}
+    <div style="margin-top:22px"><button class="btn danger full" id="del">${icon('trash-2')} Excluir inspeção</button></div>
+  `, after(){
+    $('#add').onclick = () => go('tinspItem', {inspId:t.id});
+    $('#edit').onclick = () => go('tinspForm', {id:t.id});
+    $('#pdf').onclick = ev => sendTinspPDF(t, ev.currentTarget);
+    document.querySelectorAll('[data-it]').forEach(b => b.onclick = () => go('tinspItem', {inspId:t.id, id:b.dataset.it}));
+    const cf = $('#cf');
+    cf.onsubmit = ev => { ev.preventDefault(); ['summary','priorities','conclusion'].forEach(k => t[k] = trim(cf.elements[k].value)); t.updatedAt = nowISO(); upsert('techInspections', t); toast('Conclusão salva'); };
+    $('#ai').onclick = async ev => {
+      const btn = ev.currentTarget;
+      if(!P.aiKey){ if(confirmDo('A chave da IA ainda não foi cadastrada neste aparelho. Abrir a configuração agora?')) go('aiSet'); return; }
+      if(trim(cf.elements.summary.value + cf.elements.conclusion.value) && !confirmDo('A IA vai substituir o resumo, as prioridades e a conclusão que estão escritos. Continuar?')) return;
+      btn.disabled = true; btn.textContent = 'Escrevendo a conclusão…'; $('#aimsg').textContent = 'Isso leva de 5 a 20 segundos.';
+      try{
+        const a = await aiSummarizeTinsp(t, its);
+        Object.assign(t, a, {aiSummaryAt:nowISO(), updatedAt:nowISO()}); upsert('techInspections', t);
+        logHist('IA', `Conclusão da inspeção ${t.number} por IA`);
+        toast('Conclusão pronta. Revise antes de enviar.'); render();
+      }catch(e){ btn.disabled = false; btn.innerHTML = icon('sparkles') + ' Gerar resumo e conclusão com IA'; $('#aimsg').textContent = e.message || String(e); toast(e.message || String(e)); }
+    };
+    $('#del').onclick = () => {
+      if(!confirmDo(`Excluir a inspeção ${t.number} e as ${its.length} não conformidades dela? Isso não pode ser desfeito.`)) return;
+      its.forEach(i => removeItem('techInspItems', i.id)); removeItem('techInspections', t.id);
+      logHist('Exclusão', `Inspeção técnica ${t.number}`); toast('Inspeção excluída'); goBack();
+    };
+  }};
+};
+
+/* ---------- não conformidade (nova / editar) ---------- */
+VIEWS.tinspItem = (r) => {
+  const t = byId('techInspections', r.inspId);
+  if(!t) return {title:'Inspeção', html:'<div class="empty e-nf">Inspeção não encontrada.</div>'};
+  const isNew = !r.id;
+  if(!r.draft){
+    const base = isNew ? {id:genId('RNC'), inspId:t.id, n:(tiItems(t.id).reduce((m,i) => Math.max(m, i.n||0), 0) + 1), location:'', observed:'', media:[], title:'', nr:'', nrItem:'', requirement:'', risk:'', measures:'', grade:'', ftype:'S', priority:'', responsible:'', deadline:'', status:'ABERTA', aiUsed:false, aiNotes:'', createdAt:nowISO()} : byId('techInspItems', r.id);
+    if(!base) return {title:'Não conformidade', html:'<div class="empty e-nf">Não conformidade não encontrada.</div>'};
+    r.draft = JSON.parse(JSON.stringify(base));
+  }
+  const x = r.draft, analyzed = x.aiUsed || trim(x.title);
+  const people = (S.collaborators||[]).filter(c => c.active !== false && c.name).map(c => `<option value="${esc(c.name)}">`).join('');
+  const fineTxt = it => { const f = tiFine(it, t); return f ? `${fmtR(f.min)} a ${fmtR(f.max)}` : (tiEmp(t) ? 'Escolha o grau da infração' : 'Informe o nº de empregados na inspeção'); };
+  return { title: isNew ? 'Nova não conformidade' : 'Editar não conformidade', html:`
+  <p class="small muted" style="margin:0 0 10px">${esc(t.number)} · ${esc(t.title)} · item ${x.n}</p>
+  <form id="f" autocomplete="off">
+    <fieldset><legend>1. Foto e local</legend>
+      <div id="media">${mediaHTML(x.media, true)}</div>
+      <div class="grid2" style="margin-top:8px">
+        <label class="btn">${icon('camera')} Tirar foto<input type="file" accept="image/*" capture="environment" id="cam" class="hidden"></label>
+        <label class="btn">${icon('image')} Da galeria<input type="file" accept="image/*" multiple id="gal" class="hidden"></label>
+      </div>
+      <p class="small muted" style="margin:6px 0 12px">Até 4 fotos. Evite fotografar rostos e documentos.</p>
+      ${fld('Local exato', inp('location', x.location, 'text', 'placeholder="Ex.: saída do forno, cavalete 3, quadro elétrico da lapidação"'))}
+      ${fld('O que você viu? (ajuda a IA)', ta('observed', x.observed))}
+    </fieldset>
+    <button type="button" class="btn aibtn full" id="ai">${icon('sparkles')} ${analyzed ? 'Analisar de novo com IA' : 'Analisar com IA'}</button>
+    <p class="small muted" id="aimsg" style="margin:6px 0 14px;text-align:center">${P.aiKey ? 'A IA olha as fotos e sugere a NR, o item, o risco, as medidas e o grau da infração. Revise antes de salvar.' : 'Para usar a IA, cadastre a chave em Mais › Inteligência artificial. Também dá para preencher à mão.'}</p>
+    <fieldset id="analysis"><legend>2. Não conformidade</legend>
+      ${x.aiUsed ? `<div class="banner" style="margin-bottom:10px">Sugestão da IA: confira a NR, o item e o grau no texto oficial antes de enviar.${x.aiNotes ? `<div class="small" style="margin-top:4px"><b>Observação da IA:</b> ${esc(x.aiNotes)}</div>` : ''}</div>` : ''}
+      ${fld('Título', inp('title', x.title, 'text', 'placeholder="Ex.: Fiação desencapada no piso molhado"'))}
+      <div class="grid2">${fld('NR', inp('nr', x.nr, 'text', 'placeholder="Ex.: NR-10" list="nrlist"'))}${fld('Item da NR', inp('nrItem', x.nrItem, 'text', 'placeholder="Ex.: 10.2.8.2"'))}</div>
+      <datalist id="nrlist">${(typeof NR_LIST !== 'undefined' ? NR_LIST : []).map(n => `<option value="${esc(nrCode(n.n))}">${esc(n.t)}</option>`).join('')}</datalist>
+      ${fld('O que a norma exige', ta('requirement', x.requirement))}
+      ${fld('Risco (o que pode acontecer)', ta('risk', x.risk))}
+      ${fld('Medidas de correção', ta('measures', x.measures))}
+    </fieldset>
+    <fieldset><legend>3. Infração e multa (NR-28)</legend>
+      <div class="grid2">${fld('Grau da infração', sel('grade', x.grade, TI_GRADES))}${fld('Tipo', sel('ftype', x.ftype || 'S', TI_TYPES, false))}</div>
+      <div class="lvl lv-${x.grade ? 'venc' : 'n'}" id="fine"><span>Multa estimada</span><b>${esc(fineTxt(x))}</b></div>
+      <p class="small muted" style="margin:6px 0 0">O grau de cada item está no Anexo II da NR-28. A multa é uma estimativa: o valor final é definido pela fiscalização.</p>
+    </fieldset>
+    <fieldset><legend>4. Tratativa</legend>
+      ${fld('Prioridade', sel('priority', x.priority, TI_PRIO))}
+      ${fld('Responsável pela correção', inp('responsible', x.responsible, 'text', 'list="people"'))}<datalist id="people">${people}</datalist>
+      <div class="grid2">${fld('Prazo', inp('deadline', x.deadline, 'date'))}${fld('Status', sel('status', x.status, TI_ITEM_ST, false))}</div>
+    </fieldset>
+    <div class="sticky-save"><button class="btn primary full" type="submit">${isNew ? 'Salvar não conformidade' : 'Salvar alterações'}</button></div>
+    ${isNew ? '' : `<div style="margin-top:14px"><button class="btn danger full" type="button" id="del">${icon('trash-2')} Excluir esta não conformidade</button></div>`}
+  </form>`, after(){
+    const f = $('#f');
+    const FIELDS = ['location','observed','title','nr','nrItem','requirement','risk','measures','grade','ftype','priority','responsible','deadline','status'];
+    const collect = () => { const fd = new FormData(f); FIELDS.forEach(k => { if(f.elements[k]) x[k] = fd.get(k) ?? ''; }); };
+    const showFine = () => { collect(); const el = $('#fine'); el.className = 'lvl lv-' + (x.grade ? 'venc' : 'n'); el.querySelector('b').textContent = fineTxt(x); };
+    f.grade.onchange = showFine; f.ftype.onchange = showFine;
+    const wireMedia = () => document.querySelectorAll('[data-rmmedia]').forEach(b => b.onclick = () => { x.media.splice(+b.dataset.rmmedia, 1); $('#media').innerHTML = mediaHTML(x.media, true); wireMedia(); });
+    wireMedia();
+    const addPhotos = async ev => {
+      const files = [...ev.target.files]; x.media = x.media || [];
+      for(const file of files){ if(x.media.length >= 4){ toast('Limite de 4 fotos por não conformidade.'); break; } try{ x.media.push(await compressImage(file, 1100, 0.6)); }catch(e){ toast('Não foi possível ler uma das imagens.'); } }
+      $('#media').innerHTML = mediaHTML(x.media, true); wireMedia(); ev.target.value = '';
+    };
+    $('#cam').onchange = addPhotos; $('#gal').onchange = addPhotos;
+    $('#ai').onclick = async ev => {
+      const btn = ev.currentTarget; collect();
+      if(!P.aiKey){ if(confirmDo('A chave da IA ainda não foi cadastrada neste aparelho. Abrir a configuração agora?')) go('aiSet'); return; }
+      const byHand = ['title','requirement','risk','measures'].some(k => trim(x[k]));
+      if(byHand && !x.aiUsed && !confirmDo('A análise já tem texto. A IA vai substituir o que está preenchido. Continuar?')) return;
+      btn.disabled = true; btn.textContent = 'Analisando as fotos…'; $('#aimsg').textContent = 'Isso leva de 5 a 20 segundos.';
+      try{
+        const a = await aiAnalyzeTinspItem(x, t);
+        Object.assign(x, a, {aiUsed:true, aiAt:nowISO()});
+        logHist('IA', `Inspeção ${t.number} · não conformidade analisada por IA · ${a.title}`);
+        render(); setTimeout(() => { const el = $('#analysis'); el && el.scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
+        toast('Análise pronta. Revise antes de salvar.');
+      }catch(e){ btn.disabled = false; btn.innerHTML = icon('sparkles') + ' Analisar com IA'; $('#aimsg').textContent = e.message || String(e); toast(e.message || String(e)); }
+    };
+    f.onsubmit = ev => {
+      ev.preventDefault(); collect();
+      if(!(x.media||[]).length && !trim(x.observed) && !trim(x.title)) return toast('Coloque uma foto, a descrição ou o título.');
+      if(!trim(x.title)) x.title = trim(x.observed).slice(0, 70) || 'Não conformidade';
+      if(x.status === 'CORRIGIDA' && !x.fixedAt) x.fixedAt = today();
+      if(JSON.stringify(x).length > 900000) return toast('A não conformidade ficou grande demais para sincronizar. Remova uma foto.');
+      x.updatedAt = nowISO(); upsert('techInspItems', x);
+      t.updatedAt = nowISO(); upsert('techInspections', t);
+      logHist(isNew ? 'Não conformidade registrada' : 'Não conformidade editada', `${t.number} · ${x.n}. ${x.title}`);
+      toast(isNew ? 'Não conformidade salva' : 'Alterações salvas'); goBack();
+    };
+    $('#del') && ($('#del').onclick = () => { if(confirmDo('Excluir esta não conformidade? Isso não pode ser desfeito.')){ removeItem('techInspItems', x.id); logHist('Exclusão', `${t.number} · não conformidade ${x.n}`); toast('Não conformidade excluída'); goBack(); } });
+  }};
+};
+
+/* ---------- IA ---------- */
+const TI_AI_SCHEMA = {type:'OBJECT', properties:{
+  title:{type:'STRING'}, nr:{type:'STRING'}, nrItem:{type:'STRING'}, requirement:{type:'STRING'}, observed:{type:'STRING'}, risk:{type:'STRING'},
+  measures:{type:'STRING'}, grade:{type:'STRING', enum:['I1','I2','I3','I4']}, ftype:{type:'STRING', enum:['S','M']}, priority:{type:'STRING', enum:TI_PRIO}, observations:{type:'STRING'}},
+  required:['title','nr','nrItem','requirement','risk','measures','grade','ftype','priority']};
+async function aiAnalyzeTinspItem(x, t){
+  const photos = (x.media||[]).filter(m => /^data:image\/(jpe?g|png|webp)/i.test(m.url||''));
+  if(!photos.length && !trim(x.observed)) throw new Error('Tire pelo menos uma foto ou escreva o que você viu.');
+  const prompt = `Você é técnico de segurança do trabalho no Brasil fazendo um relatório de inspeção técnica de segurança. ${aiContext()}
+Analise ${photos.length ? 'as fotos e ' : ''}a descrição abaixo e identifique a não conformidade principal em relação às Normas Regulamentadoras vigentes.
+Local: ${[tiPlace(t), x.location].filter(Boolean).join(' › ') || '—'}.
+Descrição de quem inspecionou: ${trim(x.observed) || '(sem descrição)'}
+Responda em português do Brasil, de forma objetiva e prática:
+- title: título curto da não conformidade (até 10 palavras)
+- nr: a NR principal no formato "NR-10"
+- nrItem: o item ou subitem da NR descumprido (ex.: 10.2.8.2). Se não tiver certeza do número exato, informe o item mais provável e avise em observations
+- requirement: o que esse item da norma exige, resumido com suas palavras (não copie o texto da norma)
+- observed: o que está errado na foto, em uma ou duas frases
+- risk: o risco (o que pode acontecer com quem)
+- measures: medidas de correção, em tópicos curtos separados por quebra de linha
+- grade: grau da infração pela NR-28 (Anexo II) para esse item: I1, I2, I3 ou I4. Se não souber o grau exato do item, estime pela gravidade e avise em observations
+- ftype: S para segurança do trabalho ou M para medicina do trabalho (NR-7 e afins)
+- priority: Imediata, Alta, Média ou Baixa
+- observations: o que não dá para afirmar só pela foto e o que deve ser conferido no texto oficial
+Se a foto não mostrar não conformidade clara, diga isso no title e use grade I1 e priority Baixa.`;
+  const parts = [{text:prompt}, ...photos.slice(0,4).map(m => ({inline_data:{mime_type:m.url.slice(5, m.url.indexOf(';')), data:m.url.split(',')[1]}}))];
+  const txt = await aiCall(parts, true, TI_AI_SCHEMA);
+  let j; try{ j = JSON.parse(txt.replace(/```json|```/g,'').trim()); }catch(e){ throw new Error('A resposta da IA veio em formato inesperado. Tente de novo.'); }
+  const nr = trim(j.nr).toUpperCase().replace(/^NR\s*-?\s*0?(\d+)/, (m, n) => 'NR-' + String(n).padStart(2,'0'));
+  return {title:trim(j.title), nr, nrItem:trim(j.nrItem), requirement:trim(j.requirement), observed:trim(x.observed) || trim(j.observed), risk:trim(j.risk), measures:trim(j.measures),
+    grade:['I1','I2','I3','I4'].includes(j.grade) ? j.grade : '', ftype:j.ftype === 'M' ? 'M' : 'S', priority:TI_PRIO.includes(j.priority) ? j.priority : '', aiNotes:trim(j.observations)};
+}
+const TI_SUM_SCHEMA = {type:'OBJECT', properties:{summary:{type:'STRING'}, priorities:{type:'STRING'}, conclusion:{type:'STRING'}}, required:['summary','priorities','conclusion']};
+async function aiSummarizeTinsp(t, its){
+  if(!its.length) throw new Error('Registre pelo menos uma não conformidade.');
+  const tt = tiTotals(t, its);
+  const lista = its.map((i, k) => { const f = tiFine(i, t); return `${k+1}. ${i.title} | ${tiNr(i) || 'NR ?'} | grau ${i.grade || '?'} | prioridade ${i.priority || '?'} | status ${i.status} | risco: ${trim(i.risk).slice(0,220)}${f ? ` | multa estimada ${fmtR(f.min)} a ${fmtR(f.max)}` : ''}`; }).join('\n');
+  const prompt = `Você é técnico de segurança do trabalho no Brasil e está fechando um relatório de inspeção técnica de segurança. ${aiContext()}
+Inspeção: ${t.title}, em ${fmtDate(t.date)}, local ${tiPlace(t) || '—'}.
+Não conformidades encontradas:
+${lista}
+${tt.n ? `Soma das multas estimadas (NR-28): de ${fmtR(tt.min)} a ${fmtR(tt.max)}.` : ''}
+Escreva em português do Brasil, direto e profissional, para a gerência ler:
+- summary: resumo da inspeção em um parágrafo (quantas não conformidades, quais áreas e quais riscos mais graves)
+- priorities: lista das correções na ordem em que devem ser feitas, uma por linha, começando pelas de risco grave e iminente
+- conclusion: conclusão em um parágrafo, citando a exposição financeira estimada se houver, e a recomendação de acompanhar as correções
+Não invente fatos que não estão na lista.`;
+  const txt = await aiCall([{text:prompt}], true, TI_SUM_SCHEMA);
+  let j; try{ j = JSON.parse(txt.replace(/```json|```/g,'').trim()); }catch(e){ throw new Error('A resposta da IA veio em formato inesperado. Tente de novo.'); }
+  return {summary:trim(j.summary), priorities:trim(j.priorities), conclusion:trim(j.conclusion)};
+}
+
+/* ---------- PDF (padrão Tempermax, com a coruja) ---------- */
+async function tinspPDF(t){
+  const its = tiItems(t.id), tt = tiTotals(t, its);
+  const {PDFDocument, StandardFonts, rgb} = await getPDFLib();
+  const doc = await PDFDocument.create();
+  doc.setTitle(pdfSafe(`Relatório de inspeção técnica ${t.number}`)); doc.setCreator('SGST - Documentos '+VERSION); doc.setProducer('SGST - Documentos');
+  const F = await doc.embedFont(StandardFonts.Helvetica), FB = await doc.embedFont(StandardFonts.HelveticaBold);
+  const W = 595.28, H = 841.89, M = 40, CW = W - 2*M;
+  const INK = rgb(.1,.11,.12), MUT = rgb(.38,.4,.43), LINE = rgb(.82,.83,.85), YEL = rgb(1,.165,.047), DARK = rgb(.008,.031,.36), PALE = rgb(1,.84,.82), SOFT = rgb(.95,.95,.97);
+  const GC = {I1:rgb(.3,.55,.35), I2:rgb(.85,.6,.05), I3:rgb(.85,.3,.05), I4:rgb(.72,.05,.12)};
+  const company = S.company?.tradeName || S.company?.name || '';
+  let pg, y;
+  const wrap = (txt, font, size, maxW) => { const out = []; pdfSafe(txt).split('\n').forEach(par => { const words = par.split(/ +/); let line = ''; words.forEach(w => { const s2 = line ? line+' '+w : w; if(font.widthOfTextAtSize(s2, size) <= maxW){ line = s2; return; } if(line) out.push(line); line = w; while(font.widthOfTextAtSize(line, size) > maxW && line.length > 1){ let k = line.length-1; while(k>1 && font.widthOfTextAtSize(line.slice(0,k), size) > maxW) k--; out.push(line.slice(0,k)); line = line.slice(k); } }); out.push(line); }); return out; };
+  const newPage = () => { pg = doc.addPage([W,H]); y = H - M; pg.drawRectangle({x:0, y:H-6, width:W, height:6, color:YEL}); if(doc.getPageCount() > 1){ pg.drawText(pdfSafe(`Inspeção técnica ${t.number}${company?' · '+company:''}`), {x:M, y:H-28, size:8.5, font:F, color:MUT}); y = H - 46; } };
+  const need = h => { if(y - h < M + 24) newPage(); };
+  const section = (txt, color) => { need(46); y -= 10; pg.drawRectangle({x:M, y:y-17, width:CW, height:20, color:DARK}); pg.drawRectangle({x:M, y:y-17, width:5, height:20, color:color||YEL}); const tl = wrap(txt.toUpperCase(), FB, 10, CW-24)[0]; pg.drawText(tl, {x:M+12, y:y-11.5, size:10, font:FB, color:rgb(1,1,1)}); y -= 26; };
+  const LW = 150;
+  const row = (label, val) => { const v = trim(val); if(!v) return; const lines = wrap(v, F, 10, CW-LW-8), lab = wrap(label, FB, 8.5, LW-6); const h = Math.max(lines.length*13, lab.length*11) + 7; need(h); lab.forEach((l,i) => pg.drawText(l, {x:M+4, y:y-10-i*11, size:8.5, font:FB, color:MUT})); lines.forEach((l,i) => pg.drawText(l, {x:M+LW, y:y-10-i*13, size:10, font:F, color:INK})); y -= h; pg.drawLine({start:{x:M, y:y+3}, end:{x:M+CW, y:y+3}, thickness:.5, color:LINE}); };
+  const label = txt => { need(28); pg.drawText(pdfSafe(txt.toUpperCase()), {x:M+4, y:y-10, size:8.5, font:FB, color:MUT}); y -= 15; };
+  const para = (txt, size=10.5) => { wrap(txt||'—', F, size, CW-8).forEach(l => { need(15); pg.drawText(l, {x:M+4, y:y-11, size, font:F, color:INK}); y -= size + 4; }); y -= 4; };
+  const photos = async media => {
+    const fotos = (media||[]).filter(m => /^data:image\/(jpe?g|png)/i.test(m.url||''));
+    const gap = 12, cw = (CW-gap)/2, chMax = 200;
+    for(let i=0; i<fotos.length; i+=2){
+      const imgs = [];
+      for(const m of fotos.slice(i,i+2)){ try{ const bytes = Uint8Array.from(atob(m.url.split(',')[1]), c => c.charCodeAt(0)); imgs.push(/png/i.test(m.url.slice(0,20)) ? await doc.embedPng(bytes) : await doc.embedJpg(bytes)); }catch(e){} }
+      if(!imgs.length) continue;
+      const dims = imgs.map(im => im.scaleToFit(cw, chMax)), rh = Math.max(...dims.map(d => d.height));
+      need(rh+10); imgs.forEach((im,j) => { const d = dims[j]; pg.drawImage(im, {x:M + j*(cw+gap) + (cw-d.width)/2, y:y-d.height, width:d.width, height:d.height}); }); y -= rh + 12;
+    }
+  };
+  /* capa */
+  newPage();
+  pg.drawRectangle({x:0, y:H-96, width:W, height:90, color:DARK});
+  const OX = pdfOwlHeader(pg, await pdfOwl(doc), H, M, rgb);
+  pg.drawText(pdfSafe(company || 'SGST - Documentos'), {x:M+OX, y:H-34, size:10, font:F, color:PALE});
+  pg.drawText('RELATÓRIO DE INSPEÇÃO TÉCNICA', {x:M+OX, y:H-56, size:17, font:FB, color:rgb(1,1,1)});
+  pg.drawText('DE SEGURANÇA DO TRABALHO', {x:M+OX, y:H-74, size:11, font:FB, color:rgb(.85,.86,.92)});
+  const nTxt = pdfSafe(t.number||''), nw = FB.widthOfTextAtSize(nTxt, 16);
+  pg.drawRectangle({x:W-M-nw-20, y:H-72, width:nw+20, height:30, color:YEL}); pg.drawText(nTxt, {x:W-M-nw-10, y:H-63, size:16, font:FB, color:rgb(1,1,1)});
+  y = H - 112;
+  /* faixa com os totais */
+  need(52); pg.drawRectangle({x:M, y:y-44, width:CW, height:44, color:tt.n ? rgb(.72,.05,.12) : rgb(.6,.62,.65)});
+  pg.drawText(pdfSafe(`${its.length} NÃO CONFORMIDADE${its.length===1?'':'S'}  ·  ${tt.open} EM ABERTO`), {x:M+12, y:y-17, size:11, font:FB, color:rgb(1,1,1)});
+  pg.drawText(pdfSafe(tt.n ? `Multa estimada (NR-28): de ${fmtR(tt.min)} a ${fmtR(tt.max)}` : 'Multa estimada: informe o nº de empregados e o grau das infrações'), {x:M+12, y:y-34, size:10.5, font:F, color:rgb(1,1,1)});
+  y -= 54;
+  section('Identificação');
+  row('Título', t.title); row('Empresa', company); row('Unidade', nameOf('units', t.unitId)); row('Setor', nameOf('workSectors', t.workSectorId)); row('Área inspecionada', t.area);
+  row('Data da inspeção', fmtDate(t.date)); row('Inspeção feita por', t.inspector); row('Acompanhada por', t.accompanied); row('Base normativa', t.basis);
+  row('Nº de empregados', tiEmp(t) ? String(tiEmp(t)) : ''); row('Status do relatório', t.status);
+  if(trim(t.objective)){ section('Objetivo'); para(t.objective); }
+  if(trim(t.summary)){ section('Resumo da inspeção'); para(t.summary); }
+  /* quadro-resumo */
+  if(its.length){
+    section('Quadro das não conformidades');
+    const C = [[22,'Nº'],[CW-22-110-34-140,'Não conformidade'],[110,'NR / item'],[34,'Grau'],[140,'Multa estimada (R$)']];
+    const head = () => { need(22); pg.drawRectangle({x:M, y:y-16, width:CW, height:16, color:SOFT}); let xx = M; C.forEach(([w,l]) => { pg.drawText(pdfSafe(l), {x:xx+4, y:y-11.5, size:8, font:FB, color:MUT}); xx += w; }); y -= 18; };
+    head();
+    its.forEach((i, k) => {
+      const f = tiFine(i, t), cells = [String(k+1), i.title || '—', tiNr(i) || '—', i.grade || '—', f ? `${fmtR(f.min)} a ${fmtR(f.max)}` : '—'];
+      const lines = cells.map((c, j) => wrap(c, F, 8.5, C[j][0]-8)), h = Math.max(...lines.map(l => l.length))*11 + 6;
+      if(y - h < M + 24){ newPage(); head(); }
+      let xx = M; lines.forEach((ls, j) => { ls.forEach((l, q) => pg.drawText(l, {x:xx+4, y:y-10-q*11, size:8.5, font: j===3 ? FB : F, color: j===3 && GC[i.grade] ? GC[i.grade] : INK})); xx += C[j][0]; });
+      y -= h; pg.drawLine({start:{x:M, y:y+2}, end:{x:M+CW, y:y+2}, thickness:.5, color:LINE});
+    });
+    if(tt.n){ need(20); const tx = pdfSafe(`Total estimado: ${fmtR(tt.min)} a ${fmtR(tt.max)}`); pg.drawText(tx, {x:M+CW-FB.widthOfTextAtSize(tx, 10)-4, y:y-12, size:10, font:FB, color:INK}); y -= 20; }
+  }
+  /* cada não conformidade */
+  for(let k = 0; k < its.length; k++){
+    const i = its[k], f = tiFine(i, t);
+    section(`${k+1}. ${i.title || 'Não conformidade'}`, GC[i.grade]);
+    row('Local', [tiPlace(t), i.location].filter(Boolean).join(' › ')); row('NR / item', tiNr(i));
+    row('Grau da infração', i.grade ? `${(TI_GRADES.find(g => g.v === i.grade)||{}).l || i.grade} · ${i.ftype === 'M' ? 'medicina' : 'segurança'} do trabalho` : '');
+    row('Multa estimada', f ? `${fmtR(f.min)} a ${fmtR(f.max)}  (${f.ufirMin} a ${f.ufirMax} UFIR)` : '');
+    row('Prioridade', i.priority); row('Responsável', i.responsible); row('Prazo', fmtDate(i.deadline)); row('Status', i.status + (i.fixedAt ? ' em ' + fmtDate(i.fixedAt) : ''));
+    if(trim(i.observed)){ label('O que foi encontrado'); para(i.observed); }
+    if(trim(i.requirement)){ label('O que a norma exige'); para(i.requirement); }
+    if(trim(i.risk)){ label('Risco'); para(i.risk); }
+    if(trim(i.measures)){ label('Medidas de correção'); para(i.measures); }
+    await photos(i.media);
+  }
+  if(trim(t.priorities)){ section('Prioridades de correção'); para(t.priorities); }
+  if(trim(t.conclusion)){ section('Conclusão'); para(t.conclusion); }
+  /* nota das multas */
+  need(70); y -= 6;
+  const nota = `Multas estimadas pelo Anexo I da NR-28 (gradação em UFIR pela faixa de ${tiEmp(t) || '—'} empregados) multiplicado pela UFIR de R$ ${tiUfir(t).toLocaleString('pt-BR', {minimumFractionDigits:4})}. O grau de cada item segue o Anexo II da NR-28. São valores de referência para priorizar as correções: o valor final é definido pela fiscalização do trabalho e pode ser maior em caso de reincidência.${its.some(i => i.aiUsed) || trim(t.aiSummaryAt) ? ' Parte das análises foi sugerida por inteligência artificial e revisada pelo responsável pela inspeção.' : ''}`;
+  wrap(nota, F, 8.5, CW-8).forEach(l => { need(12); pg.drawText(l, {x:M+4, y:y-9, size:8.5, font:F, color:MUT}); y -= 11.5; });
+  /* assinaturas */
+  need(110); y -= 22;
+  pg.drawText('ASSINATURAS', {x:M, y:y, size:9, font:FB, color:MUT}); y -= 58;
+  const sw = (CW - 2*20)/3;
+  ['Técnico de segurança','Responsável pela área','Gerência'].forEach((s2,i) => { const xx = M + i*(sw+20); pg.drawLine({start:{x:xx, y}, end:{x:xx+sw, y}, thickness:.8, color:INK}); pg.drawText(pdfSafe(s2), {x:xx, y:y-12, size:8.5, font:F, color:MUT}); });
+  const pages = doc.getPages(), gen = pdfSafe(`Gerado pelo SGST - Documentos ${VERSION} em ${new Date().toLocaleString('pt-BR')}`);
+  pages.forEach((p,i) => { p.drawLine({start:{x:M, y:30}, end:{x:W-M, y:30}, thickness:.5, color:LINE}); p.drawText(gen, {x:M, y:18, size:7.5, font:F, color:MUT}); const pt = pdfSafe(`Página ${i+1} de ${pages.length}`); p.drawText(pt, {x:W-M-F.widthOfTextAtSize(pt,7.5), y:18, size:7.5, font:F, color:MUT}); });
+  return await doc.saveAsBase64();
+}
+function tinspSummaryText(t){
+  const its = tiItems(t.id), tt = tiTotals(t, its);
+  const L = [`*${(S.company?.tradeName||S.company?.name||'SGST - Documentos').toUpperCase()}*`, `*RELATÓRIO DE INSPEÇÃO TÉCNICA ${t.number}*`, '', `${t.title}`, `Data: ${fmtDate(t.date)}`, `Local: ${tiPlace(t) || '—'}`,
+    `Não conformidades: ${its.length} (${tt.open} em aberto)`];
+  if(tt.n) L.push(`Multa estimada (NR-28): ${fmtR(tt.min)} a ${fmtR(tt.max)}`);
+  its.forEach((i, k) => L.push(`${k+1}. ${i.title}${tiNr(i) ? ' · '+tiNr(i) : ''}${i.grade ? ' · '+i.grade : ''}`));
+  L.push('', '_Relatório completo em PDF anexo._');
+  return L.join('\n');
+}
+async function sendTinspPDF(t, btn){
+  const old = btn ? btn.innerHTML : '';
+  if(btn){ btn.disabled = true; btn.textContent = 'Gerando PDF…'; }
+  try{
+    const b64 = await tinspPDF(t), title = 'Relatório de inspeção técnica ' + t.number, text = tinspSummaryText(t);
+    const name = `Inspecao_${String(t.number).replace(/\W+/g,'-')}_${trim(t.title).split(/\s+/).slice(0,3).join('_')}.pdf`.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.\-]/g,'_');
+    const C = window.Capacitor;
+    if(C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Filesystem && C.Plugins.Share){
+      const w = await C.Plugins.Filesystem.writeFile({path:name, directory:'CACHE', data:b64});
+      await C.Plugins.Share.share({title, text, files:[w.uri], dialogTitle:'Enviar relatório de inspeção'});
+    }else if(!nativeApp()){ await printPdfB64(b64, name); }else{
+      const blob = new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], {type:'application/pdf'});
+      const file = typeof File==='function' ? new File([blob], name, {type:'application/pdf'}) : null;
+      if(file && navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({title, text, files:[file]}); }
+      else{ const u = document.createElement('a'); u.href = URL.createObjectURL(blob); u.download = name; document.body.appendChild(u); u.click(); setTimeout(() => { URL.revokeObjectURL(u.href); u.remove(); }, 1500); toast('PDF baixado'); }
+    }
+    t.lastSentAt = nowISO(); upsert('techInspections', t);
   }catch(e){ if(!/cancel|abort/i.test(e.message||e.name||'')) toast('Não foi possível gerar o PDF: '+(e.message||e)); }
   finally{ if(btn){ btn.disabled = false; btn.innerHTML = old; } }
 }
