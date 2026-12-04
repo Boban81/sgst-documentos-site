@@ -2173,7 +2173,7 @@ var QRCode=req('index'),EC=req('QRErrorCorrectLevel');return function(text,level
 <script src="config.js"></script>
 <script>
 "use strict";
-const VERSION = '2.12.0';
+const VERSION = '2.12.1';
 const APP_NAME = 'SGST - Documentos';
 const FIREBASE_VER = '10.12.2';
 
@@ -3961,7 +3961,9 @@ VIEWS.oldRisk = (r) => {
 };
 
 /* ---------- inteligência artificial (Google Gemini) ---------- */
-const AI_MODELS = ['gemini-flash-latest','gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash'];
+/* ordem pensada para a chave gratuita: os modelos "lite" quase nunca ficam sobrecarregados; os maiores entram como reserva.
+   (gemini-2.0-flash foi desligado pelo Google e saiu da lista) */
+const AI_MODELS = ['gemini-3.5-flash-lite','gemini-flash-lite-latest','gemini-3.6-flash','gemini-3.1-flash-lite','gemini-flash-latest','gemini-2.5-flash-lite','gemini-2.5-flash'];
 let AI_SAY = null; /* quem chama pode mostrar o andamento (ex.: "O Google está ocupado…") */
 function aiContext(){
   const setores = [...new Set([...(S.workSectors||[]).map(w => w.name), ...(CK.maquinas||[]).map(m => m.setor)].filter(Boolean))];
@@ -3976,37 +3978,56 @@ const AI_SCHEMA = {type:'OBJECT', properties:{
 async function aiCall(parts, json, schema){
   if(!P.aiKey) throw new Error('Cadastre a chave da IA em Mais › Inteligência artificial.');
   if(!navigator.onLine) throw new Error('Sem internet. A análise por IA precisa de conexão.');
-  const models = [...new Set([P.aiModel, ...AI_MODELS].filter(Boolean))];
+  let okModel = ''; try{ okModel = localStorage.getItem('sgst_ai_ok_model') || ''; }catch(e){}
+  const models = [...new Set([P.aiModel, okModel, ...AI_MODELS].filter(Boolean))];
   const say = t => { try{ AI_SAY && AI_SAY(t); }catch(e){} };
+  const body = {contents:[{role:'user', parts}], generationConfig:{temperature:0.3, ...(json ? {responseMimeType:'application/json', responseSchema:schema||AI_SCHEMA} : {})}};
+  const payload = JSON.stringify(body);
+  const dead = new Set(); /* modelos que não existem mais ou não aceitam o pedido: não tenta de novo */
   let lastErr = null, busy = false, quota = false;
-  for(const m of models){
-    const body = {contents:[{role:'user', parts}], generationConfig:{temperature:0.3, ...(json ? {responseMimeType:'application/json', responseSchema:schema||AI_SCHEMA} : {})}};
-    for(let tent = 0; tent < 2; tent++){
-      let res;
-      try{ res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {method:'POST', headers:{'Content-Type':'application/json','x-goog-api-key':P.aiKey}, body:JSON.stringify(body)}); }
-      catch(e){ throw new Error('Não foi possível falar com o Google. Verifique a internet.'); }
-      const j = await res.json().catch(() => ({}));
+  /* até 3 voltas pela lista de modelos; entre uma volta e outra, espera o Google respirar */
+  for(let volta = 0; volta < 3; volta++){
+    if(volta > 0){
+      const vivos = models.filter(m => !dead.has(m));
+      if(!vivos.length || !(busy || quota)) break;
+      const seg = volta === 1 ? 6 : 15;
+      for(let s = seg; s > 0; s--){ say(`O Google está ocupado. Nova tentativa em ${s} s (rodada ${volta+1} de 3)…`); await sleep(1000); }
+    }
+    for(const m of models){
+      if(dead.has(m)) continue;
+      say(volta === 0 && m === models[0] ? 'Falando com a IA do Google…' : `Tentando o modelo ${m}…`);
+      let res, j;
+      const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctl ? setTimeout(() => ctl.abort(), 45000) : null;
+      try{
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {method:'POST', headers:{'Content-Type':'application/json','x-goog-api-key':P.aiKey}, body:payload, signal:ctl?.signal});
+        j = await res.json().catch(() => ({}));
+      }catch(e){
+        clearTimeout(timer);
+        if(e && e.name === 'AbortError'){ busy = true; continue; } /* demorou demais: trata como ocupado e passa para o próximo */
+        if(!navigator.onLine) throw new Error('Sem internet. A análise por IA precisa de conexão.');
+        lastErr = new Error('Não foi possível falar com o Google. Verifique a internet.'); busy = true; continue;
+      }
+      clearTimeout(timer);
       if(res.ok){
         const txt = (j.candidates?.[0]?.content?.parts||[]).map(p => p.text||'').join('');
-        if(!txt){ lastErr = new Error('A IA não devolveu resposta (o conteúdo pode ter sido bloqueado). Tente de novo.'); break; }
+        if(!txt){ lastErr = new Error('A IA não devolveu resposta (o conteúdo pode ter sido bloqueado). Tente de novo.'); continue; }
+        try{ localStorage.setItem('sgst_ai_ok_model', m); }catch(e){} /* começa por ele na próxima vez */
         return txt;
       }
       const msg = j.error?.message || ('erro '+res.status);
-      if(res.status === 404 || /not found|not supported/i.test(msg)){ lastErr = new Error('Modelo indisponível: '+m); break; }
       if(res.status === 400 && /API key/i.test(msg)) throw new Error('Chave da IA inválida. Confira em Mais › Inteligência artificial.');
       if(res.status === 403) throw new Error('A chave não tem permissão para usar a IA. Crie a chave de novo no AI Studio.');
-      /* Google sobrecarregado (503/500/502/504, "high demand", "overloaded"): espera e tenta de novo; depois passa para outro modelo */
-      if([500,502,503,504].includes(res.status) || /high demand|overloaded|unavailable|try again later/i.test(msg)){
-        busy = true;
-        if(tent === 0){ say('O Google está ocupado. Tentando de novo…'); await sleep(2500); continue; }
-        say('O Google está ocupado. Tentando outro modelo de IA…'); break;
-      }
+      if(res.status === 404 || /not found|not supported|is not available|deprecated|shut ?down/i.test(msg)){ dead.add(m); lastErr = new Error('Modelo indisponível: '+m); continue; }
       /* limite gratuito: cada modelo tem a sua cota, então tenta o próximo */
-      if(res.status === 429){ quota = true; say('Limite deste modelo atingido. Tentando outro modelo de IA…'); break; }
+      if(res.status === 429){ quota = true; say('Limite deste modelo atingido. Tentando outro modelo de IA…'); continue; }
+      /* Google sobrecarregado (500/502/503/504, "high demand", "overloaded"): passa para o próximo modelo */
+      if([500,502,503,504].includes(res.status) || /high demand|overloaded|unavailable|try again later/i.test(msg)){ busy = true; continue; }
+      if(res.status === 400){ dead.add(m); lastErr = new Error(msg); continue; } /* pedido recusado por este modelo: tenta outro */
       throw new Error(msg);
     }
   }
-  if(busy) throw new Error('Os servidores de IA do Google estão sobrecarregados agora. Isso é temporário: tente de novo em 1 ou 2 minutos.');
+  if(busy) throw new Error('Os servidores de IA do Google estão sobrecarregados agora. Isso é temporário: tente de novo em alguns minutos.');
   if(quota) throw new Error('Limite gratuito da IA atingido por agora. Tente de novo em alguns minutos.');
   throw lastErr || new Error('Nenhum modelo de IA disponível.');
 }
