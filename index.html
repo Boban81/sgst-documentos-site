@@ -2173,7 +2173,7 @@ var QRCode=req('index'),EC=req('QRErrorCorrectLevel');return function(text,level
 <script src="config.js"></script>
 <script>
 "use strict";
-const VERSION = '2.12.1';
+const VERSION = '2.12.2';
 const APP_NAME = 'SGST - Documentos';
 const FIREBASE_VER = '10.12.2';
 
@@ -4018,6 +4018,8 @@ async function aiCall(parts, json, schema){
       const msg = j.error?.message || ('erro '+res.status);
       if(res.status === 400 && /API key/i.test(msg)) throw new Error('Chave da IA inválida. Confira em Mais › Inteligência artificial.');
       if(res.status === 403) throw new Error('A chave não tem permissão para usar a IA. Crie a chave de novo no AI Studio.');
+      /* chave de projeto com cobrança (pré-pago) sem saldo: todos os modelos falham igual, então para aqui e explica em português */
+      if(res.status === 402 || /prepayment credits|prepay|credits are depleted|billing/i.test(msg)) throw new Error('A chave da IA é de um projeto do Google com cobrança ativada, e o saldo pré-pago acabou. Para voltar a usar de graça: no AI Studio (aistudio.google.com › Get API key), crie uma chave nova em um projeto SEM cobrança e cole em Mais › Inteligência artificial. Ou adicione crédito nesse projeto.');
       if(res.status === 404 || /not found|not supported|is not available|deprecated|shut ?down/i.test(msg)){ dead.add(m); lastErr = new Error('Modelo indisponível: '+m); continue; }
       /* limite gratuito: cada modelo tem a sua cota, então tenta o próximo */
       if(res.status === 429){ quota = true; say('Limite deste modelo atingido. Tentando outro modelo de IA…'); continue; }
