@@ -2173,7 +2173,7 @@ var QRCode=req('index'),EC=req('QRErrorCorrectLevel');return function(text,level
 <script src="config.js"></script>
 <script>
 "use strict";
-const VERSION = '2.12.2';
+const VERSION = '2.12.3';
 const APP_NAME = 'SGST - Documentos';
 const FIREBASE_VER = '10.12.2';
 
@@ -6032,7 +6032,7 @@ VIEWS.cipaMeet = (r) => {
     <div class="panel stack" id="audiobox">${cipaAudioBox(m)}</div>
     <h2>Presentes (${(m.present||[]).length})</h2>
     <div class="panel"><div class="cklist">${ms.map(x => `<label><input type="checkbox" name="present" value="${x.id}" ${(m.present||[]).includes(x.id)?'checked':''}><span>${esc(mName(x))} <small class="muted">· ${esc(mRole(x)==='Membro' ? mKind(x) : mRole(x))}</small></span></label>`).join('') || '<div class="empty">Cadastre os membros primeiro.</div>'}</div>
-      ${fld('Convidados (fora da CIPA)', inp('guests', m.guests||'', 'text', 'placeholder="Ex.: Técnico de segurança, gerente de produção"'))}</div>
+      ${fld('Convidados (fora da CIPA)', inp('guests', m.guests||'', 'text', 'placeholder="Ex.: João Silva - Técnico de segurança; Maria Souza - Gerente de produção"'))}</div>
     ${hasAta ? `<h2>Ata</h2><div class="panel stack">${cipaAtaHTML(m)}</div>` : ''}
     <div class="actions" style="margin-top:12px">
       <button class="btn primary" type="submit">Salvar</button>
@@ -6301,6 +6301,12 @@ async function cipaAtaPDF(m){
   section(`Presentes (${pres.length})`);
   const sw = (CW - 20)/2;
   pres.forEach((x, i) => { if(i % 2 === 0){ need(52); y -= 34; } const xx = M + (i%2)*(sw+20); pg.drawLine({start:{x:xx, y}, end:{x:xx+sw, y}, thickness:.8, color:INK}); pg.drawText(pdfSafe(mName(x)), {x:xx, y:y-12, size:9, font:FB, color:INK}); pg.drawText(pdfSafe(`${mRole(x)==='Membro' ? mKind(x) : mRole(x)} · ${mSide(x)==='Organização' ? 'organização' : 'empregados'}`), {x:xx, y:y-23, size:8, font:F, color:MUT}); if(i % 2 === 1 || i === pres.length-1) y -= 26; });
+  /* convidados também assinam: "Nome - cargo", separados por ; , ou linha */
+  const guests = String(m.guests||'').split(/[;,\n]+/).map(t => trim(t)).filter(Boolean);
+  if(guests.length){
+    section(`Convidados (${guests.length})`);
+    guests.forEach((g, i) => { const [nm, ...rest] = g.split(/\s+[-–—]\s+/); const role = rest.join(' - '); if(i % 2 === 0){ need(52); y -= 34; } const xx = M + (i%2)*(sw+20); pg.drawLine({start:{x:xx, y}, end:{x:xx+sw, y}, thickness:.8, color:INK}); wrap(nm, FB, 9, sw).slice(0,1).forEach(l => pg.drawText(l, {x:xx, y:y-12, size:9, font:FB, color:INK})); pg.drawText(pdfSafe(role ? role + ' · convidado(a)' : 'Convidado(a)'), {x:xx, y:y-23, size:8, font:F, color:MUT}); if(i % 2 === 1 || i === guests.length-1) y -= 26; });
+  }
   if(a.aiAt){ y -= 8; para(`Ata redigida com apoio de IA a partir do áudio da reunião e revisada pela comissão.`, 8, F, MUT); }
   const pages = doc.getPages(), gen = pdfSafe(`Gerado pelo ${APP_NAME} ${VERSION} em ${new Date().toLocaleString('pt-BR')}`);
   pages.forEach((p,i) => { p.drawLine({start:{x:M, y:30}, end:{x:W-M, y:30}, thickness:.5, color:LINE}); p.drawText(gen, {x:M, y:18, size:7.5, font:F, color:MUT}); const pt = pdfSafe(`Página ${i+1} de ${pages.length}`); p.drawText(pt, {x:W-M-F.widthOfTextAtSize(pt,7.5), y:18, size:7.5, font:F, color:MUT}); });
