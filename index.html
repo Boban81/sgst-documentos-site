@@ -590,6 +590,18 @@ h2:first-child{margin-top:4px}
 .mod.nr .mico{background:var(--brand-soft);color:var(--brand-text)}
 .mod.insp{border-left:8px solid var(--yellow)}.mod.insp .mico{background:var(--amber-soft);color:var(--amber)}
 .epiico.t-amber{background:var(--amber-soft);color:var(--amber)}
+.mod.ppp{border-left:8px solid var(--blue)}.mod.ppp .mico{background:var(--blue-soft);color:var(--blue)}
+.btn.sm{min-height:34px;padding:4px 10px;font-size:13px;gap:4px}.btn.sm .ic{width:16px;height:16px}
+.ppprow{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;background:var(--surface)}
+.ppprow>.row{gap:8px;margin-bottom:6px}
+.pppgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 10px}
+.pppgrid .pppwide{grid-column:1/-1}.pppgrid textarea{min-height:96px}
+.pppcnt{float:right;font-weight:400;color:var(--muted);font-size:12px}
+.pppreq{margin-top:4px}.pppreq summary{cursor:pointer;font-size:13px;color:var(--muted);padding:4px 0}
+.ppptbl{overflow-x:auto}.ppptbl table{width:100%;border-collapse:collapse;font-size:13px}
+.ppptbl th,.ppptbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.ppptbl th{color:var(--muted);font-weight:600;white-space:nowrap}
+.pppck{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pppck li{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.pppck li .ic{flex:none;width:18px;height:18px;margin-top:1px}.pppck li.e .ic{color:var(--red)}.pppck li.a .ic{color:var(--amber)}
 .mod.ereq{border-left:8px solid var(--blue)}.mod.ereq .mico{background:var(--blue-soft);color:var(--blue)}
 .rxgrid{display:grid;grid-template-columns:44px repeat(3,1fr);gap:6px 8px;align-items:center;margin-bottom:12px}.rxgrid>b{font-size:13px;color:var(--muted);text-align:center}.rxgrid>b:nth-child(4n+1){text-align:left;color:var(--ink)}
 .rxgrid.ro>span{text-align:center;font-weight:700;font-size:16px;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -882,7 +894,7 @@ dialog{border-radius:var(--r-lg);box-shadow:var(--shadow-md)}
   </header>
   <main id="view"><div class="wrap"><p class="muted">Carregando…</p></div></main>
   <nav class="tabs" id="tabs">
-    <button data-tab="home" data-alt="dash cipa tinsps ereqs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Início</button>
+    <button data-tab="home" data-alt="dash cipa tinsps ereqs ppps"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Início</button>
     <button data-tab="dash" class="side-only"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg>Dashboard</button>
     <button data-tab="nr23"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6.5V3a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.5" /><path d="M9 18h8" /><path d="M18 3h-3" /><path d="M11 3a6 6 0 0 0-6 6v11" /><path d="M5 13h4" /><path d="M17 10a4 4 0 0 0-8 0v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2Z" /></svg>NR-23</button>
     <button data-tab="checks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg>Checklists</button>
@@ -2173,7 +2185,7 @@ var QRCode=req('index'),EC=req('QRErrorCorrectLevel');return function(text,level
 <script src="config.js"></script>
 <script>
 "use strict";
-const VERSION = '2.12.3';
+const VERSION = '2.13.0';
 const APP_NAME = 'SGST - Documentos';
 const FIREBASE_VER = '10.12.2';
 
@@ -2270,7 +2282,7 @@ const DB = {
 };
 
 /* ---------- estado ---------- */
-const ARRAY_DEFAULTS = ['cipaMeetings','clients','units','sectors','workSectors','locations','extinguishers','inspections','collaborators','safetyInspections','riskReports','nonConformities','pgrRisks','pgrPrograms','pgrActions','sesmtProfiles','sesmtProfessionals','sesmtTasks','sesmtCritical','sesmtAsos','trainings','epiItems','epiDeliveries','occurrences','machines','checklists','fleetVehicles','fleetDrivers','fleetInspections','industrialAssets','industrialEvents','cipaCalculations','cipaCalendars','cipaMembers','brigadistas','sstDocuments','pppRecords','history','riskRecords','techInspections','techInspItems','epiRequests','avcbBuildings','avcbChecks','avcbDocs','avcbActions'];
+const ARRAY_DEFAULTS = ['cipaMeetings','clients','units','sectors','workSectors','locations','extinguishers','inspections','collaborators','safetyInspections','riskReports','nonConformities','pgrRisks','pgrPrograms','pgrActions','sesmtProfiles','sesmtProfessionals','sesmtTasks','sesmtCritical','sesmtAsos','trainings','epiItems','epiDeliveries','occurrences','machines','checklists','fleetVehicles','fleetDrivers','fleetInspections','industrialAssets','industrialEvents','cipaCalculations','cipaCalendars','cipaMembers','brigadistas','sstDocuments','pppRecords','history','riskRecords','techInspections','techInspItems','epiRequests','avcbBuildings','avcbChecks','avcbDocs','avcbActions','ppps'];
 let S = null;                                  // dados (mesmo formato do backup, schemaVersion 14)
 let SY = { dirty:{}, tomb:{}, metaTs:{}, uid:null };  // controle de sincronização
 let P = { name:'', firebaseConfig:null };       // preferências deste aparelho
@@ -2475,7 +2487,7 @@ function render(scrollTop){
   draftAttach(r);
   if(scrollTop) $('#view').scrollTop = 0;
 }
-function softRender(){ if(PRES) drawPres(); if(['costSet','riskForm','aiSet','extForm','inspForm','occForm','places','cloud','scan','ckForm','machForm','mscan','cipaCfgView','cipaMember','cipaMeet','cipaAta','brigCalc','brigForm','printForm','tinspForm','tinspItem','ereqForm','ereq','avcbForm','avcbItem','avcbDoc','avcbAct','avcbProc','avcbAI'].includes(cur().v)) return; const y = $('#view').scrollTop; render(); $('#view').scrollTop = y; }
+function softRender(){ if(PRES) drawPres(); if(['costSet','riskForm','aiSet','extForm','inspForm','occForm','places','cloud','scan','ckForm','machForm','mscan','cipaCfgView','cipaMember','cipaMeet','cipaAta','brigCalc','brigForm','printForm','tinspForm','tinspItem','ereqForm','ereq','avcbForm','avcbItem','avcbDoc','avcbAct','avcbProc','avcbAI','pppForm'].includes(cur().v)) return; const y = $('#view').scrollTop; render(); $('#view').scrollTop = y; }
 const confirmDo = msg => window.confirm(msg);
 
 /* ---------- modo claro / escuro ---------- */
@@ -2667,6 +2679,7 @@ VIEWS.home = () => {
       ${moduleCard({cls:'cipa', attr:'data-go="cipa"', ic:icon('users'), title:'CIPA · NR-05' + lv(cipaV, cipaW), desc:'Membros, reuniões, atas por áudio e eleição', meta:esc(cipaHomeSub())})}
       ${moduleCard({cls:'insp', attr:'data-go="tinsps"', ic:icon('clipboard-list'), title:'Inspeção técnica' + (tiOpenAll() ? '<span class="modst s-warn">Atenção</span>' : ''), desc:'Relatório de não conformidades com foto, NR, multa estimada e IA', meta:esc(tiHomeSub())})}
       ${moduleCard({cls:'ereq', attr:'data-go="ereqs"', ic:icon('glasses'), title:'EPI especial' + ((S.epiRequests||[]).some(x => x.status === 'SOLICITADA') ? '<span class="modst s-warn">Aprovar</span>' : ''), desc:'Requisição de óculos com grau, calçado especial, protetor moldado e tamanhos especiais', meta:esc(erHomeSub())})}
+      ${moduleCard({cls:'ppp', attr:'data-go="ppps"', ic:icon('id-card'), title:'PPP · Previdenciário' + ((S.ppps||[]).some(x => !x.issuedAt) ? '<span class="modst s-warn">Rascunho</span>' : ''), desc:'Perfil Profissiográfico Previdenciário: PPP em papel até 31/12/2022 e conferência dos dados do eSocial', meta:esc(pppHomeSub())})}
       ${moduleCard({cls:'nr', attr:'data-mod="nrs"', ic:icon('book-open-text'), title:'NRs', desc:'Normas Regulamentadoras', meta:'Consulta direta no site do Ministério do Trabalho'})}
     </div>
     <p class="small muted" style="text-align:center;margin-top:22px">SGST Documentos ${VERSION}</p>
@@ -6510,7 +6523,7 @@ function costPeopleSection(dd){
 /* ---------- mais / configurações ---------- */
 VIEWS.more = () => {
   const counts = Object.keys(S).filter(k=>Array.isArray(S[k]) && S[k].length).map(k=>[k,S[k].length]);
-  const LBL = {clients:'Clientes',units:'Unidades',sectors:'Setores',workSectors:'Setores de trabalho',locations:'Locais',extinguishers:'Extintores',inspections:'Inspeções de extintor',collaborators:'Colaboradores',riskReports:'Relatos de risco (app antigo)',riskRecords:'Riscos e desvios',nonConformities:'Não conformidades',occurrences:'Ocorrências',machines:'Máquinas',checklists:'Checklists e PTs',fleetVehicles:'Veículos',fleetDrivers:'Motoristas',fleetInspections:'Checklists de frota',cipaCalculations:'Dimensionamentos da CIPA',cipaCalendars:'Calendários da CIPA',cipaMembers:'Integrantes da CIPA',sesmtProfiles:'Perfis SESMT',sesmtProfessionals:'Profissionais SESMT',history:'Histórico'};
+  const LBL = {clients:'Clientes',units:'Unidades',sectors:'Setores',workSectors:'Setores de trabalho',locations:'Locais',extinguishers:'Extintores',inspections:'Inspeções de extintor',collaborators:'Colaboradores',riskReports:'Relatos de risco (app antigo)',riskRecords:'Riscos e desvios',nonConformities:'Não conformidades',occurrences:'Ocorrências',machines:'Máquinas',checklists:'Checklists e PTs',fleetVehicles:'Veículos',fleetDrivers:'Motoristas',fleetInspections:'Checklists de frota',cipaCalculations:'Dimensionamentos da CIPA',cipaCalendars:'Calendários da CIPA',cipaMembers:'Integrantes da CIPA',sesmtProfiles:'Perfis SESMT',sesmtProfessionals:'Profissionais SESMT',ppps:'PPPs',history:'Histórico'};
   const pend = Object.keys(SY.dirty).length;
   return { title:'Mais', html:`
     <h2>Você</h2>
@@ -8660,6 +8673,442 @@ async function avcbSendPDF(b, btn){
 DRAFT_VIEWS.push('avcbForm');
 
 
+/* ======================================================================
+   PPP · PERFIL PROFISSIOGRÁFICO PREVIDENCIÁRIO
+   ----------------------------------------------------------------------
+   Campos e numeração: Anexo XVII da IN PRES/INSS nº 128/2022, na redação
+   da IN PRES/INSS nº 133/2022.
+   Regra de transição: desde 01/01/2023 o PPP é emitido só em meio
+   eletrônico, a partir dos eventos de SST do eSocial (S-2240 etc.).
+   O PPP em papel vale apenas para períodos trabalhados até 31/12/2022.
+   Por isso este módulo gera dois PDFs:
+   1) PPP em papel, recortado automaticamente em 31/12/2022;
+   2) Conferência dos dados (todos os períodos), para revisar o que vai
+      para o eSocial. Esse segundo PDF NÃO é PPP.
+   O app não cria medições nem avaliações: tudo vem do LTCAT/PGR e do
+   profissional legalmente habilitado responsável pelos registros.
+   ====================================================================== */
+const PPP_CUT = '2022-12-31';
+const PPP_TIPOS = [{v:'F', l:'F · Físico'}, {v:'Q', l:'Q · Químico'}, {v:'B', l:'B · Biológico'}];
+const PPP_SN = [{v:'S', l:'S · Sim'}, {v:'N', l:'N · Não'}, {v:'NA', l:'NA · Não se aplica'}];
+const PPP_REQ = [['med','Medida de proteção'],['cond','Condição de funcionamento do EPI'],['val','Prazo de validade do EPI'],['troca','Periodicidade da troca do EPI'],['hig','Higienização do EPI']];
+const PPP_FATORES = ['Ruído contínuo ou intermitente','Ruído de impacto','Calor','Vibração de corpo inteiro','Vibração de mãos e braços','Poeira respirável','Sílica livre cristalina'];
+const PPP_TECNICAS = ['NHO 01 da FUNDACENTRO','NHO 06 da FUNDACENTRO','NHO 09 da FUNDACENTRO','NHO 10 da FUNDACENTRO','NA'];
+const PPP_DECL = 'Declaramos, para todos fins de direito, que as informações prestadas neste documento são verídicas e foram transcritas fielmente dos registros administrativos, das demonstrações ambientais e dos programas médicos de responsabilidade da empresa. É de conhecimento da empresa que a prestação de informações falsas neste documento constitui crime de falsificação de documento público, nos termos do art. 297 do Código Penal e, também, que tais informações são de caráter privativo do trabalhador, constituindo crime, nos termos da Lei nº 9.029, de 13 de abril de 1995, práticas discriminatórias decorrentes de sua exigibilidade por outrem, bem como de sua divulgação para terceiros, ressalvado quando exigida pelos órgãos públicos competentes.';
+
+/* tabelas por período (campos 12 a 16). max = limite de caracteres do Anexo XVII */
+const PPP_ROWS = {
+  cats: {n:'12', t:'CAT registrada', add:'Adicionar CAT', hint:'Só as CATs registradas na Previdência. Para CAT enviada pelo eSocial, pode informar o número do recibo do S-2210.',
+    cols:[['date','12.1 Data do registro','date'],['num','12.2 Número da CAT','text',{ph:'0000000000-0/00'}]]},
+  lot: {n:'13', t:'Lotação e atribuição', add:'Adicionar período de lotação', hint:'Qualquer mudança de setor, cargo, função, CBO ou local exige um novo período. Deixe o fim vazio se o trabalhador continua nessa lotação.',
+    cols:[['start','13.1 Início','date'],['end','13.1 Fim','date'],['cnpj','13.2 CNPJ/CEI/CAEPF/CNO','text',{ph:'00.000.000/0000-00'}],['setor','13.3 Setor','text',{max:15}],['cargo','13.4 Cargo (como na CTPS)','text',{max:30}],['funcao','13.5 Função (NA se não houver)','text',{max:30}],['cbo','13.6 CBO','text',{ph:'000000', mode:'numeric'}],['gfip','13.7 Cód. ocorrência GFIP/eSocial','text',{ph:'Ex.: 1 ou 00'}]]},
+  prof: {n:'14', t:'Profissiografia', add:'Adicionar período de atividades', hint:'Descreva de forma sucinta e exata o que o trabalhador faz, com verbos no infinitivo (inspecionar, operar, cortar…). Mudou a atividade, novo período.',
+    cols:[['start','14.1 Início','date'],['end','14.1 Fim','date'],['desc','14.2 Descrição das atividades','area',{max:999}]]},
+  exp: {n:'15', t:'Exposição a fatores de riscos', add:'Adicionar fator de risco', hint:'Copie do LTCAT. Informe a exposição mesmo que o EPC ou o EPI seja eficaz. Mudou qualquer dado (intensidade, técnica, EPI, CA…), novo período.',
+    cols:[['start','15.1 Início','date'],['end','15.1 Fim','date'],['tipo','15.2 Tipo','sel',{opts:PPP_TIPOS}],['fator','15.3 Fator de risco','text',{max:40, list:'pppfat', ph:'Químico: nome da substância, não o comercial'}],['intens','15.4 Intensidade / concentração','text',{max:15, ph:'Ex.: 88,2 dB(A) ou NA'}],['tecnica','15.5 Técnica utilizada','text',{max:40, list:'ppptec', ph:'Com a norma metodológica, ou NA'}],['epc','15.6 EPC eficaz','sel',{opts:PPP_SN}],['epi','15.7 EPI eficaz','sel',{opts:PPP_SN}],['ca','15.8 C.A. do EPI','text',{ph:'Número do CA ou NA', mode:'numeric'}]]},
+  resp: {n:'16', t:'Responsável pelos registros ambientais', add:'Adicionar responsável', hint:'Profissional legalmente habilitado (engenheiro de segurança ou médico do trabalho) que assina o LTCAT, por período.',
+    cols:[['start','16.1 Início','date'],['end','16.1 Fim','date'],['cpf','16.2 CPF','text',{ph:'000.000.000-00', mode:'numeric'}],['conselho','16.3 Registro no conselho de classe','text',{ph:'Ex.: 0123456-D/SP'}],['nome','16.4 Nome do profissional','text',{max:70}]]},
+};
+const pppBlank = k => { const o = {}; PPP_ROWS[k].cols.forEach(c => o[c[0]] = ''); if(k === 'lot'){ o.cnpj = S.company?.cnpj || ''; o.funcao = 'NA'; } if(k === 'exp') o.req = {}; return o; };
+
+/* ---------- utilidades ---------- */
+const pppDigits = s => String(s||'').replace(/\D/g, '');
+function pppCpfOk(c){
+  c = pppDigits(c); if(c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+  const dv = n => { let s = 0; for(let i = 0; i < n; i++) s += +c[i] * (n + 1 - i); const r = (s * 10) % 11; return r === 10 ? 0 : r; };
+  return dv(9) === +c[9] && dv(10) === +c[10];
+}
+function pppCnpjOk(c){
+  c = pppDigits(c); if(c.length !== 14 || /^(\d)\1{13}$/.test(c)) return false;
+  const dv = n => { const w = n === 12 ? [5,4,3,2,9,8,7,6,5,4,3,2] : [6,5,4,3,2,9,8,7,6,5,4,3,2]; let s = 0; for(let i = 0; i < n; i++) s += +c[i] * w[i]; const r = s % 11; return r < 2 ? 0 : 11 - r; };
+  return dv(12) === +c[12] && dv(13) === +c[13];
+}
+const pppFmtCpf = c => { const d = pppDigits(c); return d.length === 11 ? `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6,9)}-${d.slice(9)}` : (c || ''); };
+const pppFmtCnpj = c => { const d = pppDigits(c); return d.length === 14 ? `${d.slice(0,2)}.${d.slice(2,5)}.${d.slice(5,8)}/${d.slice(8,12)}-${d.slice(12)}` : (c || ''); };
+const pppFmtCnae = c => { const d = pppDigits(c); return d.length === 7 ? `${d.slice(0,6)}-${d.slice(6)}` : (c || ''); };
+const pppPer = r => `${fmtDate(r.start)} a ${r.end ? fmtDate(r.end) : 'atual'}`;
+const pppSort = rows => [...(rows||[])].sort((a,b) => String(a.start||a.date||'9999').localeCompare(String(b.start||b.date||'9999')));
+const pppSt = x => x.issuedAt ? 'EMITIDO' : 'RASCUNHO';
+const pppHasLegacy = x => !!x.admission && x.admission <= PPP_CUT;
+const pppHomeSub = () => { const n = (S.ppps||[]).length; return n ? `${plural2(n, 'PPP cadastrado', 'PPPs cadastrados')} · ${(S.ppps||[]).filter(x => !x.issuedAt).length} em rascunho` : 'Nenhum PPP ainda'; };
+function pppNew(){
+  const c = S.company || {}, last = [...(S.ppps||[])].sort((a,b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))[0];
+  return {id:genId('PPP'), cnpj:c.cnpj||'', empresa:c.name||c.tradeName||'', cnae:c.mainCnae||'',
+    nome:'', brpdh:'NA', cpf:'', nasc:'', sexo:'', matricula:'', admission:'', revez:'NA',
+    cats:[], lot:[], prof:[], exp:[], resp:last ? JSON.parse(JSON.stringify(last.resp||[])) : [],
+    emissao:today(), repCpf:last?.repCpf||'', repNome:last?.repNome||'', obs:'', decl:PPP_DECL, issuedAt:'', log:[], createdAt:nowISO()};
+}
+
+/* ---------- conferência: o que falta ou está fora do padrão do Anexo XVII ---------- */
+function pppCheck(x){
+  const E = [], A = [];
+  const len = (v, m, l) => { if(String(v||'').length > m) A.push(`${l}: ${String(v).length} caracteres (o formulário aceita até ${m}).`); };
+  if(!trim(x.cnpj)) E.push('1. CNPJ da empresa não informado.'); else if(pppDigits(x.cnpj).length === 14 && !pppCnpjOk(x.cnpj)) E.push('1. CNPJ da empresa inválido (dígito verificador).');
+  if(!trim(x.empresa)) E.push('2. Nome empresarial não informado.'); len(x.empresa, 40, '2. Nome empresarial');
+  if(!trim(x.cnae)) E.push('3. CNAE não informado.'); else if(pppDigits(x.cnae).length !== 7) A.push('3. O CNAE deve ter 7 números (formato XXXXXX-X).');
+  if(!trim(x.nome)) E.push('4. Nome do trabalhador não informado.'); len(x.nome, 70, '4. Nome do trabalhador');
+  if(!pppCpfOk(x.cpf)) E.push(trim(x.cpf) ? '6. CPF do trabalhador inválido.' : '6. CPF do trabalhador não informado.');
+  if(!x.nasc) E.push('7. Data de nascimento não informada.');
+  if(!x.sexo) E.push('8. Sexo não informado.');
+  if(!trim(x.matricula)) A.push('9. Matrícula do trabalhador no eSocial não informada.');
+  if(!x.admission) E.push('10. Data de admissão não informada.');
+  len(x.revez, 15, '11. Regime de revezamento');
+  const per = (k, rows, lbl) => pppSort(rows).forEach((r, i) => {
+    const n = `${lbl} ${i+1}`;
+    if(!r.start) E.push(`${n}: falta a data de início.`);
+    if(r.start && r.end && r.end < r.start) E.push(`${n}: o fim (${fmtDate(r.end)}) é anterior ao início.`);
+    if(k !== 'resp' && r.start && x.admission && r.start < x.admission) A.push(`${n}: começa antes da admissão (${fmtDate(x.admission)}).`);
+  });
+  if(!(x.lot||[]).length) E.push('13. Cadastre pelo menos um período de lotação e atribuição.');
+  per('lot', x.lot, '13. Lotação');
+  (x.lot||[]).forEach((r, i) => { const n = `13. Lotação ${i+1}`;
+    if(!trim(r.setor)) E.push(`${n}: falta o setor.`); if(!trim(r.cargo)) E.push(`${n}: falta o cargo.`);
+    len(r.setor, 15, `${n} · setor`); len(r.cargo, 30, `${n} · cargo`); len(r.funcao, 30, `${n} · função`);
+    if(!r.cbo) A.push(`${n}: falta o CBO.`); else if(pppDigits(r.cbo).length !== 6) A.push(`${n}: o CBO deve ter 6 números (tabela de 2002).`);
+    if(r.cnpj && pppDigits(r.cnpj).length === 14 && !pppCnpjOk(r.cnpj)) E.push(`${n}: CNPJ do local inválido.`); });
+  const lotOpen = (x.lot||[]).filter(r => !r.end).length; if(lotOpen > 1) A.push(`13. Há ${lotOpen} lotações sem data de fim. Só a atual deve ficar em aberto.`);
+  if(!(x.prof||[]).length) E.push('14. Cadastre pelo menos um período de profissiografia.');
+  per('prof', x.prof, '14. Profissiografia');
+  (x.prof||[]).forEach((r, i) => { if(!trim(r.desc)) E.push(`14. Profissiografia ${i+1}: falta a descrição das atividades.`); len(r.desc, 999, `14. Profissiografia ${i+1}`); });
+  per('exp', x.exp, '15. Exposição');
+  (x.exp||[]).forEach((r, i) => { const n = `15. Exposição ${i+1}`;
+    if(!r.tipo) E.push(`${n}: falta o tipo (F, Q ou B).`); if(!trim(r.fator)) E.push(`${n}: falta o fator de risco.`);
+    len(r.fator, 40, `${n} · fator`); len(r.intens, 15, `${n} · intensidade`); len(r.tecnica, 40, `${n} · técnica`);
+    if(trim(r.intens) && trim(r.intens).toUpperCase() !== 'NA' && (!trim(r.tecnica) || trim(r.tecnica).toUpperCase() === 'NA')) A.push(`${n}: tem intensidade medida, mas a técnica não indica a norma metodológica.`);
+    if(!r.epc) A.push(`${n}: informe se o EPC é eficaz (S, N ou NA).`);
+    if(!r.epi) A.push(`${n}: informe se o EPI é eficaz (S, N ou NA).`);
+    if(r.epi === 'S' && (!trim(r.ca) || trim(r.ca).toUpperCase() === 'NA')) E.push(`${n}: EPI eficaz = S exige o número do CA.`);
+    if(r.epi === 'S'){ const fal = PPP_REQ.filter(([k]) => (r.req||{})[k] !== 'S').map(q => q[1].toLowerCase()); if(fal.length) A.push(`${n}: EPI marcado como eficaz, mas o item 15.9 não confirma: ${fal.join(', ')}. Confira com o técnico antes de emitir.`); } });
+  if((x.exp||[]).length && !(x.resp||[]).length) E.push('16. Há fatores de risco, mas nenhum responsável pelos registros ambientais.');
+  per('resp', x.resp, '16. Responsável');
+  (x.resp||[]).forEach((r, i) => { const n = `16. Responsável ${i+1}`; if(!trim(r.nome)) E.push(`${n}: falta o nome.`); if(!pppCpfOk(r.cpf)) E.push(`${n}: CPF ${trim(r.cpf) ? 'inválido' : 'não informado'}.`); if(!trim(r.conselho)) E.push(`${n}: falta o registro no conselho de classe.`); });
+  (x.cats||[]).forEach((c, i) => { if(!c.date) E.push(`12. CAT ${i+1}: falta a data do registro.`); if(!trim(c.num)) E.push(`12. CAT ${i+1}: falta o número.`); });
+  if(!x.emissao) E.push('17. Data de emissão não informada.');
+  if(!trim(x.repNome)) E.push('18.2 Nome do representante legal não informado.'); len(x.repNome, 40, '18.2 Nome do representante legal');
+  if(!pppCpfOk(x.repCpf)) E.push(`18.1 CPF do representante legal ${trim(x.repCpf) ? 'inválido' : 'não informado'}.`);
+  return {E, A};
+}
+
+/* ---------- lista ---------- */
+VIEWS.ppps = (r) => {
+  const all = [...(S.ppps||[])].sort((a,b) => String(a.nome).localeCompare(String(b.nome), 'pt-BR'));
+  const f = r.f || 'todos', q = trim(r.q).toLowerCase();
+  let list = all;
+  if(f === 'rasc') list = list.filter(x => !x.issuedAt);
+  if(f === 'emit') list = list.filter(x => x.issuedAt);
+  if(f === 'pend') list = list.filter(x => pppCheck(x).E.length);
+  if(q) list = list.filter(x => [x.nome, x.cpf, x.matricula, ...(x.lot||[]).map(l => l.cargo + ' ' + l.setor)].join(' ').toLowerCase().includes(q));
+  const pend = all.filter(x => pppCheck(x).E.length).length;
+  return { title:'PPP', html:`
+    <button class="btn primary full" id="new">${icon('plus')} Novo PPP</button>
+    <div class="banner" style="margin-top:12px">${icon('info')} <b>Regra em vigor:</b> desde 01/01/2023 o PPP é eletrônico, montado pelo INSS com os eventos de SST do eSocial (o trabalhador consulta no Meu INSS). O PPP em papel vale só para períodos <b>até 31/12/2022</b>. Aqui você gera esse PPP em papel e um PDF de <b>conferência</b> dos dados de 2023 em diante, para checar o que vai para o S-2240.</div>
+    <div class="tiles">
+      <button class="tile gray" data-f="todos"><b>${all.length}</b><span>PPPs cadastrados</span></button>
+      <button class="tile amber" data-f="rasc"><b>${all.filter(x => !x.issuedAt).length}</b><span>Em rascunho</span></button>
+      <button class="tile ok" data-f="emit"><b>${all.filter(x => x.issuedAt).length}</b><span>Emitidos</span></button>
+      <button class="tile ${pend ? 'red' : 'gray'}" data-f="pend"><b>${pend}</b><span>Com pendências</span></button>
+    </div>
+    <div class="field" style="margin-top:12px"><input id="q" type="search" placeholder="Buscar por nome, CPF, matrícula, cargo ou setor" value="${esc(r.q||'')}"></div>
+    <div class="filters">${[['todos','Todos'],['rasc','Rascunhos'],['emit','Emitidos'],['pend','Com pendências']].map(([k,l]) => `<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('')}</div>
+    <div class="list">${list.map(x => { const c = pppCheck(x), lt = pppSort(x.lot).slice(-1)[0] || {}; return `<button class="card" data-ppp="${x.id}"><span class="epiico t-blue">${icon('id-card')}</span><div class="grow">
+      <div class="row"><span class="title grow">${esc(x.nome || 'Trabalhador sem nome')}</span><span class="chip c-${x.issuedAt ? 'ok' : 'warn'}">${pppSt(x)}</span></div>
+      <div class="sub">${esc([lt.cargo, lt.setor].filter(Boolean).join(' · ') || 'Sem lotação')}${x.admission ? ' · admissão ' + fmtDate(x.admission) : ''}</div>
+      <div class="sub">${c.E.length ? `<b style="color:var(--red)">${plural2(c.E.length, 'pendência', 'pendências')}</b>` : '<span style="color:var(--ok)">Sem pendências obrigatórias</span>'}${c.A.length ? ` · ${plural2(c.A.length, 'aviso', 'avisos')}` : ''}${x.issuedAt ? ' · emitido em ' + fmtDate(x.issuedAt) : ''}</div></div>${icon('chevron-right','chev')}</button>`; }).join('')
+      || `<div class="empty${all.length ? ' e-nf' : ''}">${all.length ? 'Nenhum PPP neste filtro.' : 'Nenhum PPP ainda. Toque em <b>Novo PPP</b>.'}</div>`}</div>
+    <p class="small muted" style="margin-top:14px">O PPP tem CPF e outros dados pessoais do trabalhador. Só a equipe com login vê estes registros. Entregue o PDF apenas ao próprio trabalhador ou a quem a lei autoriza.</p>
+  `, after(){
+    $('#new').onclick = () => go('pppForm', {});
+    document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { r.f = b.dataset.f; render(); });
+    document.querySelectorAll('[data-ppp]').forEach(b => b.onclick = () => go('ppp', {id:b.dataset.ppp}));
+    const qi = $('#q'); let tm; qi.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { r.q = qi.value; const p = qi.selectionStart; render(); const n = $('#q'); n.focus(); try{ n.setSelectionRange(p, p); }catch(e){} }, 250); };
+  }};
+};
+
+/* ---------- formulário ---------- */
+function pppRowsHTML(x, k){
+  const D = PPP_ROWS[k], rows = x[k] || [];
+  const cell = (row, i, c) => {
+    const [f, l, type, o = {}] = c, v = row[f] ?? '', da = `data-k="${k}" data-i="${i}" data-f="${f}"`;
+    const cnt = o.max ? ` <span class="pppcnt" data-cnt="${k}.${i}.${f}">${String(v).length}/${o.max}</span>` : '';
+    let el;
+    if(type === 'area') el = `<textarea ${da} rows="4" placeholder="${esc(o.ph||'')}">${esc(v)}</textarea>`;
+    else if(type === 'sel') el = `<select ${da}><option value="">—</option>${o.opts.map(p => `<option value="${p.v}"${p.v === v ? ' selected' : ''}>${esc(p.l)}</option>`).join('')}</select>`;
+    else el = `<input type="${type}" ${da} value="${esc(v)}" placeholder="${esc(o.ph||'')}"${o.list ? ` list="${o.list}"` : ''}${o.mode ? ` inputmode="${o.mode}"` : ''}>`;
+    return `<div class="field${type === 'area' ? ' pppwide' : ''}"><label class="lbl">${esc(l)}${cnt}</label>${el}</div>`;
+  };
+  return rows.map((row, i) => `<div class="ppprow">
+      <div class="row"><b class="grow">${esc(D.t)} · ${i+1}</b>${k === 'prof' ? `<button type="button" class="btn sm" data-ai="${i}">${icon('sparkles')} Sugerir com IA</button>` : ''}<button type="button" class="btn sm danger" data-rm="${k}.${i}" aria-label="Remover">${icon('trash-2')}</button></div>
+      <div class="pppgrid">${D.cols.map(c => cell(row, i, c)).join('')}</div>
+      ${k === 'exp' ? `<details class="pppreq"${PPP_REQ.some(([q]) => (row.req||{})[q]) ? ' open' : ''}><summary>15.9 Requisitos da NR-06 e NR-01 atendidos pelo EPI</summary><div class="pppgrid">${PPP_REQ.map(([q, l]) => `<div class="field"><label class="lbl">${esc(l)}</label><select data-k="exp" data-i="${i}" data-f="req.${q}"><option value="">—</option>${PPP_SN.map(p => `<option value="${p.v}"${(row.req||{})[q] === p.v ? ' selected' : ''}>${esc(p.l)}</option>`).join('')}</select></div>`).join('')}</div></details>` : ''}
+    </div>`).join('') + `<button type="button" class="btn full" data-add="${k}">${icon('plus')} ${esc(D.add)}</button>`;
+}
+VIEWS.pppForm = (r) => {
+  const isNew = !r.id;
+  if(!r.draft){
+    const base = isNew ? pppNew() : byId('ppps', r.id);
+    if(!base) return {title:'PPP', html:'<div class="empty e-nf">PPP não encontrado.</div>'};
+    r.draft = JSON.parse(JSON.stringify(base));
+    Object.keys(PPP_ROWS).forEach(k => r.draft[k] = r.draft[k] || []);
+  }
+  const x = r.draft;
+  const people = (S.collaborators||[]).filter(c => c.active !== false && c.name).map(c => `<option value="${esc(c.name)}">${esc([c.registration, c.role].filter(Boolean).join(' · '))}</option>`).join('');
+  const others = (S.ppps||[]).filter(p => p.id !== x.id && ((p.lot||[]).length || (p.exp||[]).length));
+  const sec = k => `<fieldset id="sec-${k}"><legend>${PPP_ROWS[k].n}. ${esc(PPP_ROWS[k].t)}</legend><p class="small muted" style="margin:0 0 10px">${esc(PPP_ROWS[k].hint)}</p><div data-rows="${k}">${pppRowsHTML(x, k)}</div></fieldset>`;
+  return { title: isNew ? 'Novo PPP' : 'Editar PPP', wide:true, html:`
+  <p class="small muted draftnote" id="pppnote" style="margin:0 0 10px">Os campos seguem a numeração do formulário oficial (Anexo XVII da IN 128/2022). O que você digita fica guardado no aparelho até salvar.</p>
+  <div id="pppdraft"></div>
+  ${others.length ? `<div class="panel stack" style="margin-bottom:12px"><b>Trabalhador do mesmo cargo e setor?</b><p class="small muted" style="margin:0">Copie lotação, atividades, exposições e responsáveis de outro PPP e ajuste só as datas. Os dados pessoais não são copiados.</p>
+    <div class="row" style="gap:8px"><select id="cpfrom" class="grow"><option value="">Escolha o PPP de origem</option>${others.map(p => `<option value="${p.id}">${esc(p.nome || 'Sem nome')} · ${esc((pppSort(p.lot).slice(-1)[0]||{}).cargo||'')}</option>`).join('')}</select><button type="button" class="btn" id="cpgo">Copiar</button></div></div>` : ''}
+  <form id="f" autocomplete="off">
+    <fieldset><legend>Dados administrativos · empresa</legend>
+      <div class="grid2">${fld('1. CNPJ do domicílio tributário / CEI / CAEPF / CNO', inp('cnpj', x.cnpj, 'text', 'inputmode="numeric" placeholder="00.000.000/0000-00"'))}${fld('3. CNAE (7 números)', inp('cnae', x.cnae, 'text', 'inputmode="numeric" placeholder="000000-0"'))}</div>
+      ${fld('2. Nome empresarial (até 40 caracteres)', inp('empresa', x.empresa, 'text', 'maxlength="60"'))}
+    </fieldset>
+    <fieldset><legend>Dados administrativos · trabalhador</legend>
+      ${fld('4. Nome do trabalhador', inp('nome', x.nome, 'text', 'list="people" required'))}<datalist id="people">${people}</datalist>
+      <div class="grid2">${fld('6. CPF', inp('cpf', x.cpf, 'text', 'inputmode="numeric" placeholder="000.000.000-00"'))}${fld('7. Data de nascimento', inp('nasc', x.nasc, 'date'))}</div>
+      <div class="grid2">${fld('8. Sexo', sel('sexo', x.sexo, [{v:'F', l:'F · Feminino'}, {v:'M', l:'M · Masculino'}]))}${fld('5. BR/PDH', sel('brpdh', x.brpdh, [{v:'NA', l:'NA · Não se aplica'}, {v:'BR', l:'BR · Beneficiário reabilitado'}, {v:'PDH', l:'PDH · Pessoa com deficiência habilitada'}], false))}</div>
+      <div class="grid2">${fld('9. Matrícula no eSocial', inp('matricula', x.matricula))}${fld('10. Data de admissão', inp('admission', x.admission, 'date'))}</div>
+      ${fld('11. Regime de revezamento (NA se não houver)', inp('revez', x.revez, 'text', 'placeholder="Ex.: 12x36 ou NA"'))}
+      <p class="small muted" style="margin:0" id="cutinfo"></p>
+    </fieldset>
+    ${sec('cats')}${sec('lot')}${sec('prof')}
+    <fieldset><legend>Registros ambientais</legend><p class="small muted" style="margin:0">Os dados abaixo saem do LTCAT/PGR. O app não cria medições: copie os valores do laudo assinado pelo profissional habilitado.</p></fieldset>
+    ${sec('exp')}${sec('resp')}
+    <datalist id="pppfat">${PPP_FATORES.map(v => `<option value="${esc(v)}">`).join('')}</datalist><datalist id="ppptec">${PPP_TECNICAS.map(v => `<option value="${esc(v)}">`).join('')}</datalist>
+    <fieldset><legend>Responsáveis pelas informações</legend>
+      <div class="grid2">${fld('17. Data de emissão do PPP', inp('emissao', x.emissao, 'date'))}${fld('18.1 CPF do representante legal', inp('repCpf', x.repCpf, 'text', 'inputmode="numeric" placeholder="000.000.000-00"'))}</div>
+      ${fld('18.2 Nome do representante legal (até 40 caracteres)', inp('repNome', x.repNome))}
+      ${fld('Observações (ex.: alteração de razão social, grupo econômico)', ta('obs', x.obs))}
+      <details><summary class="small">Texto da declaração de responsabilidade</summary>${fld('Declaração (confira com o Anexo XVII vigente)', ta('decl', x.decl || PPP_DECL))}</details>
+    </fieldset>
+    <div class="sticky-save"><button class="btn primary full" type="submit">${isNew ? 'Salvar PPP' : 'Salvar alterações'}</button></div>
+  </form>`, after(){
+    const f = $('#f'), DKEY = 'draft:ppp:' + x.id;
+    const TOP = ['cnpj','empresa','cnae','nome','brpdh','cpf','nasc','sexo','matricula','admission','revez','emissao','repCpf','repNome','obs','decl'];
+    const collect = () => {
+      TOP.forEach(k => { if(f[k]) x[k] = k === 'decl' || k === 'obs' ? f[k].value : trim(f[k].value); });
+      f.querySelectorAll('[data-k]').forEach(el => { const row = (x[el.dataset.k]||[])[+el.dataset.i]; if(!row) return; const fl = el.dataset.f;
+        if(fl.startsWith('req.')){ row.req = row.req || {}; row.req[fl.slice(4)] = el.value; } else row[fl] = el.tagName === 'TEXTAREA' ? el.value : trim(el.value); });
+    };
+    let tm = null;
+    const saveDraft = () => { clearTimeout(tm); tm = setTimeout(() => { collect(); DB.set(DKEY, {at:nowISO(), x}); const n = $('#pppnote'); if(n) n.textContent = '✓ Rascunho guardado no aparelho às ' + new Date().toTimeString().slice(0,5) + '. Toque em Salvar para gravar na nuvem.'; }, 700); };
+    const cutInfo = () => { const a = f.admission.value, el = $('#cutinfo'); if(!el) return; el.innerHTML = !a ? '' : a > PPP_CUT ? '<b style="color:var(--red)">Admissão a partir de 2023:</b> todo o vínculo está no PPP eletrônico (eSocial). Aqui você poderá gerar só o PDF de conferência.' : 'O PPP em papel cobrirá de ' + fmtDate(a) + ' até 31/12/2022. O período seguinte fica no PPP eletrônico.'; };
+    const wireRows = k => {
+      const box = f.querySelector(`[data-rows="${k}"]`);
+      box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const [kk, i] = b.dataset.rm.split('.'); if(!confirmDo('Remover este período?')) return; collect(); x[kk].splice(+i, 1); redraw(kk); saveDraft(); });
+      box.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { collect(); const kk = b.dataset.add, row = pppBlank(kk), prev = x[kk][x[kk].length-1];
+        if(prev && prev.end && kk !== 'cats'){ const d = new Date(prev.end+'T12:00:00'); d.setDate(d.getDate()+1); row.start = d.toISOString().slice(0,10); }
+        else if(!x[kk].length && kk !== 'cats' && kk !== 'resp' && f.admission.value) row.start = f.admission.value;
+        if(prev && kk === 'lot'){ ['cnpj','setor','cargo','funcao','cbo','gfip'].forEach(c => row[c] = prev[c]); }
+        x[kk].push(row); redraw(kk); const last = box.querySelectorAll('.ppprow'); last.length && last[last.length-1].scrollIntoView({behavior:'smooth', block:'center'}); saveDraft(); });
+      box.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => pppAiProf(x, +b.dataset.ai, b, collect, () => { redraw('prof'); saveDraft(); }));
+      box.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => { const c = box.querySelector(`[data-cnt="${el.dataset.k}.${el.dataset.i}.${el.dataset.f}"]`); if(c){ const m = c.textContent.split('/')[1]; c.textContent = el.value.length + '/' + m; c.style.color = el.value.length > +m ? 'var(--red)' : ''; } }));
+    };
+    const redraw = k => { f.querySelector(`[data-rows="${k}"]`).innerHTML = pppRowsHTML(x, k); wireRows(k); };
+    Object.keys(PPP_ROWS).forEach(wireRows);
+    f.addEventListener('input', saveDraft); f.addEventListener('change', saveDraft);
+    f.admission.addEventListener('change', cutInfo); cutInfo();
+    f.nome.onchange = () => { const c = (S.collaborators||[]).find(c => c.name === f.nome.value); if(!c) return;
+      if(c.cpf && !f.cpf.value) f.cpf.value = c.cpf; const bd = c.birthDate || c.birth; if(bd && !f.nasc.value) f.nasc.value = String(bd).slice(0,10);
+      const ad = c.admissionDate || c.admission; if(ad && !f.admission.value){ f.admission.value = String(ad).slice(0,10); cutInfo(); }
+      if(c.registration && !f.matricula.value) f.matricula.value = c.registration; };
+    const cp = $('#cpgo'); if(cp) cp.onclick = () => { const src = byId('ppps', $('#cpfrom').value); if(!src) return toast('Escolha o PPP de origem.');
+      collect(); const has = ['lot','prof','exp','resp'].some(k => x[k].length);
+      if(has && !confirmDo('Substituir lotação, atividades, exposições e responsáveis deste PPP pelos do PPP de ' + (src.nome||'origem') + '?')) return;
+      ['lot','prof','exp','resp'].forEach(k => { x[k] = JSON.parse(JSON.stringify(src[k]||[])); redraw(k); });
+      ['cnpj','empresa','cnae','repCpf','repNome'].forEach(k => { if(!x[k] && src[k]){ x[k] = src[k]; if(f[k]) f[k].value = src[k]; } });
+      saveDraft(); toast('Dados copiados. Ajuste as datas para este trabalhador.'); };
+    /* rascunho guardado no aparelho (app fechou antes de salvar) */
+    DB.get(DKEY).then(d => { if(!d || !d.x || (!isNew && d.at <= (byId('ppps', x.id)?.updatedAt||'')) || r.restored) return;
+      const box = $('#pppdraft'); if(!box) return;
+      box.innerHTML = `<div class="banner">${icon('info')} Há um rascunho não salvo de ${fmtDateTime(d.at)}. <button type="button" class="btn sm" id="dres">Recuperar</button> <button type="button" class="btn sm" id="ddis">Descartar</button></div>`;
+      $('#dres').onclick = () => { r.draft = d.x; r.restored = true; render(); toast('Rascunho recuperado'); };
+      $('#ddis').onclick = () => { DB.del(DKEY); box.innerHTML = ''; }; });
+    f.onsubmit = ev => {
+      ev.preventDefault(); clearTimeout(tm); collect();
+      if(!x.nome) return toast('Informe o nome do trabalhador.');
+      ['cpf','repCpf'].forEach(k => { if(pppCpfOk(x[k])) x[k] = pppFmtCpf(x[k]); });
+      x.resp.forEach(rr => { if(pppCpfOk(rr.cpf)) rr.cpf = pppFmtCpf(rr.cpf); });
+      if(pppCnpjOk(x.cnpj)) x.cnpj = pppFmtCnpj(x.cnpj); x.lot.forEach(l => { if(pppCnpjOk(l.cnpj)) l.cnpj = pppFmtCnpj(l.cnpj); });
+      x.cnae = pppFmtCnae(x.cnae);
+      Object.keys(PPP_ROWS).forEach(k => x[k] = pppSort(x[k]));
+      x.log = x.log || []; x.log.push({at:nowISO(), by:P.name || (window.SGSTTeam && SGSTTeam.session() ? SGSTTeam.session().name || SGSTTeam.session().email : '') || '', st: isNew ? 'CRIADO' : 'EDITADO'});
+      x.updatedAt = nowISO(); upsert('ppps', x); DB.del(DKEY);
+      logHist(isNew ? 'PPP cadastrado' : 'PPP editado', x.nome);
+      const c = pppCheck(x); toast(c.E.length ? `PPP salvo, com ${plural2(c.E.length, 'pendência', 'pendências')}` : 'PPP salvo');
+      if(isNew){ stack.pop(); stack.push({v:'ppp', id:x.id}); render(true); } else goBack();
+    };
+  }};
+};
+
+/* IA: sugere a descrição das atividades (14.2) a partir do cargo e setor. Sempre revisar. */
+async function pppAiProf(x, i, btn, collect, done){
+  if(!P.aiKey){ if(confirmDo('A chave da IA ainda não foi cadastrada neste aparelho. Abrir a configuração agora?')) go('aiSet'); return; }
+  collect();
+  const row = x.prof[i]; if(!row) return;
+  const lt = pppSort(x.lot).filter(l => !l.start || !row.start || l.start <= row.start).slice(-1)[0] || pppSort(x.lot)[0] || {};
+  if(!trim(lt.cargo) && !trim(row.desc)) return toast('Preencha antes o cargo na lotação (campo 13.4) ou escreva um rascunho das atividades.');
+  const old = btn.innerHTML; btn.disabled = true; btn.textContent = 'Escrevendo…';
+  try{
+    const prompt = `Você é técnico de segurança do trabalho no Brasil e está preenchendo o campo 14.2 (Descrição das Atividades) do PPP. ${aiContext()}
+Cargo: ${lt.cargo || '—'}. Função: ${lt.funcao || 'NA'}. Setor: ${lt.setor || '—'}. CBO: ${lt.cbo || '—'}.
+${trim(row.desc) ? 'Rascunho do usuário (aproveite e melhore): ' + row.desc : ''}
+Regras: descreva de forma sucinta e exata as atividades, em um só parágrafo, com verbos no infinitivo impessoal (ex.: inspecionar, operar, cortar). Máximo de 900 caracteres. Não cite agentes de risco, medições, EPIs nem conclusões sobre insalubridade ou aposentadoria especial. Não invente máquinas ou tarefas que não sejam típicas do cargo; na dúvida, seja genérico. Responda só com o texto.`;
+    const txt = trim((await aiCall([{text:prompt}], false)).replace(/^["'`]+|["'`]+$/g, '')).slice(0, 999);
+    if(!txt) throw new Error('A IA não devolveu texto.');
+    row.desc = txt; done(); toast('Descrição sugerida. Revise antes de salvar.');
+  }catch(e){ toast('Não foi possível usar a IA: ' + (e.message||e)); btn.disabled = false; btn.innerHTML = old; }
+}
+
+/* ---------- PPP (detalhe) ---------- */
+VIEWS.ppp = (r) => {
+  const x = byId('ppps', r.id);
+  if(!x) return {title:'PPP', html:'<div class="empty e-nf">PPP não encontrado.</div>'};
+  const c = pppCheck(x), legacy = pppHasLegacy(x), canW = !(window.SGSTTeam && SGSTTeam.enabled()) || SGSTTeam.can('write');
+  const tbl = (k, cols) => (x[k]||[]).length ? `<div class="ppptbl"><table><thead><tr>${cols.map(cc => `<th>${esc(cc[1])}</th>`).join('')}</tr></thead><tbody>${pppSort(x[k]).map(rw => `<tr>${cols.map(cc => `<td>${esc(typeof cc[0] === 'function' ? cc[0](rw) : (rw[cc[0]] || '—'))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="small muted" style="margin:0">Nenhum registro.</p>';
+  const lt = pppSort(x.lot).slice(-1)[0] || {};
+  return { title:x.nome || 'PPP', wide:true, html:`
+    <div class="panel stack">
+      <div class="row"><span class="epiico t-blue">${icon('id-card')}</span><span class="title grow" style="font-size:17px">${esc(x.nome || 'Trabalhador sem nome')}</span><span class="chip c-${x.issuedAt ? 'ok' : 'warn'}">${pppSt(x)}</span></div>
+      <div class="small muted">${esc([lt.cargo, lt.setor].filter(Boolean).join(' · ') || 'Sem lotação')} · CPF ${esc(x.cpf || '—')} · admissão ${fmtDate(x.admission)}${x.issuedAt ? ' · emitido em ' + fmtDate(x.issuedAt) : ''}</div>
+    </div>
+    <div class="actions" style="margin-top:12px">
+      <button class="btn primary" id="pdfof" ${legacy ? '' : 'disabled'}>${icon('printer')} PPP em papel (até 31/12/2022)</button>
+      <button class="btn" id="pdfcf">${icon('file-text')} PDF de conferência</button>
+      ${canW ? `<button class="btn" id="edit">${icon('pencil')} Editar</button><button class="btn" id="dup">${icon('users')} Novo PPP com estes dados</button>` : ''}
+    </div>
+    <p class="small muted" style="margin:8px 2px 0">${legacy ? '<b>PPP em papel</b>: só com os períodos até 31/12/2022, para assinar e carimbar. <b>Conferência</b>: todos os períodos, para checar com o S-2240 do eSocial; não substitui o PPP.' : '<b style="color:var(--red)">Admissão a partir de 01/01/2023:</b> todo este vínculo está no PPP eletrônico (eSocial / Meu INSS). Use o PDF de conferência para revisar os dados enviados no S-2240.'}</p>
+    <h2>Conferência ${c.E.length ? `<span class="chip c-venc">${plural2(c.E.length, 'pendência', 'pendências')}</span>` : '<span class="chip c-ok">Sem pendências</span>'}</h2>
+    <div class="panel">${c.E.length || c.A.length ? `<ul class="pppck">${c.E.map(t => `<li class="e">${icon('circle-x')}<span>${esc(t)}</span></li>`).join('')}${c.A.map(t => `<li class="a">${icon('triangle-alert')}<span>${esc(t)}</span></li>`).join('')}</ul>` : `<p style="margin:0">${icon('circle-check')} Todos os campos obrigatórios estão preenchidos e no formato do formulário.</p>`}
+      <p class="small muted" style="margin:8px 0 0">A conferência verifica preenchimento e formato. Quem confirma o conteúdo técnico (agentes, intensidades, eficácia de EPC/EPI) é o profissional responsável pelo LTCAT.</p></div>
+    <h2>Dados administrativos</h2>
+    <div class="panel"><dl class="dl"><dt>1. CNPJ</dt><dd>${esc(x.cnpj||'—')}</dd><dt>2. Nome empresarial</dt><dd>${esc(x.empresa||'—')}</dd><dt>3. CNAE</dt><dd>${esc(x.cnae||'—')}</dd>
+      <dt>5. BR/PDH</dt><dd>${esc(x.brpdh||'NA')}</dd><dt>7. Nascimento</dt><dd>${fmtDate(x.nasc)}</dd><dt>8. Sexo</dt><dd>${esc(x.sexo||'—')}</dd><dt>9. Matrícula eSocial</dt><dd>${esc(x.matricula||'—')}</dd><dt>11. Revezamento</dt><dd>${esc(x.revez||'NA')}</dd></dl></div>
+    <h2>12. CAT registrada</h2><div class="panel">${tbl('cats', [[rw => fmtDate(rw.date), 'Data do registro'], ['num', 'Número']])}</div>
+    <h2>13. Lotação e atribuição</h2><div class="panel">${tbl('lot', [[pppPer, 'Período'], ['setor', 'Setor'], ['cargo', 'Cargo'], ['funcao', 'Função'], ['cbo', 'CBO'], ['gfip', 'GFIP']])}</div>
+    <h2>14. Profissiografia</h2><div class="panel">${(x.prof||[]).length ? pppSort(x.prof).map(p => `<p style="margin:0 0 10px"><b>${pppPer(p)}</b><br>${esc(p.desc||'—')}</p>`).join('') : '<p class="small muted" style="margin:0">Nenhum registro.</p>'}</div>
+    <h2>15. Exposição a fatores de riscos</h2><div class="panel">${tbl('exp', [[pppPer, 'Período'], ['tipo', 'Tipo'], ['fator', 'Fator de risco'], ['intens', 'Intensidade'], ['tecnica', 'Técnica'], ['epc', 'EPC eficaz'], ['epi', 'EPI eficaz'], ['ca', 'CA']])}</div>
+    <h2>16. Responsáveis pelos registros ambientais</h2><div class="panel">${tbl('resp', [[pppPer, 'Período'], ['nome', 'Nome'], ['conselho', 'Conselho'], ['cpf', 'CPF']])}</div>
+    <h2>Emissão</h2><div class="panel"><dl class="dl"><dt>17. Data de emissão</dt><dd>${fmtDate(x.emissao)}</dd><dt>18. Representante legal</dt><dd>${esc(x.repNome||'—')}${x.repCpf ? ' · CPF ' + esc(x.repCpf) : ''}</dd>${trim(x.obs) ? `<dt>Observações</dt><dd style="white-space:pre-wrap">${esc(x.obs)}</dd>` : ''}</dl></div>
+    <h2>Histórico</h2><div class="panel"><ul class="tl">${(x.log||[]).map(l => `<li><b>${esc(l.st)}</b> · ${fmtDateTime(l.at)}${l.by ? ' · ' + esc(l.by) : ''}</li>`).join('') || '<li class="muted">Sem registros.</li>'}</ul></div>
+    <div style="margin-top:18px"><button class="btn danger full" id="del">${icon('trash-2')} Excluir PPP</button></div>
+  `, after(){
+    $('#pdfof').onclick = ev => { if(c.E.length && !confirmDo(`Este PPP tem ${plural2(c.E.length, 'pendência', 'pendências')} (veja a lista "Conferência"). Gerar mesmo assim?`)) return; pppSendPDF(x, 'oficial', ev.currentTarget); };
+    $('#pdfcf').onclick = ev => pppSendPDF(x, 'conf', ev.currentTarget);
+    $('#edit') && ($('#edit').onclick = () => go('pppForm', {id:x.id}));
+    $('#dup') && ($('#dup').onclick = () => { const n = pppNew(); ['cnpj','empresa','cnae','repCpf','repNome','obs','decl'].forEach(k => n[k] = x[k]); ['lot','prof','exp','resp'].forEach(k => n[k] = JSON.parse(JSON.stringify(x[k]||[]))); n.lot.forEach(l => { l.start = ''; l.end = ''; }); n.prof.forEach(l => { l.start = ''; l.end = ''; }); n.exp.forEach(l => { l.start = ''; l.end = ''; }); go('pppForm', {draft:n}); toast('Dados de lotação e exposição copiados. Preencha o trabalhador e as datas.'); });
+    $('#del').onclick = () => { if(confirmDo(`Excluir o PPP de ${x.nome}? Isso não pode ser desfeito.`)){ removeItem('ppps', x.id); logHist('Exclusão', 'PPP de ' + x.nome); toast('PPP excluído'); goBack(); } };
+  }};
+};
+
+/* ---------- PDF (padrão Tempermax, com a coruja) ----------
+   mode 'oficial': só períodos até 31/12/2022 (fins em aberto ou depois disso viram 31/12/2022).
+   mode 'conf': todos os períodos, com tarja de "conferência". */
+function pppForPdf(x, mode){
+  const y = JSON.parse(JSON.stringify(x));
+  Object.keys(PPP_ROWS).forEach(k => y[k] = pppSort(y[k]));
+  if(mode !== 'oficial') return y;
+  ['lot','prof','exp','resp'].forEach(k => y[k] = y[k].filter(r => r.start && r.start <= PPP_CUT).map(r => ({...r, end: !r.end || r.end > PPP_CUT ? PPP_CUT : r.end})));
+  y.cats = y.cats.filter(r => !r.date || r.date <= PPP_CUT);
+  const nota = 'Períodos trabalhados a partir de 01/01/2023 constam do PPP em meio eletrônico (eSocial), disponível ao segurado nos canais do INSS.';
+  if(x.admission <= PPP_CUT && !(x.lot||[]).every(r => r.end && r.end <= PPP_CUT)) y.obs = [trim(y.obs), nota].filter(Boolean).join('\n');
+  return y;
+}
+async function pppPDF(x0, mode){
+  const x = pppForPdf(x0, mode), conf = mode !== 'oficial';
+  const {PDFDocument, StandardFonts, rgb, degrees} = await getPDFLib();
+  const doc = await PDFDocument.create();
+  doc.setTitle(pdfSafe(`${conf ? 'Conferência de dados do PPP' : 'PPP'} · ${x.nome}`)); doc.setCreator('SGST - Documentos '+VERSION); doc.setProducer('SGST - Documentos');
+  const F = await doc.embedFont(StandardFonts.Helvetica), FB = await doc.embedFont(StandardFonts.HelveticaBold);
+  const W = 595.28, H = 841.89, M = 30, CW = W - 2*M;
+  const INK = rgb(.1,.11,.12), MUT = rgb(.38,.4,.43), LINE = rgb(.72,.73,.76), YEL = rgb(1,.165,.047), DARK = rgb(.008,.031,.36), PALE = rgb(1,.84,.82), SOFT = rgb(.94,.94,.97), WHITE = rgb(1,1,1);
+  let pg, y;
+  const wrap = (txt, font, size, maxW) => { const out = []; pdfSafe(txt).split('\n').forEach(par => { const words = par.split(/ +/); let line = ''; words.forEach(w => { const s2 = line ? line+' '+w : w; if(font.widthOfTextAtSize(s2, size) <= maxW){ line = s2; return; } if(line) out.push(line); line = w; while(font.widthOfTextAtSize(line, size) > maxW && line.length > 1){ let k = line.length-1; while(k > 1 && font.widthOfTextAtSize(line.slice(0,k), size) > maxW) k--; out.push(line.slice(0,k)); line = line.slice(k); } }); out.push(line); }); return out; };
+  const stamp = p => { if(!conf) return; p.drawText('CONFERÊNCIA · NÃO É PPP', {x:110, y:300, size:46, font:FB, color:rgb(.85,.1,.1), opacity:.09, rotate:degrees(35)}); };
+  const newPage = () => { pg = doc.addPage([W,H]); y = H - M; pg.drawRectangle({x:0, y:H-6, width:W, height:6, color:YEL}); stamp(pg); if(doc.getPageCount() > 1){ pg.drawText(pdfSafe(`${conf ? 'Conferência de dados do PPP' : 'PPP'} · ${x.nome} · CPF ${x.cpf||'—'}`), {x:M, y:H-24, size:8, font:F, color:MUT}); y = H - 38; } };
+  const need = h => { if(y - h < M + 24){ newPage(); return true; } return false; };
+  const section = t => { need(40); y -= 6; pg.drawRectangle({x:M, y:y-16, width:CW, height:18, color:DARK}); pg.drawRectangle({x:M, y:y-16, width:4, height:18, color:YEL}); pg.drawText(pdfSafe(t.toUpperCase()), {x:M+10, y:y-11, size:9, font:FB, color:WHITE}); y -= 20; };
+  /* linha de caixas no estilo do formulário: [rótulo, valor, largura relativa] */
+  const boxes = items => { const tot = items.reduce((s,i) => s + (i[2]||1), 0); const ws = items.map(i => CW * (i[2]||1) / tot);
+    const lines = items.map((it, k) => wrap(it[1] || '—', F, 9, ws[k] - 8)); const h = 15 + Math.max(...lines.map(l => l.length)) * 11; need(h);
+    let xx = M; items.forEach((it, k) => { pg.drawRectangle({x:xx, y:y-h, width:ws[k], height:h, borderColor:LINE, borderWidth:.6}); pg.drawText(pdfSafe(it[0]), {x:xx+4, y:y-9, size:6.5, font:FB, color:MUT}); lines[k].forEach((l, j) => pg.drawText(l, {x:xx+4, y:y-20-j*11, size:9, font:F, color:INK})); xx += ws[k]; });
+    y -= h; };
+  /* tabela com cabeçalho repetido na quebra de página */
+  const table = (cols, rows) => { const tot = cols.reduce((s,c) => s + c[1], 0), ws = cols.map(c => CW * c[1] / tot);
+    const head = () => { const hl = cols.map((c,k) => wrap(c[0], FB, 6.5, ws[k]-6)), h = 6 + Math.max(...hl.map(l => l.length)) * 8; need(h + 16); pg.drawRectangle({x:M, y:y-h, width:CW, height:h, color:SOFT, borderColor:LINE, borderWidth:.6}); let xx = M; hl.forEach((l,k) => { l.forEach((t,j) => pg.drawText(t, {x:xx+3, y:y-8-j*8, size:6.5, font:FB, color:INK})); xx += ws[k]; }); y -= h; };
+    head();
+    if(!rows.length){ need(16); pg.drawRectangle({x:M, y:y-15, width:CW, height:15, borderColor:LINE, borderWidth:.6}); pg.drawText('Sem registros.', {x:M+4, y:y-10.5, size:8, font:F, color:MUT}); y -= 15; return; }
+    rows.forEach(rw => { const cl = rw.map((v,k) => wrap(v || '—', F, 7.8, ws[k]-6)), h = 6 + Math.max(...cl.map(l => l.length)) * 9.5;
+      if(need(h)) head();
+      let xx = M; cl.forEach((l,k) => { pg.drawRectangle({x:xx, y:y-h, width:ws[k], height:h, borderColor:LINE, borderWidth:.6}); l.forEach((t,j) => pg.drawText(t, {x:xx+3, y:y-9.5-j*9.5, size:7.8, font:F, color:INK})); xx += ws[k]; });
+      y -= h; }); };
+  const para = (txt, size = 8.5, font = F, color = INK) => { wrap(txt, font, size, CW - 8).forEach(l => { need(size + 4); pg.drawText(l, {x:M+4, y:y-size, size, font, color}); y -= size + 3; }); };
+
+  /* cabeçalho */
+  newPage();
+  pg.drawRectangle({x:0, y:H-96, width:W, height:90, color:DARK});
+  const OX = pdfOwlHeader(pg, await pdfOwl(doc), H, M, rgb);
+  pg.drawText(pdfSafe(x.empresa || S.company?.tradeName || 'SGST - Documentos'), {x:M+OX, y:H-32, size:9.5, font:F, color:PALE});
+  pg.drawText(pdfSafe(conf ? 'CONFERÊNCIA DE DADOS DO PPP' : 'PERFIL PROFISSIOGRÁFICO PREVIDENCIÁRIO - PPP'), {x:M+OX, y:H-54, size:conf ? 16 : 14.5, font:FB, color:WHITE});
+  pg.drawText(pdfSafe(conf ? 'Todos os períodos · para revisar os eventos de SST do eSocial (S-2240) · não substitui o PPP' : 'Anexo XVII da IN PRES/INSS nº 128/2022 · períodos trabalhados até 31/12/2022'), {x:M+OX, y:H-74, size:8.5, font:F, color:rgb(.85,.86,.92)});
+  y = H - 110;
+  if(conf){ need(34); pg.drawRectangle({x:M, y:y-28, width:CW, height:28, color:rgb(1,.93,.9), borderColor:YEL, borderWidth:.8}); wrap('Documento interno de conferência. Desde 01/01/2023 o PPP é emitido só em meio eletrônico pelo INSS, com os dados do eSocial. Este PDF não tem valor de PPP.', FB, 8, CW-12).forEach((l,j) => pg.drawText(l, {x:M+6, y:y-11-j*10, size:8, font:FB, color:INK})); y -= 34; }
+
+  section('Dados administrativos');
+  boxes([['1. CNPJ do Domicílio Tributário/CEI/CAEPF/CNO', x.cnpj, 1.3], ['2. Nome Empresarial', x.empresa, 2], ['3. CNAE', x.cnae, .8]]);
+  boxes([['4. Nome do Trabalhador', x.nome, 3], ['5. BR/PDH', x.brpdh || 'NA', .6], ['6. CPF', x.cpf, 1.2]]);
+  boxes([['7. Data do Nascimento', fmtDate(x.nasc)], ['8. Sexo (F/M)', x.sexo, .7], ['9. Matrícula do Trabalhador no eSocial', x.matricula, 1.4], ['10. Data de Admissão', fmtDate(x.admission)], ['11. Regime de Revezamento', x.revez || 'NA']]);
+  y -= 6; para('12. CAT REGISTRADA', 8, FB);
+  table([['12.1 Data do Registro', 1], ['12.2 Número da CAT', 2]], x.cats.map(c => [fmtDate(c.date), c.num]));
+  y -= 6; para('13. LOTAÇÃO E ATRIBUIÇÃO', 8, FB);
+  table([['13.1 Período', 1.55], ['13.2 CNPJ/CEI/CAEPF/CNO', 1.45], ['13.3 Setor', 1.1], ['13.4 Cargo', 1.6], ['13.5 Função', 1.2], ['13.6 CBO', .7], ['13.7 Cód. Ocorrência GFIP/eSocial', .8]], x.lot.map(l => [pppPer(l), l.cnpj, l.setor, l.cargo, l.funcao || 'NA', l.cbo, l.gfip]));
+  y -= 6; para('14. PROFISSIOGRAFIA', 8, FB);
+  table([['14.1 Período', 1.2], ['14.2 Descrição das Atividades', 6]], x.prof.map(p => [pppPer(p), p.desc]));
+
+  section('Registros ambientais');
+  para('15. EXPOSIÇÃO A FATORES DE RISCOS', 8, FB);
+  table([['15.1 Período', 1.45], ['15.2 Tipo', .5], ['15.3 Fator de Risco', 1.9], ['15.4 Intensidade/ Concentração', 1], ['15.5 Técnica Utilizada', 1.6], ['15.6 EPC Eficaz (S/N)', .6], ['15.7 EPI Eficaz (S/N)', .6], ['15.8 C.A. EPI', .7]], x.exp.map(e => [pppPer(e), e.tipo, e.fator, e.intens, e.tecnica, e.epc, e.epi, e.ca]));
+  if(x.exp.some(e => e.epi && e.epi !== 'NA')){
+    y -= 6; para('15.9 ATENDIMENTO AOS REQUISITOS DAS NR-06 E NR-01 PELOS EPI INFORMADOS', 8, FB);
+    table([['Fator de risco (período)', 2.6], ...PPP_REQ.map(q => [q[1], 1])], x.exp.filter(e => e.epi && e.epi !== 'NA').map(e => [`${e.fator} (${pppPer(e)})`, ...PPP_REQ.map(([k]) => (e.req||{})[k] || '—')]));
+  }
+  y -= 6; para('16. RESPONSÁVEL PELOS REGISTROS AMBIENTAIS', 8, FB);
+  table([['16.1 Período', 1.4], ['16.2 CPF', 1.1], ['16.3 Registro Conselho de Classe', 1.2], ['16.4 Nome do Profissional Legalmente Habilitado', 2.6]], x.resp.map(r => [pppPer(r), r.cpf, r.conselho, r.nome]));
+
+  section('Responsáveis pelas informações');
+  para(trim(x.decl) || PPP_DECL, 8);
+  y -= 4; need(140);
+  boxes([['17. Data de Emissão do PPP', fmtDate(x.emissao), 1], ['18.1 CPF do Representante Legal', x.repCpf, 1.2], ['18.2 Nome do Representante Legal', x.repNome, 2.4]]);
+  need(90); y -= 64;
+  const sw = (CW - 30) / 2;
+  pg.drawRectangle({x:M, y:y, width:sw, height:58, borderColor:LINE, borderWidth:.6, borderDashArray:[3,3]}); pg.drawText('(Carimbo da Empresa)', {x:M + sw/2 - F.widthOfTextAtSize('(Carimbo da Empresa)', 8)/2, y:y+26, size:8, font:F, color:MUT});
+  pg.drawLine({start:{x:M+sw+30, y:y+10}, end:{x:W-M, y:y+10}, thickness:.8, color:INK}); const asl = pdfSafe(`${x.repNome || 'Representante legal'} · (Assinatura física ou eletrônica)`); pg.drawText(asl, {x:M+sw+30, y:y-2, size:8, font:F, color:MUT});
+  y -= 14;
+  section('Observações');
+  para(trim(x.obs) || '—', 8.5);
+
+  const pages = doc.getPages(), gen = pdfSafe(`Gerado pelo SGST - Documentos ${VERSION} em ${new Date().toLocaleString('pt-BR')}${conf ? ' · CONFERÊNCIA, SEM VALOR DE PPP' : ''}`);
+  pages.forEach((p,i) => { p.drawLine({start:{x:M, y:28}, end:{x:W-M, y:28}, thickness:.5, color:LINE}); p.drawText(gen, {x:M, y:17, size:7, font:F, color:MUT}); const pt = pdfSafe(`Página ${i+1} de ${pages.length}`); p.drawText(pt, {x:W-M-F.widthOfTextAtSize(pt, 7), y:17, size:7, font:F, color:MUT}); });
+  return await doc.saveAsBase64();
+}
+async function pppSendPDF(x, mode, btn){
+  const old = btn ? btn.innerHTML : '';
+  if(btn){ btn.disabled = true; btn.textContent = 'Gerando PDF…'; }
+  try{
+    const b64 = await pppPDF(x, mode), conf = mode !== 'oficial';
+    const name = `${conf ? 'Conferencia_PPP' : 'PPP'}_${trim(x.nome).split(/\s+/).slice(0,3).join('_')}_${today()}.pdf`.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.\-]/g,'_');
+    await sharePdfB64(b64, name, (conf ? 'Conferência do PPP · ' : 'PPP · ') + x.nome, conf ? `Conferência dos dados do PPP de ${x.nome} (documento interno, não é PPP).` : `PPP de ${x.nome} (períodos até 31/12/2022). Imprimir, carimbar e assinar.`);
+    if(!conf){
+      const cur0 = byId('ppps', x.id);
+      if(cur0 && (!window.SGSTTeam || !SGSTTeam.enabled() || SGSTTeam.can('write'))){ if(!cur0.issuedAt) cur0.issuedAt = today(); cur0.log = cur0.log || []; cur0.log.push({at:nowISO(), by:P.name || '', st:'PDF DO PPP GERADO'}); upsert('ppps', cur0); logHist('PPP emitido', cur0.nome); softRender2(); }
+    }
+  }catch(e){ if(!/cancel|abort/i.test(e.message||e.name||'')) toast('Não foi possível gerar o PDF: '+(e.message||e)); }
+  finally{ if(btn && document.body.contains(btn)){ btn.disabled = false; btn.innerHTML = old; } }
+}
+['ppps','pppForm','ppp'].forEach(v => TAB_OF[v] = 'home');
+
+
 /* telas que saíram deste app (ficam no SGST - Acidentes); os dados continuam guardados e sincronizados */
 ['occs','occ','occForm','risks','oldRisk','riskForm','risk','costSet','costOcc'].forEach(k => delete VIEWS[k]);
 
@@ -8879,7 +9328,7 @@ DRAFT_VIEWS.push('avcbForm');
     if(!Team.enabled()) return !['users','account'].includes(v);
     if(v === 'users') return Team.can('admin');
     if(['aiSet','costSet'].includes(v)) return Team.can('admin');
-    if(['extForm','inspForm','scan','mscan','riskForm','occForm','costOcc','brigForm','ckForm','machForm','places','avcbForm','avcbItem','avcbDoc','avcbAct','avcbProc'].includes(v)) return Team.can('write');
+    if(['extForm','inspForm','scan','mscan','riskForm','occForm','costOcc','brigForm','ckForm','machForm','places','avcbForm','avcbItem','avcbDoc','avcbAct','avcbProc','pppForm'].includes(v)) return Team.can('write');
     return true;
   };
 
