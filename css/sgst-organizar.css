@@ -1,0 +1,31 @@
+/* 2.14 · tela inicial organizada, busca, agenda e avaliação ambiental. Só usa os tokens do app (claro e escuro). */
+.findbar{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 16px;margin-bottom:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--shadow)}
+.findbar .ic{width:22px;height:22px;color:var(--brand-text)}
+.gq{min-height:52px;font-size:16px}
+
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.qbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:12px 8px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:14.5px;line-height:1.25;text-align:center;cursor:pointer;box-shadow:var(--shadow)}
+.qbtn .ic{width:30px;height:30px;color:var(--brand-text)}
+.qbtn:hover{border-color:var(--brand-text)}
+.qbtn:active{background:var(--surface2)}
+@media(min-width:760px){.quick:not(.three){grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* módulos em linhas curtas: título, situação e uma linha de resumo */
+.mods.slim{gap:8px}
+.mods.slim .mod{padding:10px 12px;gap:12px;min-height:64px;border-left-width:1px!important}
+.mods.slim .mod .mico{width:42px;height:42px;border-radius:11px}
+.mods.slim .mod .mico .ic,.mods.slim .mod .mico svg{width:23px;height:23px}
+.mods.slim .mod h3{font-size:16px}
+.mods.slim .mod p:not(.meta){display:none}
+.mods.slim .mod p.meta{margin-top:2px;font-weight:500;font-size:13px}
+.mod.gen .mico{background:var(--brand-soft);color:var(--brand-text)}
+
+.sigpad{width:100%;aspect-ratio:3/1;background:#fff;border:1px dashed var(--muted);border-radius:10px;touch-action:none;cursor:crosshair}
+
+@media(max-width:430px){#backbtn:not(.hidden)~.logo{display:none}}
+html.role-consulta .addbtn-q{display:none!important}
+
+/* campos de data lado a lado não podem estourar a tela do celular */
+fieldset{min-width:0}
+.grid2>*{min-width:0}
