@@ -1,0 +1,47 @@
+/* Eleição da CIPA por urna (SGST Documentos) */
+.cand{display:flex;align-items:center;gap:12px;padding:10px 12px}
+.cand .cphoto{width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--brand-soft);display:grid;place-items:center;flex:none;color:var(--brand-text)}
+.cand .cphoto img{width:100%;height:100%;object-fit:cover}
+.cand .cphoto .ic{width:26px;height:26px}
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rank li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rank .rk{width:34px;font-weight:700;color:var(--muted)}
+
+.urna{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:var(--bg,#f4f5f8);color:var(--ink,#16181d);font-size:20px;overflow:hidden;-webkit-user-select:none;user-select:none}
+.urna .uhead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;background:#0b1b4a;color:#fff;border-bottom:6px solid #19c3f0}
+.urna .uhead.vote{background:#0b1b4a}
+.urna .uhead b{display:block;font-size:26px}
+.urna .uhead small{display:block;opacity:.8;font-size:16px;margin-top:2px}
+.urna .ucount{font-size:22px;font-weight:700;white-space:nowrap}
+.urna .ubody{flex:1;overflow:auto;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.urna .ubody.center{align-items:center;justify-content:center;text-align:center}
+.urna h1{margin:0;font-size:32px}
+.urna p{margin:0;color:var(--muted,#555);font-size:19px;max-width:760px}
+.urna input[type=search],.urna .upin{font-size:26px;padding:16px 18px;border-radius:14px;border:2px solid var(--line,#c9ccd6);width:100%;max-width:760px;background:var(--surface,#fff);color:inherit}
+.urna .upin{text-align:center;letter-spacing:.5em;max-width:280px;font-size:38px}
+.urna .ulist{display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%}
+.urna .uvoter{display:flex;align-items:center;gap:14px;justify-content:space-between;text-align:left;padding:16px 18px;border-radius:14px;border:2px solid var(--line,#c9ccd6);background:var(--surface,#fff);color:inherit;font-size:21px;cursor:pointer;min-height:64px}
+.urna .uvoter:active{border-color:#19c3f0}
+.urna .uvoter.off{opacity:.45;cursor:default}
+.urna .uvoter em{font-style:normal;font-size:15px}
+.urna .uvoter span{color:var(--muted,#555);font-size:17px}
+.urna .uempty{padding:20px;color:var(--muted,#555)}
+.urna .ucard.big{padding:28px 40px;border-radius:20px;background:var(--surface,#fff);border:2px solid var(--line,#c9ccd6);display:flex;flex-direction:column;gap:6px;min-width:min(520px,90vw)}
+.urna .ucard.big b{font-size:34px}
+.urna .urow{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.urna .ufoot{display:flex;gap:16px;justify-content:space-between;padding:16px 28px;border-top:1px solid var(--line,#c9ccd6);background:var(--surface,#fff)}
+.urna .ubtn{font-size:22px;font-weight:700;padding:16px 30px;border-radius:14px;border:2px solid #0b1b4a;background:#0b1b4a;color:#fff;cursor:pointer;min-height:64px}
+.urna .ubtn.ghost{background:transparent;color:inherit;border-color:var(--line,#9aa0b0)}
+.urna .ubtn.go{background:#0a8f5a;border-color:#0a8f5a;min-width:240px}
+.urna .ubtn:disabled{opacity:.4;cursor:default}
+.urna .uerr{color:#c0210b;font-weight:700}
+.urna .ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;width:100%}
+.urna .ucand{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;border-radius:18px;border:3px solid var(--line,#c9ccd6);background:var(--surface,#fff);color:inherit;cursor:pointer;font-size:21px}
+.urna .ucand .uph{width:140px;height:140px;border-radius:50%;overflow:hidden;background:#e2e5fa;display:grid;place-items:center;color:#0b1b4a}
+.urna .ucand .uph img{width:100%;height:100%;object-fit:cover}
+.urna .ucand .uph .ic{width:60px;height:60px}
+.urna .ucand.sel{border-color:#0a8f5a;box-shadow:0 0 0 6px rgba(10,143,90,.28)}
+.urna .ucand.blank{border-style:dashed}
+.urna .ok .ucheck{width:120px;height:120px;border-radius:50%;background:#0a8f5a;color:#fff;display:grid;place-items:center}
+.urna .ok .ucheck .ic{width:70px;height:70px}
+@media (max-width:600px){.urna{font-size:17px}.urna .uhead b{font-size:20px}.urna h1{font-size:25px}.urna .ugrid{grid-template-columns:repeat(2,1fr)}.urna .ucand .uph{width:96px;height:96px}}

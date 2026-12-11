@@ -882,6 +882,7 @@ dialog{border-radius:var(--r-lg);box-shadow:var(--shadow-md)}
 <link rel="stylesheet" href="css/sgst-marca-documentos.css?v=2.11.0-sg2">
 <link rel="stylesheet" href="css/sgst-icones.css?v=2.11.0-sg2">
 <link rel="stylesheet" href="css/sgst-organizar.css?v=2.14.0">
+<link rel="stylesheet" href="css/sgst-eleicao.css?v=1">
 </head>
 <body>
 <div id="app">
@@ -2286,7 +2287,7 @@ const DB = {
 };
 
 /* ---------- estado ---------- */
-const ARRAY_DEFAULTS = ['cipaMeetings','clients','units','sectors','workSectors','locations','extinguishers','inspections','collaborators','safetyInspections','riskReports','nonConformities','pgrRisks','pgrPrograms','pgrActions','sesmtProfiles','sesmtProfessionals','sesmtTasks','sesmtCritical','sesmtAsos','trainings','epiItems','epiDeliveries','occurrences','machines','checklists','fleetVehicles','fleetDrivers','fleetInspections','industrialAssets','industrialEvents','cipaCalculations','cipaCalendars','cipaMembers','brigadistas','sstDocuments','pppRecords','history','riskRecords','techInspections','techInspItems','epiRequests','avcbBuildings','avcbChecks','avcbDocs','avcbActions','ppps','envEvals'];
+const ARRAY_DEFAULTS = ['cipaElections','cipaPart','cipaVotes','cipaMeetings','clients','units','sectors','workSectors','locations','extinguishers','inspections','collaborators','safetyInspections','riskReports','nonConformities','pgrRisks','pgrPrograms','pgrActions','sesmtProfiles','sesmtProfessionals','sesmtTasks','sesmtCritical','sesmtAsos','trainings','epiItems','epiDeliveries','occurrences','machines','checklists','fleetVehicles','fleetDrivers','fleetInspections','industrialAssets','industrialEvents','cipaCalculations','cipaCalendars','cipaMembers','brigadistas','sstDocuments','pppRecords','history','riskRecords','techInspections','techInspItems','epiRequests','avcbBuildings','avcbChecks','avcbDocs','avcbActions','ppps','envEvals'];
 let S = null;                                  // dados (mesmo formato do backup, schemaVersion 14)
 let SY = { dirty:{}, tomb:{}, metaTs:{}, uid:null };  // controle de sincronização
 let P = { name:'', firebaseConfig:null };       // preferências deste aparelho
@@ -2335,7 +2336,7 @@ function allLocalKeys(){
   const ks = [];
   Object.keys(S).forEach(k => {
     if(k === 'updatedAt') return;
-    if(Array.isArray(S[k])) S[k].forEach(x => x && x.id && ks.push(keyOf(k,x.id)));
+    if(Array.isArray(S[k])) S[k].forEach(x => x && x.id && !x.held && ks.push(keyOf(k,x.id)));
     else ks.push(keyOf('$meta',k));
   });
   Object.keys(SY.tomb).forEach(k => ks.push(k));
@@ -2472,7 +2473,7 @@ document.getElementById('backbtn').addEventListener('click', goBack);
 document.getElementById('findbtn').addEventListener('click', () => { if(S && cur().v !== 'search') go('search', {}); });
 document.getElementById('sync').addEventListener('click', () => { stack = [{v:'more'}]; render(true); });
 
-const TAB_OF = {agenda:'agenda', search:'home', envs:'envs', env:'envs', envForm:'envs', dash:'dash', home:'home', scan:'nr23', exts:'nr23', ext:'nr23', extForm:'nr23', inspForm:'nr23', nr23:'nr23', brigCalc:'nr23', brigList:'nr23', brigForm:'nr23', checks:'checks', ck:'checks', ckForm:'checks', machs:'checks', mach:'checks', machForm:'checks', mscan:'checks', signs:'nr23', printForms:'checks', printForm:'checks', nrs:'nrs', cipa:'cipa', cipaCfgView:'cipa', cipaMembers:'cipa', cipaMember:'cipa', cipaMeetings:'cipa', cipaMeet:'cipa', cipaAta:'cipa', cipaElec:'cipa', more:'more', places:'more', cloud:'more'};
+const TAB_OF = {agenda:'agenda', search:'home', envs:'envs', env:'envs', envForm:'envs', dash:'dash', home:'home', scan:'nr23', exts:'nr23', ext:'nr23', extForm:'nr23', inspForm:'nr23', nr23:'nr23', brigCalc:'nr23', brigList:'nr23', brigForm:'nr23', checks:'checks', ck:'checks', ckForm:'checks', machs:'checks', mach:'checks', machForm:'checks', mscan:'checks', signs:'nr23', printForms:'checks', printForm:'checks', nrs:'nrs', cipa:'cipa', cipaCfgView:'cipa', cipaMembers:'cipa', cipaMember:'cipa', cipaMeetings:'cipa', cipaMeet:'cipa', cipaAta:'cipa', cipaElec:'cipa', cipaVote:'cipa', cipaVoteRun:'cipa', more:'more', places:'more', cloud:'more'};
 const VIEWS = {};
 function render(scrollTop){
   stopScanner();
@@ -5932,6 +5933,7 @@ VIEWS.cipa = () => {
       <button class="card menurow" data-cg="cipaMembers"><span class="epiico t-ok">${icon('users')}</span><div class="grow"><div class="title">Membros</div><div class="sub">Titulares, suplentes, cargos e treinamento</div></div>${icon('chevron-right','chev')}</button>
       <button class="card menurow" data-cg="cipaCfgView"><span class="epiico t-ok">${icon('ruler')}</span><div class="grow"><div class="title">Mandato e dimensionamento</div><div class="sub">${dim ? (dim.designado ? 'Abaixo do Quadro I: designado NR-05' : `Quadro I: ${dim.ef} titular${dim.ef>1?'es':''} e ${dim.su} suplente${dim.su>1?'s':''} por lado`) : 'Período do mandato e Quadro I'}</div></div>${icon('chevron-right','chev')}</button>
       <button class="card menurow" data-cg="cipaElec"><span class="epiico t-ok">${icon('vote')}</span><div class="grow"><div class="title">Processo eleitoral</div><div class="sub">${c.fim ? 'Prazos calculados a partir do fim do mandato' : 'Cadastre o mandato para calcular os prazos'}</div></div>${icon('chevron-right','chev')}</button>
+      <button class="card menurow" data-cg="cipaVote"><span class="epiico t-ok">${icon('vote')}</span><div class="grow"><div class="title">Eleição por urna (tablet)</div><div class="sub">Candidatos com foto, mesário libera o voto, apuração e ata</div></div>${icon('chevron-right','chev')}</button>
       <button class="card menurow" id="cipapf"><span class="epiico t-ok">${icon('printer')}</span><div class="grow"><div class="title">Formulários para imprimir</div><div class="sub">Ata em branco e lista de presença com os membros, padrão Tempermax</div></div>${icon('chevron-right','chev')}</button>
     </div>
     <button class="btn nrgo" id="nr5" style="margin-top:14px">NR-05 no site do MTE ${icon('external-link')}</button>`,
@@ -6304,6 +6306,267 @@ VIEWS.cipaElec = () => {
     document.querySelectorAll('[data-st]').forEach(b => b.onchange = () => { const cc = cipaCfg(); cc.eleicao = {...(cc.eleicao||{}), [b.dataset.st]: b.checked ? today() : ''}; setMeta('cipaConfig', cc); render(); });
   }};
 };
+
+/* ---------- eleição da CIPA por urna eletrônica (tablet na empresa) ----------
+   Sigilo: a PARTICIPAÇÃO (quem votou) e o VOTO (em quem) ficam em coleções separadas.
+   O voto não tem nome, nem hora, nem id com hora (id aleatório), é inserido numa posição aleatória
+   e fica retido neste aparelho ("held") até a Comissão encerrar a votação; só então sobe para a nuvem. */
+const rid = p => p + '-' + [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2,'0')).join('');
+const ELE_ST = {RASCUNHO:['n','Em preparo'], ABERTA:['warn','Votação aberta'], ENCERRADA:['ok','Votação encerrada'], APURADA:['ok','Apurada']};
+const eleList = () => [...(S.cipaElections||[])].sort((a,b) => (b.abre||'').localeCompare(a.abre||''));
+const elePart = e => (S.cipaPart||[]).filter(p => p.ele === e.id);
+const eleVotes = e => (S.cipaVotes||[]).filter(v => v.ele === e.id);
+const eleVoters = e => (e.eleitores && e.eleitores.length) ? e.eleitores : (S.collaborators||[]).filter(c => c.active !== false && trim(c.name)).map(c => ({id:c.id, name:trim(c.name), reg:trim(c.registration||'')}));
+function eleQuorum(e){ const n = eleVoters(e).length, p = elePart(e).length, pct = n ? p*100/n : 0; return {n, p, pct, ok: pct >= 50, terco: pct >= 100/3}; }
+function eleTally(e){
+  const t = {}; (e.candidatos||[]).forEach(c => t[c.id] = 0); let branco = 0;
+  eleVotes(e).forEach(v => { if(v.cand === 'BRANCO') branco++; else if(v.cand in t) t[v.cand]++; });
+  const rank = (e.candidatos||[]).map(c => ({...c, votos:t[c.id]})).sort((a,b) => b.votos - a.votos || a.nome.localeCompare(b.nome,'pt-BR'));
+  return {rank, branco, total:eleVotes(e).length};
+}
+function eleSeats(e){
+  const c = cipaCfg(), dim = c.empregados ? cipaDim(c.grau, c.empregados) : null;
+  const ef = Number.isFinite(Number(e.vagasEf)) && e.vagasEf !== '' && e.vagasEf != null ? Number(e.vagasEf) : (dim?.ef || 0);
+  const su = Number.isFinite(Number(e.vagasSu)) && e.vagasSu !== '' && e.vagasSu != null ? Number(e.vagasSu) : (dim?.su || 0);
+  return {ef, su};
+}
+function eleResult(e){
+  const tl = eleTally(e), {ef, su} = eleSeats(e), r = tl.rank, empates = [];
+  const tie = (i, nome) => { if(i > 0 && i < r.length && r[i-1].votos === r[i].votos) empates.push(`${nome}: ${r[i-1].nome} e ${r[i].nome} empataram com ${r[i].votos} voto(s)`); };
+  tie(ef, 'Limite entre titulares e suplentes'); tie(ef+su, 'Limite entre suplentes e não eleitos');
+  return {...tl, ef, su, tit:r.slice(0, ef), sup:r.slice(ef, ef+su), empates};
+}
+function eleRelease(e){   /* solta os votos retidos: sobem para a nuvem todos juntos, em ordem aleatória */
+  const hold = (S.cipaVotes||[]).filter(v => v.ele === e.id && v.held).sort(() => Math.random() - .5);
+  hold.forEach(v => { delete v.held; delete SY.tomb[keyOf('cipaVotes', v.id)]; markDirty(keyOf('cipaVotes', v.id)); });
+  return hold.length;
+}
+async function eleHash(e){
+  const r = eleResult(e), txt = JSON.stringify([e.id, r.rank.map(c => [c.id, c.votos]), r.branco, r.total, elePart(e).length]);
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('').slice(0, 16).toUpperCase();
+}
+
+VIEWS.cipaVote = () => {
+  const list = eleList();
+  const row = e => { const st = ELE_ST[e.status] || ELE_ST.RASCUNHO, q = eleQuorum(e); return `<button class="card menurow" data-ele="${e.id}"><span class="epiico t-ok">${icon('vote')}</span><div class="grow"><div class="title">${esc(e.nome || 'Eleição da CIPA')}</div><div class="sub">${fmtDate(e.abre)}${e.fecha && e.fecha !== e.abre ? ' a ' + fmtDate(e.fecha) : ''} · ${(e.candidatos||[]).length} candidato(s)${e.status !== 'RASCUNHO' ? ` · ${q.p} de ${q.n} votaram` : ''}</div></div><span class="chip c-${st[0]}">${st[1]}</span>${icon('chevron-right','chev')}</button>`; };
+  return { title:'Eleição por urna', html:`
+    <div class="panel"><p style="margin:0">Votação na empresa, em tablet ou computador: o <b>mesário</b> confere o eleitor e libera o voto; o eleitor escolhe o candidato na tela, com foto e nome. O voto é secreto: quem votou e em quem ficam em registros separados.</p></div>
+    <button class="btn primary full" id="new" style="margin-top:12px">${icon('plus')} Nova eleição</button>
+    <h2>Eleições</h2>
+    <div class="list">${list.map(row).join('') || '<div class="empty">Nenhuma eleição cadastrada.</div>'}</div>`,
+  after(){
+    document.querySelectorAll('[data-ele]').forEach(b => b.onclick = () => go('cipaVoteRun', {id:b.dataset.ele}));
+    $('#new').onclick = () => {
+      const c = cipaCfg(), e = upsert('cipaElections', {id:genId('ELE'), nome:'Eleição da CIPA ' + (c.fim ? c.fim.slice(0,4) : today().slice(0,4)), abre:today(), fecha:today(), status:'RASCUNHO', pin:String(1000 + Math.floor(Math.random()*9000)), candidatos:[], eleitores:[]});
+      logHist('CIPA', 'Eleição criada: ' + e.nome); go('cipaVoteRun', {id:e.id});
+    };
+  }};
+};
+
+VIEWS.cipaVoteRun = (r) => {
+  const e = byId('cipaElections', r.id); if(!e) return {title:'Eleição', html:'<div class="empty e-nf">Não encontrada.</div>'};
+  const st = ELE_ST[e.status] || ELE_ST.RASCUNHO, q = eleQuorum(e), ed = e.status === 'RASCUNHO', closed = e.status === 'ENCERRADA' || e.status === 'APURADA';
+  const res = closed ? eleResult(e) : null, seats = eleSeats(e), heldN = (S.cipaVotes||[]).filter(v => v.ele === e.id && v.held).length;
+  const cands = (e.candidatos||[]).map(c => `<div class="card cand"><div class="cphoto">${c.foto ? `<img src="${c.foto}" alt="Foto de ${esc(c.nome)}">` : icon('users')}</div><div class="grow"><div class="title">${esc(c.nome)}</div><div class="sub">${esc(c.reg ? 'Matrícula ' + c.reg : 'Sem matrícula')}</div></div>${ed ? `<button class="btn" data-rc="${c.id}" aria-label="Remover ${esc(c.nome)}">${icon('trash-2')}</button>` : ''}</div>`).join('') || '<div class="empty">Nenhum candidato inscrito.</div>';
+  const qb = e.status === 'RASCUNHO' ? '' : `<div class="tiles" style="margin-top:12px">
+      <div class="tile blue"><b>${q.p}/${q.n}</b><span>Eleitores que votaram</span></div>
+      <div class="tile ${q.ok ? 'blue' : q.terco ? 'amber' : 'red'}"><b>${q.pct.toFixed(0)}%</b><span>${q.ok ? 'Quórum de 50% atingido' : q.terco ? 'Acima de 1/3 (vale a partir do 2º dia)' : 'Abaixo de 1/3'}</span></div></div>`;
+  const resHtml = !closed ? '' : `<h2>Apuração</h2><div class="panel stack">
+      ${res.empates.length ? `<div class="al al-warn">${icon('info')}<span>${res.empates.map(esc).join('<br>')}<br><b>Desempate:</b> pela NR-05, tem preferência o empregado com mais tempo de serviço na empresa. Decida e registre na ata.</span></div>` : ''}
+      ${res.total !== q.p ? `<div class="al al-warn">${icon('info')}<span>Votos recebidos (${res.total}) diferente de participantes (${q.p}). Algum tablet ainda não enviou os votos: encerre/envie nele e conecte-o à internet antes de apurar.</span></div>` : ''}
+      <ol class="rank">${res.rank.map((c,i) => `<li><span class="rk">${i+1}º</span><b class="grow">${esc(c.nome)}</b><span>${c.votos} voto(s)</span><span class="chip c-${i < res.ef ? 'ok' : i < res.ef + res.su ? 'warn' : 'n'}">${i < res.ef ? 'Titular' : i < res.ef + res.su ? 'Suplente' : '—'}</span></li>`).join('')}</ol>
+      <div class="small muted">Votos em branco: ${res.branco} · Total de votos: ${res.total} · Vagas: ${res.ef} titular(es) e ${res.su} suplente(s)</div></div>`;
+  return { title: e.nome || 'Eleição da CIPA', html:`
+    <div class="panel stack">
+      <div class="row"><b class="grow">${esc(e.nome || 'Eleição da CIPA')}</b><span class="chip c-${st[0]}">${st[1]}</span></div>
+      ${ed ? `<form id="f" autocomplete="off" class="stack">
+        ${fld('Nome da eleição', inp('nome', e.nome))}
+        <div class="grid2">${fld('Primeiro dia', inp('abre', e.abre, 'date'))}${fld('Último dia (se prorrogar)', inp('fecha', e.fecha, 'date'))}</div>
+        <div class="grid2">${fld('Vagas de titulares', inp('vagasEf', e.vagasEf ?? '', 'number', `min="0" placeholder="${seats.ef}"`))}${fld('Vagas de suplentes', inp('vagasSu', e.vagasSu ?? '', 'number', `min="0" placeholder="${seats.su}"`))}</div>
+        ${fld('Senha do mesário (4 dígitos)', inp('pin', e.pin, 'text', 'inputmode="numeric" maxlength="4" pattern="[0-9]{4}"'))}
+        <div class="small muted">Vagas em branco usam o Quadro I da NR-05 (${seats.ef} titular(es) e ${seats.su} suplente(s)). A senha libera sair da urna.</div></form>`
+      : `<div class="small muted">${fmtDate(e.abre)}${e.fecha && e.fecha !== e.abre ? ' a ' + fmtDate(e.fecha) : ''} · ${seats.ef} titular(es) e ${seats.su} suplente(s) · senha do mesário: <b>${esc(e.pin || '—')}</b> · ${eleVoters(e).length} eleitores</div>`}
+    </div>
+    ${qb}
+    <h2>Candidatos (${(e.candidatos||[]).length})</h2>
+    <div class="list">${cands}</div>
+    ${ed ? `<div class="panel stack" style="margin-top:10px"><b>Adicionar candidato</b>
+      <input list="elepeople" id="cname" placeholder="Nome do candidato" autocomplete="off"><datalist id="elepeople">${peopleList()}</datalist>
+      <label class="small muted">Foto (opcional)</label><input type="file" id="cfoto" accept="image/*">
+      <button class="btn" id="cadd">${icon('plus')} Adicionar</button></div>` : ''}
+    ${resHtml}
+    <h2>Ações</h2>
+    <div class="stack">
+      ${ed ? `<button class="btn primary full" id="abrir">${icon('vote')} Abrir votação</button><button class="btn full" id="apagar">${icon('trash-2')} Apagar eleição</button>` : ''}
+      ${e.status === 'ABERTA' ? `<button class="btn primary full" id="urna">${icon('vote')} Iniciar urna neste aparelho</button><button class="btn full" id="encerrar">Encerrar votação</button>` : ''}
+      ${closed && heldN ? `<button class="btn full" id="soltar">Enviar para a nuvem os ${heldN} voto(s) retidos neste aparelho</button>` : ''}
+      ${e.status === 'ENCERRADA' ? `<button class="btn primary full" id="apurada">Confirmar apuração e registrar no processo eleitoral</button><button class="btn full" id="reabrir">Reabrir (prorrogar para o dia seguinte)</button>` : ''}
+      ${closed ? `<button class="btn full" id="pdf">${icon('printer')} Ata da eleição em PDF</button>` : ''}
+    </div>
+    <p class="small muted" style="margin-top:12px">Os votos ficam retidos no tablet e só sobem para a nuvem ao encerrar a votação. Com mais de um tablet, encerre em todos e confira se os votos batem com os participantes antes de apurar. Confira os prazos e o quórum no texto vigente da NR-05.</p>`,
+  after(){
+    const f = $('#f');
+    if(f) f.onchange = () => { e.nome = trim(f.nome.value); e.abre = f.abre.value; e.fecha = f.fecha.value || f.abre.value; e.vagasEf = f.vagasEf.value; e.vagasSu = f.vagasSu.value; e.pin = trim(f.pin.value).replace(/\D/g,'').slice(0,4) || e.pin; upsert('cipaElections', e); };
+    document.querySelectorAll('[data-rc]').forEach(b => b.onclick = () => { if(!confirmDo('Remover este candidato?')) return; e.candidatos = e.candidatos.filter(c => c.id !== b.dataset.rc); upsert('cipaElections', e); render(); });
+    $('#cadd') && ($('#cadd').onclick = async () => {
+      const nome = trim($('#cname').value); if(!nome) return toast('Informe o nome do candidato.');
+      if((e.candidatos||[]).some(c => c.nome.toLowerCase() === nome.toLowerCase())) return toast('Este candidato já está inscrito.');
+      const col = (S.collaborators||[]).find(x => trim(x.name).toLowerCase() === nome.toLowerCase());
+      let foto = ''; const file = $('#cfoto').files[0];
+      if(file){ try{ foto = (await compressImage(file, 420, .72)).url; }catch(err){ return toast('Não foi possível ler a foto.'); } }
+      e.candidatos = [...(e.candidatos||[]), {id:rid('CAN'), nome:col ? trim(col.name) : nome, reg:col ? trim(col.registration||'') : '', foto}];
+      upsert('cipaElections', e); render();
+    });
+    $('#abrir') && ($('#abrir').onclick = () => {
+      if(f) f.onchange();
+      if(!(e.candidatos||[]).length) return toast('Inscreva ao menos um candidato.');
+      if(!/^\d{4}$/.test(e.pin||'')) return toast('A senha do mesário precisa ter 4 dígitos.');
+      const vs = (S.collaborators||[]).filter(c => c.active !== false && trim(c.name)).map(c => ({id:c.id, name:trim(c.name), reg:trim(c.registration||'')}));
+      if(!vs.length) return toast('Cadastre os colaboradores (eleitores) antes de abrir a votação.');
+      if(!confirmDo(`Abrir a votação com ${vs.length} eleitores? A lista de candidatos e de eleitores fica travada.`)) return;
+      e.eleitores = vs; e.status = 'ABERTA'; upsert('cipaElections', e); logHist('CIPA', `Votação aberta: ${e.nome} (${vs.length} eleitores)`); render();
+    });
+    $('#apagar') && ($('#apagar').onclick = () => { if(!confirmDo('Apagar esta eleição?')) return; removeItem('cipaElections', e.id); logHist('CIPA', 'Eleição apagada: ' + e.nome); goBack(); });
+    $('#soltar') && ($('#soltar').onclick = () => { const n = eleRelease(e); toast(n + ' voto(s) enviados'); render(); });
+    $('#urna') && ($('#urna').onclick = () => openUrna(e.id));
+    $('#encerrar') && ($('#encerrar').onclick = () => {
+      if(!confirmDo(`Encerrar a votação? ${q.p} de ${q.n} eleitores votaram (${q.pct.toFixed(0)}%). Os votos serão enviados para a nuvem.`)) return;
+      const n = eleRelease(e); e.status = 'ENCERRADA'; upsert('cipaElections', e); logHist('CIPA', `Votação encerrada: ${e.nome} (${q.p} de ${q.n})`); toast(n ? `${n} voto(s) enviados` : 'Votação encerrada'); render();
+    });
+    $('#reabrir') && ($('#reabrir').onclick = () => { if(!confirmDo('Reabrir a votação para prorrogar?')) return; e.status = 'ABERTA'; upsert('cipaElections', e); logHist('CIPA', 'Votação reaberta (prorrogação): ' + e.nome); render(); });
+    $('#apurada') && ($('#apurada').onclick = async () => {
+      const rs = eleResult(e); if(rs.total !== q.p && !confirmDo(`Votos (${rs.total}) e participantes (${q.p}) não batem. Apurar mesmo assim?`)) return;
+      if(rs.empates.length && !confirmDo('Há empate nos limites das vagas. Confirmar a apuração e decidir o desempate na ata?')) return;
+      e.status = 'APURADA'; e.apuradaEm = nowISO(); e.codigo = await eleHash(e); upsert('cipaElections', e);
+      const cc = cipaCfg(); cc.eleicao = {...(cc.eleicao||{}), eleicao: today()}; setMeta('cipaConfig', cc);
+      logHist('CIPA', `Eleição apurada: ${e.nome} (${rs.total} votos)`); toast('Apuração registrada'); render();
+    });
+    $('#pdf') && ($('#pdf').onclick = async () => { const b = $('#pdf'), old = b.innerHTML; b.disabled = true; b.textContent = 'Gerando PDF…';
+      try{ const b64 = await eleicaoPDF(e); await sharePdfB64(b64, `Ata_Eleicao_CIPA_${e.abre}.pdf`, `Ata da eleição da CIPA ${fmtDate(e.abre)}`, 'Ata da eleição da CIPA'); }
+      catch(err){ if(!/cancel|abort/i.test(err.message||err.name||'')) toast('Não foi possível gerar o PDF: ' + (err.message||err)); }
+      finally{ b.disabled = false; b.innerHTML = old; } });
+  }};
+};
+
+/* ---------- urna (tela cheia, uso do mesário e do eleitor) ---------- */
+let URNA = null;
+function openUrna(id){
+  const e = byId('cipaElections', id); if(!e || e.status !== 'ABERTA') return toast('A votação não está aberta.');
+  if(URNA) return;
+  const el = document.createElement('div'); el.className = 'urna'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','Urna eletrônica da eleição da CIPA');
+  document.body.appendChild(el);
+  URNA = {el, id, mode:'mes', q:'', voter:null, pick:null, pin:'', pinFor:'', pinErr:false, timer:null};
+  el.addEventListener('click', urnaClick);
+  el.addEventListener('input', ev => { if(ev.target.id === 'uq'){ URNA.q = ev.target.value; urnaList(); } });
+  try{ const de = document.documentElement; if(de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen().catch(() => {}); }catch(err){}
+  drawUrna();
+}
+function closeUrna(){
+  if(!URNA) return; clearTimeout(URNA.timer); URNA.el.remove(); URNA = null;
+  try{ if(document.fullscreenElement) document.exitFullscreen().catch(() => {}); }catch(err){}
+  render();
+}
+function urnaList(){
+  const box = URNA && URNA.el.querySelector('#ulist'); if(!box) return;
+  const e = byId('cipaElections', URNA.id), done = new Set(elePart(e).map(p => p.voterId)), t = URNA.q.toLowerCase().trim();
+  const vs = eleVoters(e).filter(v => !t || v.name.toLowerCase().includes(t) || (v.reg||'').toLowerCase().includes(t)).sort((a,b) => a.name.localeCompare(b.name,'pt-BR')).slice(0, 60);
+  box.innerHTML = vs.map(v => done.has(v.id) ? `<div class="uvoter off"><b>${esc(v.name)}</b><span>${esc(v.reg||'')}</span><em>já votou</em></div>` : `<button class="uvoter" data-act="pick" data-vid="${esc(v.id)}"><b>${esc(v.name)}</b><span>${esc(v.reg||'')}</span></button>`).join('') || '<div class="uempty">Nenhum eleitor encontrado.</div>';
+}
+function drawUrna(){
+  if(!URNA) return; const e = byId('cipaElections', URNA.id); if(!e){ closeUrna(); return; }
+  const u = URNA, q = eleQuorum(e); let h = '';
+  const head = `<header class="uhead"><div><b>${esc(e.nome)}</b><small>Eleição da CIPA · ${esc(S.company?.tradeName || S.company?.name || '')}</small></div><div class="ucount">${q.p} de ${q.n} votaram</div></header>`;
+  if(u.mode === 'mes'){
+    h = `${head}<main class="ubody"><h1>Mesário: localize o eleitor</h1><p>Confira o crachá ou documento e toque no nome para liberar o voto.</p>
+      <input id="uq" type="search" placeholder="Digite o nome ou a matrícula" autocomplete="off" value="${esc(u.q)}"><div id="ulist" class="ulist"></div></main>
+      <footer class="ufoot"><button class="ubtn" data-act="exit">Encerrar urna neste aparelho</button></footer>`;
+  } else if(u.mode === 'conf'){
+    h = `${head}<main class="ubody center"><h1>Confirmar identidade</h1><div class="ucard big"><b>${esc(u.voter.name)}</b><span>${u.voter.reg ? 'Matrícula ' + esc(u.voter.reg) : 'Sem matrícula'}</span></div>
+      <p>Confira o documento do eleitor. Depois de liberar, vire o tablet para o eleitor. O mesário não deve ver a tela de votação.</p>
+      <div class="urow"><button class="ubtn ghost" data-act="cancelconf">Voltar</button><button class="ubtn go" data-act="release">Liberar voto</button></div></main>`;
+  } else if(u.mode === 'voto'){
+    const cs = e.candidatos || [];
+    h = `<header class="uhead vote"><div><b>Escolha o seu candidato</b><small>Toque na foto e depois em CONFIRMA. Seu voto é secreto.</small></div></header>
+      <main class="ubody"><div class="ugrid">${cs.map(c => `<button class="ucand${u.pick === c.id ? ' sel' : ''}" data-act="cand" data-cid="${c.id}"><span class="uph">${c.foto ? `<img src="${c.foto}" alt="">` : icon('users')}</span><b>${esc(c.nome)}</b></button>`).join('')}
+        <button class="ucand blank${u.pick === 'BRANCO' ? ' sel' : ''}" data-act="cand" data-cid="BRANCO"><span class="uph">${icon('vote')}</span><b>Voto em branco</b></button></div></main>
+      <footer class="ufoot"><button class="ubtn ghost" data-act="back">Voltar ao mesário</button><button class="ubtn go" data-act="confirm" ${u.pick ? '' : 'disabled'}>CONFIRMA</button></footer>`;
+  } else if(u.mode === 'ok'){
+    h = `<main class="ubody center ok"><div class="ucheck">${icon('check')}</div><h1>Voto registrado</h1><p>Obrigado por participar. Chame o próximo eleitor.</p></main>`;
+  } else if(u.mode === 'pin'){
+    h = `${head}<main class="ubody center"><h1>Senha do mesário</h1><input id="upin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" class="upin" placeholder="••••">${u.pinErr ? '<p class="uerr">Senha incorreta.</p>' : ''}
+      <div class="urow"><button class="ubtn ghost" data-act="pincancel">Cancelar</button><button class="ubtn go" data-act="pinok">OK</button></div></main>`;
+  }
+  u.el.innerHTML = h;
+  if(u.mode === 'mes') urnaList();
+  if(u.mode === 'pin'){ const p = u.el.querySelector('#upin'); p && p.focus(); p && p.addEventListener('keydown', ev => { if(ev.key === 'Enter') urnaClick({target:u.el.querySelector('[data-act=pinok]'), pinEnter:true}); }); }
+}
+function urnaClick(ev){
+  const b = ev.target.closest ? ev.target.closest('[data-act]') : ev.target; if(!b || !URNA) return;
+  const u = URNA, e = byId('cipaElections', u.id), act = b.dataset.act;
+  if(act === 'pick'){ const v = eleVoters(e).find(x => x.id === b.dataset.vid); if(!v) return; if(elePart(e).some(p => p.voterId === v.id)){ toast('Este eleitor já votou.'); return urnaList(); } u.voter = v; u.mode = 'conf'; u.pick = null; drawUrna(); }
+  else if(act === 'cancelconf'){ u.voter = null; u.mode = 'mes'; drawUrna(); }
+  else if(act === 'release'){ u.mode = 'voto'; u.pick = null; drawUrna(); }
+  else if(act === 'cand'){ u.pick = b.dataset.cid; drawUrna(); }
+  else if(act === 'back'){ u.pinFor = 'back'; u.mode = 'pin'; u.pinErr = false; drawUrna(); }
+  else if(act === 'exit'){ u.pinFor = 'exit'; u.mode = 'pin'; u.pinErr = false; drawUrna(); }
+  else if(act === 'pincancel'){ u.mode = u.pinFor === 'back' ? 'voto' : 'mes'; drawUrna(); }
+  else if(act === 'pinok'){
+    const val = (u.el.querySelector('#upin')||{}).value || '';
+    if(val !== e.pin){ u.pinErr = true; drawUrna(); return; }
+    if(u.pinFor === 'exit') return closeUrna();
+    u.voter = null; u.pick = null; u.mode = 'mes'; drawUrna();
+  }
+  else if(act === 'confirm'){
+    if(!u.pick || !u.voter) return;
+    if(e.status !== 'ABERTA'){ eleRelease(e); toast('A votação foi encerrada.'); return closeUrna(); }
+    if(elePart(e).some(p => p.voterId === u.voter.id)){ toast('Este eleitor já votou.'); u.mode = 'mes'; return drawUrna(); }
+    /* 1) participação (sincroniza já, para o quórum e para impedir voto duplicado em outro tablet) */
+    upsert('cipaPart', {id:rid('PAR'), ele:e.id, voterId:u.voter.id, name:u.voter.name, reg:u.voter.reg});
+    /* 2) voto: sem nome, sem hora, id aleatório, posição aleatória na lista, retido neste aparelho */
+    const arr = S.cipaVotes || (S.cipaVotes = []), vt = {id:rid('VOT'), ele:e.id, cand:u.pick, createdAt:'', updatedAt:'', held:true};
+    arr.splice(Math.floor(Math.random() * (arr.length + 1)), 0, vt); scheduleSave();
+    u.voter = null; u.pick = null; u.q = ''; u.mode = 'ok'; drawUrna();
+    u.timer = setTimeout(() => { if(URNA){ URNA.mode = 'mes'; drawUrna(); } }, 2800);
+  }
+}
+
+async function eleicaoPDF(e){
+  const {PDFDocument, StandardFonts, rgb} = await getPDFLib();
+  const doc = await PDFDocument.create(); doc.setTitle(pdfSafe('Ata da eleição da CIPA ' + fmtDate(e.abre))); doc.setCreator(APP_NAME + ' ' + VERSION); doc.setProducer(APP_NAME);
+  const F = await doc.embedFont(StandardFonts.Helvetica), FB = await doc.embedFont(StandardFonts.HelveticaBold);
+  const W = 595.28, H = 841.89, M = 44, CW = W - 2*M;
+  const INK = rgb(.1,.11,.12), MUT = rgb(.38,.4,.43), LINE = rgb(.82,.83,.85), RED = rgb(1,.165,.047), DARK = rgb(.008,.031,.36), PALE = rgb(1,.84,.82);
+  const res = eleResult(e), q = eleQuorum(e), company = S.company?.name || S.company?.tradeName || 'Tempermax', cod = e.codigo || await eleHash(e);
+  let pg, y;
+  const wrap = (txt, font, size, maxW) => { const out = []; pdfSafe(txt).split('\n').forEach(par => { let line = ''; par.split(/ +/).forEach(w => { const t = line ? line + ' ' + w : w; if(font.widthOfTextAtSize(t, size) <= maxW){ line = t; return; } if(line) out.push(line); line = w; }); out.push(line); }); return out; };
+  const newPage = () => { pg = doc.addPage([W,H]); y = H - M; pg.drawRectangle({x:0, y:H-6, width:W, height:6, color:RED}); };
+  const need = h => { if(y - h < M + 24) newPage(); };
+  const section = t => { need(44); y -= 10; pg.drawRectangle({x:M, y:y-17, width:CW, height:20, color:DARK}); pg.drawRectangle({x:M, y:y-17, width:5, height:20, color:RED}); pg.drawText(pdfSafe(t.toUpperCase()), {x:M+12, y:y-11.5, size:10, font:FB, color:rgb(1,1,1)}); y -= 28; };
+  const para = (t, size=10.5, font=F, color=INK) => wrap(t, font, size, CW-6).forEach(l => { need(size+5); pg.drawText(l, {x:M+3, y:y-size, size, font, color}); y -= size + 4.5; });
+  newPage();
+  pg.drawRectangle({x:0, y:H-100, width:W, height:94, color:DARK});
+  const OX = pdfOwlHeader(pg, await pdfOwl(doc), H, M, rgb);
+  pg.drawText(pdfSafe(company), {x:M+OX, y:H-34, size:10, font:F, color:PALE});
+  pg.drawText(pdfSafe('ATA DA ELEIÇÃO DA CIPA'), {x:M+OX, y:H-58, size:19, font:FB, color:rgb(1,1,1)});
+  pg.drawText(pdfSafe(`${e.nome} · NR-05`), {x:M+OX, y:H-80, size:10, font:F, color:rgb(.85,.86,.88)});
+  y = H - 120;
+  section('Dados da eleição');
+  para(`Votação realizada por urna eletrônica, em ${fmtDate(e.abre)}${e.fecha && e.fecha !== e.abre ? ' a ' + fmtDate(e.fecha) : ''}, com voto secreto, em dia normal de trabalho. Eleitores aptos: ${q.n}. Participaram: ${q.p} (${q.pct.toFixed(1)}%). Votos em branco: ${res.branco}. Total de votos: ${res.total}.`);
+  section('Resultado');
+  res.rank.forEach((c, i) => { need(18); const tipo = i < res.ef ? 'TITULAR' : i < res.ef + res.su ? 'SUPLENTE' : ''; pg.drawText(pdfSafe(`${i+1}º  ${c.nome}`), {x:M+3, y:y-11, size:10.5, font:i < res.ef + res.su ? FB : F, color:INK}); pg.drawText(pdfSafe(`${c.votos} voto(s)`), {x:W-M-150, y:y-11, size:10.5, font:F, color:INK}); if(tipo) pg.drawText(tipo, {x:W-M-70, y:y-11, size:9, font:FB, color:RED}); y -= 18; pg.drawLine({start:{x:M, y:y+3}, end:{x:W-M, y:y+3}, thickness:.4, color:LINE}); });
+  y -= 6; para(`Vagas: ${res.ef} titular(es) e ${res.su} suplente(s), conforme o dimensionamento da NR-05.`, 9.5, F, MUT);
+  if(res.empates.length){ section('Empates e desempate'); res.empates.forEach(t => para(t)); para('Desempate pelo critério da NR-05 (maior tempo de serviço na empresa): ____________________________________________'); }
+  section('Conferência');
+  para(`Código de conferência da apuração: ${cod}. Os votos foram registrados sem identificação do eleitor; a participação foi registrada em lista separada.`, 9.5, F, MUT);
+  section('Comissão eleitoral');
+  para('Declaramos que a votação transcorreu com sigilo e que a apuração foi acompanhada por representantes da organização e dos empregados.');
+  const sw = (CW - 20)/2;
+  for(let i = 0; i < 4; i++){ if(i % 2 === 0){ need(52); y -= 34; } const xx = M + (i%2)*(sw+20); pg.drawLine({start:{x:xx, y}, end:{x:xx+sw, y}, thickness:.8, color:INK}); pg.drawText(pdfSafe(['Presidente da CIPA','Vice-presidente','Representante dos empregados','Representante da organização'][i]), {x:xx, y:y-12, size:9, font:FB, color:INK}); }
+  const pages = doc.getPages(), gen = pdfSafe(`Gerado pelo ${APP_NAME} ${VERSION} em ${new Date().toLocaleString('pt-BR')}`);
+  pages.forEach((p,i) => { p.drawLine({start:{x:M, y:30}, end:{x:W-M, y:30}, thickness:.5, color:LINE}); p.drawText(gen, {x:M, y:18, size:7.5, font:F, color:MUT}); p.drawText(pdfSafe(`Página ${i+1} de ${pages.length}`), {x:W-M-60, y:18, size:7.5, font:F, color:MUT}); });
+  return await doc.saveAsBase64();
+}
 
 /* ---------- PDF da ata ---------- */
 async function cipaAtaPDF(m){
